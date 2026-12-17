@@ -10,13 +10,13 @@
 
 | 파일 | 길이 | 내용 | 보는 곳 |
 |---|---|---|---|
-| [V1_테넌트배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V1-tenant-deploy.mp4) | 3분 05초 | 새 테넌트 양식 → 번호 자동 계산 → 장비별 생성 설정 → 중앙 계산 → 장비 미리보기 → 적용 → 점검 "모두 일치" | Nexus·Arista에 같은 정책이 다른 문법으로 들어가는 것 |
-| [V2_드리프트_감지복구.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V2-drift-detect-fix.mp4) | 2분 37초 | 장비에서 한 줄을 손으로 지움 → 점검 "1건 다름", 줄 비교 → 재배포 → 일치 | 정책과 장비가 다를 때 찾고 되돌리는 것 |
-| [V3_원복.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V3-rollback.mp4) | 3분 59초 | 정책 버전 고르기 → 차이와 장비별 지울 줄 미리보기 → 원복 커밋 → 회수 + 배포 → 일치 | 장비 설정을 통째로 덮지 않고 차이만 지우는 것 |
-| [V4_ZTP_합류.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V4-ztp-join.mp4) | 2분 41초 | 설정 없는 vEOS(B-LF-3) 부팅 → 승인 대기 → 승인 → 재부팅 → Day-1 → 합류 | 승인 한 번으로 관리·관제·패브릭 합류 |
-| [V4b_B-LF-3_테넌트배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V4b-new-leaf-tenant-deploy.mp4) | 1분 11초 | 합류한 B-LF-3에 기존 테넌트 배포 | 증설 장비가 바로 배포 대상이 되는 것 |
-| [V5_링크단절_감지복구.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V5-link-down-monitoring.mp4) | 4분 59초 | B-SP-1 링크 차단 → Zabbix 맵 선 빨강 · 대시보드 · 메일 → 복구 → 해제 | 관제 감지와 알림 |
-| [V6_L2확장_배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V6-l2-stretch-deploy.mp4) | 1분 57초 | 정책에 네트워크 한 줄(사이트 간 L2 확장) → 양 사이트 리프 + BGW 7대 배포 | 사이트 간 L2를 골라서 확장하는 것 |
+| [V1_테넌트배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V1-tenant-deploy.mp4) | 3분 09초 | 새 테넌트 양식 → 번호 자동 계산 → 장비별 생성 설정 → 중앙 계산 → 장비 미리보기 → 적용 → 점검 "모두 일치" | Nexus·Arista에 같은 정책이 다른 문법으로 들어가는 것 |
+| [V2_드리프트_감지복구.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V2-drift-detect-fix.mp4) | 2분 41초 | 장비에서 한 줄을 손으로 지움 → 점검 "1건 다름", 줄 비교 → 재배포 → 일치 | 정책과 장비가 다를 때 찾고 되돌리는 것 |
+| [V3_원복.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V3-rollback.mp4) | 4분 01초 | 정책 버전 고르기 → 차이와 장비별 지울 줄 미리보기 → 원복 커밋 → 회수 + 배포 → 일치 | 장비 설정을 통째로 덮지 않고 차이만 지우는 것 |
+| [V4_ZTP_합류.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V4-ztp-join.mp4) | 2분 44초 | 설정 없는 vEOS(B-LF-3) 부팅 → 승인 대기 → 승인 → 재부팅 → Day-1 → 합류 | 승인 한 번으로 관리·관제·패브릭 합류 |
+| [V4b_B-LF-3_테넌트배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V4b-new-leaf-tenant-deploy.mp4) | 1분 15초 | 합류한 B-LF-3에 기존 테넌트 배포 | 증설 장비가 바로 배포 대상이 되는 것 |
+| [V5_링크단절_감지복구.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V5-link-down-monitoring.mp4) | 5분 03초 | B-SP-1 링크 차단 → Zabbix 맵 선 빨강 · 대시보드 · 메일 → 복구 → 해제 | 관제 감지와 알림 |
+| [V6_L2확장_배포.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V6-l2-stretch-deploy.mp4) | 2분 01초 | 정책에 네트워크 한 줄(사이트 간 L2 확장) → 양 사이트 리프 + BGW 7대 배포 | 사이트 간 L2를 골라서 확장하는 것 |
 
 추천 순서: V1 → V2 → V3 → V5 → V4.
 

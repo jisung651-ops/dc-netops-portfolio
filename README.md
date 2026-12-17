@@ -3,12 +3,30 @@
 두 데이터센터(Site A · Site B)에 걸친 VXLAN EVPN 패브릭을 **한곳에서 보고, 한 번에 바꾸고, 안전하게 되돌리는** 운영 환경을 직접 만든 기록입니다.
 네트워크 실무 과정의 파이널 팀 프로젝트에서 맡은 부분(관리망 · 관제 · 자동화)과, 그 위에 혼자 더 만든 AI 진단 · 작은 모델 감지를 담았습니다.
 
+<p align="center">
+  <a href="#시연-영상"><img src="docs/media/hero-overview.gif" width="880" alt="한눈에 보기: MFO 콘솔에서 배포와 드리프트 복구, Zabbix에서 링크 단절 감지, AI 진단에서 원인 특정과 승인 뒤 적용·검증"></a>
+  <br><sub>MFO 콘솔(배포 · 드리프트 복구) → Zabbix 관제(링크 단절 감지) → AI 진단(원인 특정 · 승인 · 검증)을 약 30초로 줄인 화면입니다. 각 장면의 전체 영상은 아래 <a href="#시연-영상">시연 영상</a>에 있습니다.</sub>
+</p>
+
+| 20대 | 7초 | 21초 | 25 / 25 |
+|:-:|:-:|:-:|:-:|
+| Nexus · Arista 장비에 테넌트 10개를<br>미리보기 → 배포 → 원복 | 링크 단절을<br>Zabbix가 감지하기까지 | 실제 장애에서 AI가<br>원인을 찾기까지 (조회 12번) | 일부러 낸 어려운 장애에서<br>원인 · 조치 모두 맞음 |
+
 | 항목 | 내용 |
 |---|---|
 | 기간 | 2026-11-27 ~ 12-13 (팀 발표 12/10, 이후 개인 추가 작업) |
 | 환경 | 강의실 ESXi 위 PNETLab 가상 장비: Nexus 9000v · Arista vEOS · IOL 라우터 약 37대, Ubuntu 관리 서버 3대 |
 | 내 역할 | 5명 팀에서 관리망 · 관제 · 자동화 담당. 패브릭(Site A · B · DCI · 외부망)은 다른 팀원이 구축 |
 | 구현 | Python, Ansible(httpapi), Jinja2, Zabbix 7.0, git, Claude Code(헤드리스) + MCP, scikit-learn, gNMI |
+
+<p align="center">
+  <a href="#프로젝트-세-가지">프로젝트</a> ·
+  <a href="#시연-영상">시연 영상</a> ·
+  <a href="#구성">구성</a> ·
+  <a href="#설계에서-고민한-점">설계에서 고민한 점</a> ·
+  <a href="#폴더">폴더</a> ·
+  <a href="#공개본에-대해">공개본에 대해</a>
+</p>
 
 ---
 
@@ -24,16 +42,16 @@
 
 ## 시연 영상
 
-그림을 누르면 영상(mp4)이 열립니다. 전체 18개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다. 소리는 없습니다.
+그림을 누르면 영상(mp4)이 열립니다. 오른쪽 아래 숫자는 영상 길이입니다. 전체 18개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다. 소리는 없습니다.
 
 | | | |
 |:-:|:-:|:-:|
 | [![V1](docs/media/thumbs/dc-V1-tenant-deploy.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V1-tenant-deploy.mp4) | [![V2](docs/media/thumbs/dc-V2-drift-detect-fix.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V2-drift-detect-fix.mp4) | [![V3](docs/media/thumbs/dc-V3-rollback.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V3-rollback.mp4) |
-| **V1 테넌트 배포** (3:09)<br>정책 한 줄 → Nexus · Arista 각자 문법으로 생성 → 미리보기 → 적용 → 점검 | **V2 드리프트 감지 · 복구** (2:41)<br>장비에서 한 줄을 손으로 지움 → "1건 다름" → 줄 비교 → 재배포 | **V3 원복** (4:01)<br>정책 버전 고르기 → 장비별 지울 줄 미리보기 → 차이만 회수 |
+| **V1 테넌트 배포**<br>정책 한 줄 → Nexus · Arista 각자 문법으로 생성 → 미리보기 → 적용 → 점검 | **V2 드리프트 감지 · 복구**<br>장비에서 한 줄을 손으로 지움 → "1건 다름" → 줄 비교 → 재배포 | **V3 원복**<br>정책 버전 고르기 → 장비별 지울 줄 미리보기 → 차이만 회수 |
 | [![V4](docs/media/thumbs/dc-V4-ztp-join.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V4-ztp-join.mp4) | [![V5](docs/media/thumbs/dc-V5-link-down-monitoring.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/dc-V5-link-down-monitoring.mp4) | [![L1](docs/media/thumbs/ai-L1-live-incident-to-approval.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-L1-live-incident-to-approval.mp4) |
-| **V4 ZTP 장비 증설** (2:44)<br>설정 없는 Arista 리프 부팅 → 승인 → 관리 · 관제 · 패브릭 합류 | **V5 링크 단절 감지** (5:03)<br>스파인 링크 차단 → Zabbix 맵 · 대시보드 · 메일 → 복구 | **L1 AI 진단 실시간 시연** (3:23)<br>장애 → AI 진단 → 조치안 → 사람 승인 → MFO 적용 → AI 검증 |
+| **V4 ZTP 장비 증설**<br>설정 없는 Arista 리프 부팅 → 승인 → 관리 · 관제 · 패브릭 합류 | **V5 링크 단절 감지**<br>스파인 링크 차단 → Zabbix 맵 · 대시보드 · 메일 → 복구 | **L1 AI 진단 실시간 시연**<br>장애 → AI 진단 → 조치안 → 사람 승인 → MFO 적용 → AI 검증 |
 | [![R3](docs/media/thumbs/ai-R3-dci-mtu-customer-report.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R3-dci-mtu-customer-report.mp4) | [![R6](docs/media/thumbs/ai-R6-mlag-mismatch-operator-correction.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R6-mlag-mismatch-operator-correction.mp4) | [![M1](docs/media/thumbs/ml-M1-small-model-detect-auto-diagnosis.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ml-M1-small-model-detect-auto-diagnosis.mp4) |
-| **R3 고객 신고만으로 진단** (2:16)<br>"큰 파일만 가끔 멈춘다" → 구간별 큰 패킷 ping → DCI 한쪽 MTU 1500 특정 | **R6 AI가 틀렸을 때** (3:50)<br>첫 추정을 운영자가 반박 → 근거를 다시 보고 결론 수정 | **M1 작은 모델 감지 → 자동 진단** (1:09)<br>모델 점수가 기준을 넘음 → Zabbix 장애 → 캔버스가 확인 · 원인 설명 |
+| **R3 고객 신고만으로 진단**<br>"큰 파일만 가끔 멈춘다" → 구간별 큰 패킷 ping → DCI 한쪽 MTU 1500 특정 | **R6 AI가 틀렸을 때**<br>첫 추정을 운영자가 반박 → 근거를 다시 보고 결론 수정 | **M1 작은 모델 감지 → 자동 진단**<br>모델 점수가 기준을 넘음 → Zabbix 장애 → 캔버스가 확인 · 원인 설명 |
 
 <details>
 <summary>영상 전체 목록 (18개)</summary>
@@ -110,10 +128,11 @@ docs/media/              이 README의 그림과 영상 썸네일
 
 ## 공개본에 대해
 
-- 실습 환경(강의실 가상 장비 · 관리 서버)은 과정이 끝나면 없어지는 강의실 내부 환경입니다. 문서의 IP는 실습용 사설 주소 그대로이고, 강의실 인터넷 대역만 문서용 주소(203.0.113.x)로 바꿨습니다.
-- 실습 암호와 SNMP 커뮤니티는 `CHANGE_ME` · `CHANGE_ME_SNMP`로, 장비 설정 속 암호 해시는 `<removed>`로 바꿨습니다. 그대로 돌리려면 각 폴더 "따라 만드는 법"의 "고칠 값"을 보세요.
-- 팀원 이름은 역할로 바꿨고, 알림 메일 주소는 문서와 사진 모두 `alert@example.com`으로 바꿨습니다.
-- 팀 공동 작업물(패브릭 설계 · 발표 자료 등)은 넣지 않았습니다.
+> [!NOTE]
+> - 실습 환경(강의실 가상 장비 · 관리 서버)은 과정이 끝나면 없어지는 강의실 내부 환경입니다. 문서의 IP는 실습용 사설 주소 그대로이고, 강의실 인터넷 대역만 문서용 주소(203.0.113.x)로 바꿨습니다.
+> - 실습 암호와 SNMP 커뮤니티는 `CHANGE_ME` · `CHANGE_ME_SNMP`로, 장비 설정 속 암호 해시는 `<removed>`로 바꿨습니다. 그대로 돌리려면 각 폴더 "따라 만드는 법"의 "고칠 값"을 보세요.
+> - 팀원 이름은 역할로 바꿨고, 알림 메일 주소는 문서와 사진 모두 `alert@example.com`으로 바꿨습니다.
+> - 팀 공동 작업물(패브릭 설계 · 발표 자료 등)은 넣지 않았습니다.
 
 ## 라이선스
 

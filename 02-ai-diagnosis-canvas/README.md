@@ -25,7 +25,7 @@
 | 5. 적용 | MFO | 정책대로 장비 설정을 고침 (AI는 장비를 직접 바꾸지 못함) |
 | 6. 검증 | AI | 다시 조회해서 드리프트 0, Zabbix 장애 해소까지 확인 |
 
-이 과정 전체가 [L1_실시간시연_장애에서_승인조치까지.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-L1-live-incident-to-approval.mp4)(3분 19초)에 담겨 있습니다. **영상 하나만 보신다면 이것을 권합니다.**
+이 과정 전체가 [L1_실시간시연_장애에서_승인조치까지.mp4](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-L1-live-incident-to-approval.mp4)(3분 23초)에 담겨 있습니다. **영상 하나만 보신다면 이것을 권합니다.**
 
 ## 이 폴더에 든 것
 
