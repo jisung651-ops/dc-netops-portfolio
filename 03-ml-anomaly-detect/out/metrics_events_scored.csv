@@ -1,0 +1,456 @@
+eventid,host,cat,name,start,covered,detected,lead_min
+331,MGMT-R-NOC,링크다운,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,1796013243,True,False,
+373,MGMT-R-NOC,링크다운,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,1796013723,True,False,
+392,MGMT-R-NOC,링크다운,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,1796014203,True,False,
+394,B-LF-1,SNMP끊김,Arista: No SNMP data collection,1796015101,True,False,
+411,B-LF-1,응답없음,Arista: High ICMP ping response time,1796015978,True,False,
+414,B-LF-1,응답없음,Arista: High ICMP ping response time,1796016338,True,False,
+830,MGMT-R-NOC,링크다운,Cisco IOS: Interface Et0/2(MGMT-LINK-2 to MGMT-R-B e0/1): Link down,1796018703,True,False,
+1185,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796021946,True,False,
+1186,B-BL-1,SNMP끊김,Arista: No SNMP data collection,1796021955,True,False,
+1191,B-LF-2,SNMP끊김,Arista: No SNMP data collection,1796021968,True,False,
+2078,B-LF-2,응답없음,Arista: High ICMP ping response time,1796023241,True,True,-4.316666666666666
+2105,B-LF-1,응답없음,Arista: High ICMP ping response time,1796023358,True,True,-7.366666666666666
+2109,B-BL-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796023422,True,False,
+2133,B-BL-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796023433,True,True,-6.116666666666666
+2247,B-BL-2,응답없음,Arista: High ICMP ping response time,1796023544,True,True,-4.266666666666667
+2277,B-LF-2,응답없음,Arista: High ICMP ping response time,1796023721,True,True,3.683333333333333
+3053,B-LF-1,SNMP끊김,Arista: No SNMP data collection,1796024521,True,True,12.016666666666667
+3269,B-LF-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796024602,True,True,13.366666666666667
+3663,B-LF-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796025103,True,True,11.716666666666667
+3849,B-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796025637,True,False,
+3892,B-SP-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796025760,True,False,
+3903,B-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796025853,True,False,
+3915,B-SP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796025947,True,False,
+3924,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796026118,True,True,-1.3666666666666667
+3926,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796026301,True,True,1.6833333333333333
+3931,B-BL-1,응답없음,Arista: Unavailable by ICMP ping,1796026483,True,True,-0.2833333333333333
+3936,B-BL-2,응답없음,Arista: Unavailable by ICMP ping,1796026603,True,True,6.716666666666667
+3945,A-SSP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796026784,True,False,
+3946,A-SSP-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796026785,True,False,
+3947,A-NEW-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796026787,True,False,
+3948,A-NEW-LF-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796026788,True,False,
+3949,A-NEW-LF-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796026790,True,False,
+3950,A-OLD-LF-2,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796026791,True,False,
+3953,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796026794,True,False,
+3976,A-OLD-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027080,True,False,
+3979,A-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027108,True,False,
+3981,A-SSP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027118,True,False,
+3982,A-NEW-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027121,True,False,
+3983,A-OLD-LF-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027124,True,False,
+3986,A-NEW-LF-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027143,True,False,
+3989,A-SSP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027159,True,False,
+3991,A-NEW-LF-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027162,True,False,
+3993,A-OLD-LF-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027165,True,False,
+4028,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796027680,True,False,
+4043,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796027886,True,False,
+4063,A-NEW-LF-2,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796028170,True,False,
+4097,DCI-R1,응답없음,Cisco IOS: Unavailable by ICMP ping,1796028656,True,False,
+4134,A-OLD-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796029187,True,False,
+4631,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796030062,True,True,-5.633333333333334
+8230,B-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796033120,True,True,-14.666666666666666
+8271,A-BGW-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796033695,True,False,
+8298,B-LF-1,응답없음,Arista: High ICMP ping loss,1796034038,True,True,-4.366666666666666
+8299,B-LF-1,SNMP끊김,Arista: No SNMP data collection,1796034061,True,True,-3.9833333333333334
+8357,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796034235,True,False,
+8384,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796034267,True,True,-0.55
+8385,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796034267,True,True,-0.55
+8386,B-LF-1,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796034267,True,True,-0.55
+8387,B-LF-1,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796034267,True,True,-0.55
+8389,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796034286,True,True,14.766666666666667
+8434,B-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796034457,True,True,7.616666666666666
+8706,B-SP-2,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796034563,True,False,
+9365,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796034578,True,True,4.633333333333334
+9529,B-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796034673,True,True,11.216666666666667
+9696,B-LF-2,SNMP끊김,Arista: No SNMP data collection,1796034688,True,True,-13.533333333333333
+10213,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796034821,True,True,-11.316666666666666
+10217,B-SP-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796034880,True,False,
+10227,B-BL-1,SNMP끊김,Arista: No SNMP data collection,1796035035,True,True,-7.75
+10228,B-SP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796035067,True,False,
+10235,B-BL-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796035194,True,True,-5.1
+10278,B-LF-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796035458,True,True,-0.7
+10279,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796035468,True,True,-0.5333333333333333
+10287,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796035468,True,True,-0.5333333333333333
+10288,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796035468,True,True,-0.5333333333333333
+10289,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796035468,True,True,-0.5333333333333333
+10319,B-BL-1,응답없음,Arista: Unavailable by ICMP ping,1796035483,True,True,-0.2833333333333333
+10327,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796035661,True,True,2.683333333333333
+10330,B-BL-2,SNMP끊김,Arista: No SNMP data collection,1796035682,True,False,
+10337,B-BL-2,응답없음,Arista: Unavailable by ICMP ping,1796035843,True,False,
+10412,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796036800,True,True,6.666666666666667
+10427,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796037006,True,True,10.1
+11482,B-BL-1,SNMP끊김,Arista: No SNMP data collection,1796037795,True,True,-1.75
+11484,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796037820,True,True,13.666666666666666
+11506,B-BL-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796037859,True,True,-0.6833333333333333
+11544,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-SP-1): Link down,1796037938,True,True,10.633333333333333
+11546,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Link down,1796037938,True,True,10.633333333333333
+11548,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/5(): Link down,1796037938,True,True,10.633333333333333
+11630,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796037938,True,True,10.633333333333333
+11670,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,1796037938,True,True,10.633333333333333
+11620,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,1796037939,True,True,10.65
+11729,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,1796037939,True,True,10.65
+11731,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/7(): Link down,1796037939,True,True,10.65
+12700,B-BL-2,SNMP끊김,Arista: No SNMP data collection,1796038382,True,True,-1.9666666666666666
+12896,B-LF-1,SNMP끊김,Arista: No SNMP data collection,1796041861,True,False,
+12932,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796042018,True,False,
+12947,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796042318,True,True,-16.366666666666667
+12955,B-BL-1,SNMP끊김,Arista: No SNMP data collection,1796042775,True,False,
+12975,A-OLD-LF-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796042930,True,False,
+12982,B-LF-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796043113,True,True,-3.1166666666666667
+12995,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796043338,True,True,0.6333333333333333
+12999,B-BL-2,응답없음,Arista: Unavailable by ICMP ping,1796043463,True,True,-2.283333333333333
+13005,B-LF-1,SNMP끊김,Arista: No SNMP data collection,1796043601,True,True,5.016666666666667
+13980,B-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796044097,True,True,-16.716666666666665
+14049,B-BL-2,응답없음,Arista: High ICMP ping loss,1796044123,True,True,8.716666666666667
+14050,B-BL-2,SNMP끊김,Arista: No SNMP data collection,1796044142,True,True,9.033333333333333
+16314,B-BL-2,SNMP끊김,Arista: No SNMP data collection,1796083982,True,True,-1.9666666666666666
+16315,B-BL-1,SNMP끊김,Arista: No SNMP data collection,1796083995,True,True,-16.75
+16317,B-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796084016,True,True,-1.4
+16318,B-LF-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796084038,True,True,13.966666666666667
+16344,B-BL-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796084101,True,True,0.016666666666666666
+16356,B-BL-1,CPU,Arista: High CPU utilization (over 90% for 5m),1796084102,True,True,-14.966666666666667
+16573,DCI-R1,응답없음,Cisco IOS: Unavailable by ICMP ping,1796084456,True,True,10.933333333333334
+16630,DCI-R1,응답없음,Cisco IOS: High ICMP ping loss,1796084576,True,True,12.933333333333334
+17189,A-OLD-LF-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796085950,True,False,
+17222,A-OLD-LF-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796086011,True,False,
+17227,B-LF-2,SNMP끊김,Arista: No SNMP data collection,1796086108,True,True,-6.533333333333333
+17716,A-NEW-LF-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796087148,True,False,
+17717,A-NEW-LF-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796087150,True,False,
+17718,A-OLD-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796087207,True,False,
+19591,B-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796088397,True,True,11.616666666666667
+19592,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796088398,True,True,11.633333333333333
+19593,B-SP-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796088400,True,False,
+19594,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796088401,True,True,11.683333333333334
+19595,B-BL-1,응답없음,Arista: Unavailable by ICMP ping,1796088403,True,True,11.716666666666667
+19596,B-BL-2,응답없음,Arista: Unavailable by ICMP ping,1796088403,True,True,1.7166666666666666
+19603,B-SP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796088647,True,False,
+19614,B-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796088673,True,True,11.216666666666667
+19624,B-BGW-1,링크다운,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,1796088691,True,True,11.516666666666667
+19647,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796088940,True,True,10.666666666666666
+19662,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796089146,True,True,14.1
+21654,A-OLD-LF-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796089730,True,False,
+21655,A-OLD-LF-2,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796089731,True,False,
+21662,B-SP-1,BGP,BGP peer 172.16.2.41 (AS 65002) is not established,1796089777,True,True,-0.38333333333333336
+21663,B-SP-1,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796089777,True,True,-0.38333333333333336
+21664,B-SP-1,BGP,BGP peer 172.16.2.51 (AS 65002) is not established,1796089777,True,True,-0.38333333333333336
+21665,B-SP-1,BGP,BGP peer 172.16.2.52 (AS 65002) is not established,1796089777,True,True,-0.38333333333333336
+21666,B-SP-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796089777,True,True,-0.38333333333333336
+21671,EXT-B-RT-1,BGP,BGP peer 172.20.2.2 (AS 65002) is not established,1796089804,True,False,
+21672,EXT-B-RT-2,BGP,BGP peer 172.20.2.0 (AS 65002) is not established,1796089805,True,False,
+22416,B-SP-2,BGP,BGP peer 172.16.2.41 (AS 65002) is not established,1796089900,True,True,-3.3333333333333335
+22417,B-SP-2,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796089900,True,True,-3.3333333333333335
+22418,B-SP-2,BGP,BGP peer 172.16.2.51 (AS 65002) is not established,1796089900,True,True,-3.3333333333333335
+22419,B-SP-2,BGP,BGP peer 172.16.2.52 (AS 65002) is not established,1796089900,True,True,-3.3333333333333335
+22420,B-SP-2,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796089900,True,True,-3.3333333333333335
+22501,B-LF-1,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796089929,True,True,12.15
+22536,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796089929,True,True,12.15
+22537,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796089929,True,True,12.15
+22538,B-LF-1,링크다운,Arista: Interface Ethernet5(): Link down,1796089929,True,True,12.15
+22539,B-LF-1,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796089929,True,True,12.15
+22540,B-LF-1,링크다운,Arista: Interface Ethernet8(): Link down,1796089929,True,True,12.15
+22658,B-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796089957,True,True,2.6166666666666667
+22656,B-LF-1,BGP,BGP peer 172.16.2.21 (AS 65002) is not established,1796089958,True,True,12.633333333333333
+22657,B-LF-1,BGP,BGP peer 172.16.2.22 (AS 65002) is not established,1796089958,True,True,12.633333333333333
+22743,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796090067,True,True,14.45
+22789,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796090118,True,True,10.3
+22790,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796090119,True,True,10.316666666666666
+22791,B-LF-2,링크다운,Arista: Interface Ethernet5(): Link down,1796090122,True,True,10.366666666666667
+22792,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796090123,True,True,10.383333333333333
+22794,B-LF-2,링크다운,Arista: Interface Ethernet8(): Link down,1796090125,True,True,10.416666666666666
+22819,B-SP-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796090173,True,True,6.216666666666667
+23058,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796090561,True,True,12.683333333333334
+23612,B-SP-2,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796090620,True,True,8.666666666666666
+24119,DCI-R1,BGP,BGP peer 172.19.0.0 (AS 65001) is not established,1796091116,True,False,
+24120,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796091116,True,False,
+24123,DCI-R2,BGP,BGP peer 172.19.0.2 (AS 65001) is not established,1796091125,True,False,
+24124,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796091125,True,False,
+24875,B-BGW-1,링크다운,Cisco Nexus 9000: Interface nve1(): Link down,1796091444,True,True,-2.6
+25015,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796091445,True,True,-2.5833333333333335
+25160,B-BGW-1,BGP,BGP peer 172.16.2.21 (AS 65002) is not established,1796091702,True,True,1.7
+25161,B-BGW-1,BGP,BGP peer 172.16.2.22 (AS 65002) is not established,1796091702,True,True,1.7
+25171,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796091880,True,True,4.666666666666667
+25179,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796091989,True,True,11.483333333333333
+25180,B-LF-2,링크다운,Arista: Interface Ethernet5(): Link down,1796091989,True,True,11.483333333333333
+25181,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796091989,True,True,11.483333333333333
+25182,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796091989,True,True,11.483333333333333
+25183,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796091989,True,True,11.483333333333333
+25184,B-LF-2,링크다운,Arista: Interface Ethernet8(): Link down,1796091989,True,True,11.483333333333333
+25252,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796092299,True,True,11.65
+25299,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796092566,True,True,11.1
+25626,A-NEW-SP-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796092847,True,False,
+25694,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796093218,True,True,11.966666666666667
+25697,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796093321,True,True,13.683333333333334
+25698,B-SP-1,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796093377,True,False,
+25699,B-SP-2,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796093380,True,False,
+25870,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-SP-1): Link down,1796093488,True,True,-3.533333333333333
+25881,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Link down,1796093489,True,True,-3.5166666666666666
+25890,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,1796093490,True,True,-3.5
+25898,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,1796093491,True,True,-3.4833333333333334
+25904,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/5(): Link down,1796093492,True,True,-3.466666666666667
+25912,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,1796093493,True,True,-3.45
+26708,A-SSP-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796093684,True,False,
+26745,B-LF-2,링크다운,Arista: Interface Ethernet5(): Link down,1796094088,True,True,11.466666666666667
+26746,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796094088,True,True,11.466666666666667
+26774,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796094088,True,True,11.466666666666667
+26775,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796094088,True,True,11.466666666666667
+26776,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796094088,True,True,11.466666666666667
+26777,B-LF-2,링크다운,Arista: Interface Ethernet8(): Link down,1796094088,True,True,11.466666666666667
+26866,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,1796094330,True,True,10.5
+26868,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,1796094331,True,True,10.516666666666667
+26884,A-SSP-2,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796094645,True,False,
+26926,B-BL-1,응답없음,Arista: Unavailable by ICMP ping,1796095962,True,True,-2.3
+26927,EXT-B-RT-2,BGP,BGP peer 172.20.2.0 (AS 65002) is not established,1796096045,True,False,
+26928,B-SP-1,BGP,BGP peer 172.16.2.51 (AS 65002) is not established,1796096077,True,False,
+26929,B-SP-2,BGP,BGP peer 172.16.2.51 (AS 65002) is not established,1796096080,True,False,
+26974,B-LF-1,응답없음,Arista: Unavailable by ICMP ping,1796097698,True,True,-3.3666666666666667
+26977,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(TO-DCI-R1): Link down,1796097750,True,True,-2.5
+26978,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(TO-DCI-R2): Link down,1796097751,True,True,-2.4833333333333334
+26979,B-SP-1,BGP,BGP peer 172.16.2.41 (AS 65002) is not established,1796097757,True,False,
+26980,B-SP-2,BGP,BGP peer 172.16.2.41 (AS 65002) is not established,1796097760,True,False,
+26981,B-BGW-1,링크다운,Cisco Nexus 9000: Interface Vlan3301(TN-STRETCH-L3VNI): Link down,1796097787,True,True,-1.8833333333333333
+26982,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796097794,True,True,-1.7666666666666666
+26983,B-LF-1,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796097794,True,True,-1.7666666666666666
+26984,B-LF-1,링크다운,Arista: Interface Ethernet8(): Link down,1796097794,True,True,-1.7666666666666666
+26999,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796097794,True,True,-1.7666666666666666
+27000,B-LF-1,링크다운,Arista: Interface Ethernet5(): Link down,1796097794,True,True,-1.7666666666666666
+27001,B-LF-1,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796097794,True,True,-1.7666666666666666
+27051,B-SP-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,1796099983,True,False,
+27096,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796100978,True,True,-3.7
+27097,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796100979,True,True,-3.683333333333333
+27098,B-LF-2,링크다운,Arista: Interface Ethernet5(): Link down,1796100982,True,True,-3.6333333333333333
+27099,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796100983,True,True,-3.6166666666666667
+27100,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796100984,True,True,-3.6
+27101,B-LF-2,링크다운,Arista: Interface Ethernet8(): Link down,1796100985,True,True,-3.5833333333333335
+27102,A-NEW-LF-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796101009,True,False,
+27108,A-NEW-LF-2,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796101130,True,False,
+27127,B-LF-2,응답없음,Arista: Unavailable by ICMP ping,1796101961,True,True,12.683333333333334
+27128,B-SP-1,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796102017,True,False,
+27129,B-SP-2,BGP,BGP peer 172.16.2.42 (AS 65002) is not established,1796102020,True,False,
+27133,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796102149,True,True,10.816666666666666
+27134,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796102149,True,True,10.816666666666666
+27135,B-LF-2,링크다운,Arista: Interface Ethernet5(): Link down,1796102149,True,True,10.816666666666666
+27136,B-LF-2,링크다운,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,1796102149,True,True,10.816666666666666
+27137,B-LF-2,링크다운,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,1796102149,True,True,10.816666666666666
+27138,B-LF-2,링크다운,Arista: Interface Ethernet8(): Link down,1796102149,True,True,10.816666666666666
+27204,B-LF-2,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796102538,True,True,2.3
+27205,B-LF-2,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796102539,True,True,2.316666666666667
+27212,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796103666,True,True,-3.9
+27213,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796103667,True,True,-3.8833333333333333
+27216,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796105396,True,False,
+27222,EXT-B-RT-1,링크다운,Cisco IOS: Interface Et0/2(TO-EXT-B-SW-INSIDE (VLAN 3920)): Link down,1796107216,True,False,
+27704,A-BGW-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796111274,True,False,
+27883,A-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,1796117213,True,True,-3.1166666666666667
+27884,A-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,1796117213,True,True,-3.1166666666666667
+27885,B-BL-2,CPU,Arista: High CPU utilization (over 90% for 5m),1796117743,True,False,
+28045,DCI-R1,BGP,BGP peer 172.19.0.0 (AS 65001) is not established,1796124596,True,False,
+28047,DCI-R2,BGP,BGP peer 172.19.0.2 (AS 65001) is not established,1796124597,True,False,
+28049,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796124654,True,False,
+28050,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796124699,True,False,
+28051,A-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796124728,True,False,
+28052,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796124776,True,False,
+28053,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796124777,True,False,
+28055,B-SP-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796124817,True,False,
+28056,B-SP-2,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796124820,True,False,
+28057,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796124906,True,False,
+28227,A-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796125834,True,True,-4.433333333333334
+28417,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796127474,True,True,12.9
+28418,A-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796127668,True,True,11.133333333333333
+28425,A-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796129050,True,True,14.166666666666666
+28435,A-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-BVTEP-1-Eth1/5): Link down,1796129400,True,True,5.0
+28438,A-BGW-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/2(TO-A-BVTEP-2-Eth1/5): Link down,1796129402,True,True,5.033333333333333
+28442,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796129695,True,True,9.916666666666666
+28444,A-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796129828,True,True,12.133333333333333
+28455,EXT-B-SW-4,링크다운,Cisco IOS: Interface Po1(TO-EXT-B-SW-3): Link down,1796131372,True,False,
+28549,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796133780,True,True,-2.0
+28707,B-BGW-1,링크다운,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,1796133846,True,True,-0.9
+28762,B-BGW-1,BGP,BGP peer 172.16.2.21 (AS 65002) is not established,1796134359,True,True,7.65
+28763,B-BGW-1,BGP,BGP peer 172.16.2.22 (AS 65002) is not established,1796134359,True,True,7.65
+28931,A-BGW-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796134734,True,False,
+29112,B-BGW-1,BGP,BGP peer 172.16.1.61 (AS 65001) is not established,1796135559,True,True,12.65
+29142,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796138799,True,False,
+29143,B-SP-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796138917,True,False,
+29144,B-SP-2,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796138920,True,False,
+29147,A-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796138934,True,True,13.9
+29145,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796138936,True,False,
+29146,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796138937,True,False,
+29148,DCI-R1,BGP,BGP peer 172.19.0.0 (AS 65001) is not established,1796138996,True,False,
+29149,DCI-R2,BGP,BGP peer 172.19.0.2 (AS 65001) is not established,1796138997,True,False,
+29150,A-EVPN-SP-1,BGP,BGP peer 172.16.1.61 (AS 65001) is not established,1796139006,True,False,
+29151,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796139066,True,False,
+29152,A-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796139068,True,True,11.133333333333333
+29154,A-BGW-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796139834,True,True,13.9
+29160,B-BGW-1,응답없음,Cisco Nexus 9000: High ICMP ping loss,1796140179,True,True,-5.35
+29167,B-BGW-1,링크다운,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,1796140242,True,True,-4.3
+29169,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796140244,True,True,-4.266666666666667
+29172,B-BGW-1,BGP,BGP peer 172.16.2.21 (AS 65002) is not established,1796140299,True,True,-3.35
+29173,B-BGW-1,BGP,BGP peer 172.16.2.22 (AS 65002) is not established,1796140299,True,True,-3.35
+29248,B-SP-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796169397,True,False,
+29249,B-SP-2,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796169400,True,False,
+29250,A-BGW-1,BGP,BGP peer 172.16.2.61 (AS 65002) is not established,1796169414,True,False,
+29251,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796169416,True,False,
+29252,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796169417,True,False,
+29253,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796169459,True,False,
+29254,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796169546,True,False,
+29442,B-BGW-1,링크다운,Cisco Nexus 9000: Interface nve1(): Link down,1796170665,True,True,-2.25
+29766,B-BGW-1,링크다운,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,1796170668,True,True,-2.2
+29905,B-BGW-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796170669,True,True,-2.183333333333333
+30177,B-BGW-1,BGP,BGP peer 172.19.0.5 (AS 65100) is not established,1796170727,True,True,-1.2166666666666666
+30178,B-BGW-1,BGP,BGP peer 172.19.0.7 (AS 65100) is not established,1796170727,True,True,-1.2166666666666666
+30195,B-BGW-1,BGP,BGP peer 172.16.2.21 (AS 65002) is not established,1796170782,True,True,-0.3
+30196,B-BGW-1,BGP,BGP peer 172.16.2.22 (AS 65002) is not established,1796170782,True,True,-0.3
+30197,B-BGW-1,BGP,BGP peer 172.16.1.61 (AS 65001) is not established,1796170782,True,True,-0.3
+30489,DCI-R2,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796172853,True,False,
+30490,DCI-R1,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796172863,True,False,
+30491,B-BGW-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796172879,True,True,14.65
+30494,B-BGW-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796173086,True,False,
+30843,A-EVPN-LF-2,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796179374,True,False,
+30844,B-LF-1,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796179406,True,False,
+30845,A-EVPN-LF-1,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796179410,True,False,
+30846,B-LF-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796179428,True,False,
+30912,A-EVPN-LF-1,NVE,Overlay: NVE 피어 1개 (기준 3개보다 적음),1796181930,True,False,
+30913,B-LF-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796181948,True,False,
+30915,B-BL-1,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796181971,True,False,
+30916,B-BGW-1,NVE,Overlay: NVE 피어 1개 (기준 2개보다 적음),1796181976,True,False,
+31013,B-SP-1,BGP,BGP peer 172.16.2.43 (AS 65002) is not established,1796185297,True,False,
+31014,B-SP-2,BGP,BGP peer 172.16.2.43 (AS 65002) is not established,1796185300,True,False,
+31020,B-LF-3,NVE,Overlay: NVE 피어 0개 (기준 4개보다 적음),1796186114,True,False,
+31092,B-SP-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,1796188063,True,False,
+31305,B-LF-3,응답없음,Arista: Unavailable by ICMP ping,1796188929,True,False,
+31306,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,1796188975,True,True,-2.0833333333333335
+31335,A-OLD-LF-1,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796189098,True,False,
+32016,A-OLD-LF-1,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796191052,True,False,
+32017,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796191054,True,False,
+32120,A-OLD-SP-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796191366,True,False,
+32477,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796191974,True,False,
+32655,A-NEW-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796192682,True,False,
+32656,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796192685,True,False,
+32657,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796192685,True,False,
+32658,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796192697,True,False,
+32872,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796192988,True,False,
+32877,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796192989,True,False,
+33092,A-NEW-LF-1,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193100,True,False,
+33093,A-NEW-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193100,True,False,
+33132,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193104,True,False,
+33389,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193345,True,False,
+33390,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796193345,True,False,
+33411,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193346,True,False,
+33413,A-NEW-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193346,True,False,
+33440,A-SSP-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193351,True,False,
+33626,A-SSP-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193639,True,False,
+33627,A-OLD-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193640,True,False,
+33649,A-SSP-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193646,True,False,
+33654,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193647,True,False,
+33655,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796193647,True,False,
+33676,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796193651,True,False,
+33889,A-NEW-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796194991,True,False,
+33893,A-SSP-1,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796194996,True,False,
+33915,A-NEW-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796195001,True,False,
+33920,A-SSP-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796195003,True,False,
+33941,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796195010,True,False,
+33947,A-OLD-LF-1,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796195011,True,False,
+33948,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796195018,True,False,
+34183,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796195981,True,False,
+34184,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796195981,True,False,
+34205,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796195984,True,False,
+34211,A-SSP-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796195985,True,False,
+34507,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796196646,True,False,
+34508,A-SSP-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796196647,True,False,
+34554,A-NEW-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796196655,True,False,
+34835,A-OLD-LF-1,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796196785,True,False,
+34838,A-OLD-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796196785,True,False,
+34840,A-OLD-LF-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796196785,True,False,
+54723,A-NEW-SP-1,OSPF,Underlay: OSPF FULL 이웃 3개 (기준 4개보다 적음),1796218670,True,False,
+54749,A-OLD-SP-1,OSPF,Underlay: OSPF FULL 이웃 3개 (기준 4개보다 적음),1796218707,True,False,
+54767,A-SSP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796218756,True,False,
+54858,A-SSP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796218919,True,False,
+55248,A-SSP-2,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796219381,True,False,
+55346,A-SSP-2,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796219392,True,False,
+67992,A-SSP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796231358,True,False,
+71135,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796235367,True,False,
+78932,A-OLD-LF-2,NVE,Overlay: NVE 피어 0개 (기준 1개보다 적음),1796243122,True,False,
+81174,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796245354,True,False,
+86265,A-SSP-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796250299,True,False,
+92875,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796257428,True,False,
+95821,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796259987,True,False,
+98927,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796263500,True,False,
+100412,A-OLD-SP-1,CPU,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),1796265363,True,False,
+101670,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(TEST-L2EXT-HOST): Link down,1796272135,True,False,
+101786,B-LF-1,NVE,Overlay: NVE 피어 4개 (기준 5개보다 적음),1796275285,True,False,
+101787,B-BL-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796275294,True,False,
+101788,B-LF-2,NVE,Overlay: NVE 피어 4개 (기준 5개보다 적음),1796275308,True,False,
+101789,B-BL-1,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796275331,True,False,
+101790,B-LF-3,NVE,Overlay: NVE 피어 4개 (기준 5개보다 적음),1796275333,True,False,
+101791,B-BGW-1,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796275337,True,False,
+101811,B-LF-3,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796278153,True,False,
+101812,B-LF-1,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796278166,True,False,
+101813,B-BL-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796278174,True,False,
+101814,B-LF-2,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796278205,True,False,
+101830,B-BL-1,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796278213,True,False,
+101934,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,1796278846,True,True,-4.233333333333333
+101935,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,1796278849,True,True,-4.183333333333334
+101936,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,1796278852,True,True,-4.133333333333334
+101937,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,1796278853,True,True,-4.116666666666666
+101938,A-EVPN-LF-2,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796278868,True,True,-8.866666666666667
+101939,A-EVPN-LF-1,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796278891,True,True,-3.4833333333333334
+101940,A-EVPN-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796278891,True,True,-3.4833333333333334
+101942,A-EVPN-SP-1,OSPF,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),1796278928,True,False,
+101958,A-EVPN-SP-1,BGP,BGP peer 172.16.1.42 (AS 65001) is not established,1796278986,True,False,
+101960,A-EVPN-LF-2,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796279114,True,True,-4.766666666666667
+102056,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,1796279297,True,True,-1.7166666666666666
+102057,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface loopback1(VTEP-VPC-SHARED): Link down,1796279298,True,True,-1.7
+102058,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,1796279298,True,True,-1.7
+102116,A-EVPN-LF-2,BGP,BGP peer 172.16.1.25 (AS 65001) is not established,1796279348,True,True,-0.8666666666666667
+102156,A-EVPN-LF-2,NVE,Overlay: NVE 피어 0개 (기준 3개보다 적음),1796279402,True,True,0.03333333333333333
+102157,A-EVPN-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796279402,True,True,0.03333333333333333
+102318,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,1796280668,True,True,-3.8666666666666667
+102319,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,1796280674,True,True,-3.7666666666666666
+102320,A-EVPN-LF-1,응답없음,Cisco Nexus 9000: Unavailable by ICMP ping,1796280727,True,True,-7.883333333333334
+102321,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,1796280731,True,True,-2.816666666666667
+102322,A-EVPN-LF-2,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,1796280735,True,True,-2.75
+102338,A-EVPN-LF-2,NVE,Overlay: NVE 피어 2개 (기준 3개보다 적음),1796280774,True,True,-2.1
+102339,A-EVPN-LF-2,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),1796280774,True,True,-2.1
+102340,A-EVPN-SP-1,OSPF,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),1796280787,True,False,
+102341,A-EVPN-SP-1,BGP,BGP peer 172.16.1.41 (AS 65001) is not established,1796280846,True,False,
+102342,A-EVPN-LF-1,SNMP끊김,Cisco Nexus 9000: No SNMP data collection,1796280991,True,True,-3.4833333333333334
+102343,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,1796281072,True,True,-2.1333333333333333
+102358,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,1796281082,True,True,-1.9666666666666666
+102359,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface loopback1(VTEP-VPC-SHARED): Link down,1796281082,True,True,-1.9666666666666666
+102486,A-EVPN-LF-1,BGP,BGP peer 172.16.1.25 (AS 65001) is not established,1796281147,True,True,-0.8833333333333333
+102499,A-EVPN-LF-1,NVE,Overlay: NVE 피어 0개 (기준 3개보다 적음),1796281247,True,True,0.7833333333333333
+102500,A-EVPN-LF-1,OSPF,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),1796281247,True,True,0.7833333333333333
+102503,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-EVPN-SP-1): Link down,1796281250,True,True,0.8333333333333334
+102505,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/2(): Link down,1796281251,True,True,0.85
+102508,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,1796281252,True,True,0.8666666666666667
+102512,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,1796281253,True,True,0.8833333333333333
+102514,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/5(TEST-INTERLINK-HOST): Link down,1796281254,True,True,0.9
+102520,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/7(VPC-KEEPALIVE TO-A-EVPN-LF-2): Link down,1796281256,True,True,0.9333333333333333
+103600,B-SP-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,1796298463,True,False,
+103603,B-SP-1,OSPF,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),1796298580,True,False,
+105067,B-SP-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,1796349643,True,False,
+105146,B-LF-3,응답없음,Arista: Unavailable by ICMP ping,1796351169,True,False,
+106221,DCI-R1,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796389163,True,False,
+106222,DCI-R1,링크다운,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,1796389163,True,False,
+106223,DCI-R1,BGP,BGP peer 172.19.0.0 (AS 65001) is not established,1796389196,True,False,
+106224,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796389196,True,False,
+106240,A-BGW-1,BGP,BGP peer 172.19.0.1 (AS 65100) is not established,1796389314,True,False,
+107653,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796433606,True,False,
+107654,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796433607,True,False,
+107655,B-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 3개보다 적음),1796433745,True,False,
+107656,B-SP-1,OSPF,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),1796433759,True,False,
+107657,B-SP-2,OSPF,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),1796433782,True,False,
+107741,DCI-R2,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796436493,True,False,
+107742,DCI-R2,링크다운,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,1796436493,True,False,
+107743,DCI-R2,BGP,BGP peer 172.19.0.2 (AS 65001) is not established,1796436537,True,False,
+107744,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796436537,True,False,
+107745,A-BGW-1,BGP,BGP peer 172.19.0.3 (AS 65100) is not established,1796436714,True,False,
+107746,B-BGW-1,BGP,BGP peer 172.19.0.7 (AS 65100) is not established,1796436759,True,False,
+109878,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796525406,True,False,
+109879,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796525407,True,False,
+109880,B-LF-1,OSPF,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),1796525486,True,False,
+113152,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(TEST-L2EXT-HOST): Link down,1796607175,True,False,
+113348,B-BL-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796607755,True,False,
+113414,A-BGW-1,NVE,Overlay: NVE 피어 2개 (기준 4개보다 적음),1796607780,True,False,
+113415,B-BL-1,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796607792,True,False,
+129765,B-LF-1,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796997505,True,True,-6.583333333333333
+129766,B-LF-2,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796997528,True,False,
+129768,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796997786,True,True,-1.9

@@ -1,0 +1,6 @@
+# {{ s.name }} — Zabbix agent 2 (자동 생성). 자기 서버 상태를 {{ 'Zabbix 서버' if s.role == 'central' else '사이트 proxy' }}가 로컬로 수집
+Hostname={{ s.name }}
+Server=127.0.0.1
+ServerActive=127.0.0.1
+LogFile=/var/log/zabbix/zabbix_agent2.log
+Include=/etc/zabbix/zabbix_agent2.d/*.conf

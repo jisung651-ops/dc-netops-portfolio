@@ -1,0 +1,28 @@
+## TC-08-4 관제 독립 시험 2026-12-01 22:36:59
+[전] 콘솔 상태
+active
+콘솔 HTTP 200
+  B-SP-1 icmpping=1 마지막 수집 22:36:37
+  A-SSP-1 icmpping=1 마지막 수집 22:36:44
+  B-LF-1 icmpping=1 마지막 수집 22:36:38
+  DCI-R1 icmpping=1 마지막 수집 22:36:56
+  프록시 MGMT-SRV-A 마지막 접속 22:36:58
+  프록시 MGMT-SRV-B 마지막 접속 22:36:57
+[정지] 22:37:03
+inactive
+콘솔 HTTP 000
+[정지 중] 22:38:20 콘솔: 000
+  B-SP-1 icmpping=1 마지막 수집 22:37:37
+  A-SSP-1 icmpping=1 마지막 수집 22:37:44
+  B-LF-1 icmpping=1 마지막 수집 22:37:38
+  DCI-R1 icmpping=1 마지막 수집 22:37:56
+  프록시 MGMT-SRV-A 마지막 접속 22:38:22
+  프록시 MGMT-SRV-B 마지막 접속 22:38:21
+  정지 중 새 문제·해제 이벤트 5 건 (트리거 판정도 계속 동작)
+    22:34:42 MGMT-R-B Cisco IOS: Interface Et0/1(MGMT-LINK-2 to MGMT-R-NOC e0/2): 
+    22:34:42 MGMT-R-B Cisco IOS: Interface Et0/3(): In half-duplex mode
+    22:34:42 MGMT-R-B Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-A e0/2): In
+    22:34:42 MGMT-R-B Cisco IOS: Interface Et0/0(Site-B mgmt zone LAN (MGMT-SW-B))
+    22:34:46 MGMT-R-NOC Cisco IOS: MGMT-R-NOC has been restarted (uptime < 10m)
+active
+[재시작] 22:38:31 콘솔: 200

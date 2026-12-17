@@ -1,0 +1,222 @@
+# =====================================================================
+#  관제 맵 정의 — Zabbix 네트워크 맵(2단)을 register.py 가 자동으로 그림
+#  링크는 세부설계 3-3 링크 표에서 옮김. 포트 칸을 채우면(예: Ethernet1/1)
+#  그 포트의 "Link down" 트리거가 걸릴 때 맵의 선이 빨간 굵은 선으로 바뀜
+#  (포트를 비워 두면 선만 그림. 장비 인터페이스 자동 발견 뒤 다시 실행해야 트리거가 붙음)
+#  Site A 는 PNET 실습 노드 12대 기준 (11/30 오후, IP 배정표 Site A 담당 변경): A-OLD-LF-1·2(옛 A-BL), A-BVTEP-1·2 추가,
+#  A-BGW 는 슈퍼 스파인이 아니라 BVTEP 과 L3 Handoff. A 외부망·보더 리프 없음
+#  12/01 밤 Site A 2세대 전환: A-BVTEP-1·2·옛 A-BGW-1·2 삭제, 새 EVPN 패브릭(A-EVPN-SP-1·A-EVPN-LF-1·2·A-BGW-1) 추가.
+#    맵 왼쪽 = 1세대 F&L 범용 서비스, 오른쪽 = 2세대 퍼블릭 DC (둘 사이 링크 없음). 새 링크 포트는 장비 포트 설명에서 옮김
+# =====================================================================
+size: { width: 1600, height: 900 }   # 기본값. 대시보드에 넣는 맵은 각자 size 로 위젯 크기(반쪽 ≈ 960×480)에 맞춤 (12/01)
+
+# 위 단 (전체) — 사이트·관리망은 하위 맵 아이콘, DCI 라우터는 장비 그대로
+overview:
+  name: "MFO 전체 토폴로지"
+  size: { width: 960, height: 480 }
+  elements:
+    # 12/02: 관리망은 패브릭(사이트·DCI) 오른쪽 — 사이트 맵과 같은 규칙
+    - { submap: A,    label: "Site A (서울)",     x: 90,  y: 196 }
+    # 12/03: DCI 는 본사 자체 백본(통신사 위탁 아님) — 위치는 데이터 경로(두 사이트 BGW 사이), 관리 포트는 관리망 맵(NOC 랜)에
+    - { host: DCI-R1, label: "DCI-R1\n(서울)", x: 330, y: 200 }
+    - { host: DCI-R2, label: "DCI-R2\n(부산)", x: 430, y: 200 }
+    - { submap: B,    label: "Site B (부산)",     x: 670, y: 196 }
+    - { submap: MGMT, label: "관리망\n(전용선 서비스)", x: 800, y: 56 }   # 12/03: 새 구름 아이콘이 넓어(112) 오른쪽 끝이 잘려 옮김
+
+# 아래 단 (하위 맵) — rows: 위에서 아래로 한 줄씩, 가로는 자동으로 고르게 배치
+#   위치를 직접 정하려면 positions: { 장비: [x, y] } 로 덮어씀
+submaps:
+  # 12/01 계층 배치: 위 = 상위 계층, 아래 = 하위. 하위 장비는 자기 상위 장비 바로 밑. 관리 장비(대역 외)는 패브릭 오른쪽 세로줄 (12/02)
+  A:
+    name: "Site A (서울) 패브릭"
+    size: { width: 960, height: 480 }
+    rows:
+      - [A-SSP-1, A-SSP-2, A-BGW-1]
+      - [A-OLD-SP-1, A-NEW-SP-1, A-EVPN-SP-1]
+      - [A-EVPN-LF-1, A-EVPN-LF-2]
+      - [A-OLD-LF-1, A-OLD-LF-2, A-NEW-LF-1, A-NEW-LF-2]
+      - [MGMT-R-A, MGMT-SRV-A]
+    labels:                        # 12/06 관리망 맵과 같은 이름 (실제 장비 = 서울 관리 라우터 자리)
+      MGMT-R-A: "MGMT-R-SEOUL"
+    positions:                     # 왼쪽 1세대 F&L(범용): 슈퍼 스파인 → 스파인 → 리프 / 오른쪽 2세대 EVPN(퍼블릭): BGW → 스파인 → 리프 (12/02 계층대로 BGW 를 위로)
+      A-SSP-1:    [170, 120]       # 12/03: BGW 위 DCI 구름 자리를 내느라 전체를 아래로 (줄 간격 120)
+      A-SSP-2:    [390, 120]
+      A-OLD-SP-1: [110, 240]
+      A-NEW-SP-1: [420, 240]
+      A-OLD-LF-1: [40, 360]
+      A-OLD-LF-2: [180, 360]
+      A-NEW-LF-1: [350, 360]
+      A-NEW-LF-2: [490, 360]
+      A-BGW-1:    [700, 120]
+      A-EVPN-SP-1: [700, 240]
+      A-EVPN-LF-1: [630, 360]
+      A-EVPN-LF-2: [770, 360]
+      MGMT-R-A:   [880, 170]       # 관리 장비는 패브릭 오른쪽 세로줄 (12/02)
+      MGMT-SRV-A: [880, 320]
+    images:                        # 12/03: BGW 위 = 다른 사이트로 가는 DCI (선에 BGW DCI 포트 장애 표시)
+      - { image: MFO_cloud_dci, label: "Site B (부산) 쪽", label_location: 2, x: 676, y: 10, links: [A-BGW-1], kind: dci }
+  B:
+    name: "Site B (부산) 패브릭"
+    size: { width: 960, height: 770 }   # 12/03 외부망을 보더 위로 쌓느라 세로를 늘림 (위젯이 맞춰 줄임)
+    rows:
+      - [B-BGW-1]
+      - [B-SP-1, B-SP-2]
+      - [B-BL-1, B-BL-2, B-LF-1, B-LF-2, B-LF-3]   # B-LF-3 = ZTP 증설 (합류해 Zabbix 에 등록되면 나타남)
+      - [EXT-B-SW-1, EXT-B-SW-2, EXT-B-FW-1, EXT-B-FW-2, EXT-B-SW-3, EXT-B-SW-4, EXT-B-RT-1, EXT-B-RT-2]
+      - [MGMT-R-B, MGMT-SRV-B]
+    positions:                     # 12/03 위에서 아래로 인터넷 → 바깥 스위치 → 방화벽 → 안쪽 스위치 → 라우터 → 보더(BL·BGW) → 스파인 → 리프
+      EXT-B-SW-2: [300, 100]       #   왼쪽 줄 = 2번 계열(… → RT-2 → B-BL-1), 오른쪽 줄 = 1번 계열(… → RT-1 → B-BL-2) — 실제 결선대로라 선이 안 꼬임
+      EXT-B-SW-1: [460, 100]
+      EXT-B-FW-2: [300, 195]
+      EXT-B-FW-1: [460, 195]
+      EXT-B-SW-4: [300, 290]
+      EXT-B-SW-3: [460, 290]
+      EXT-B-RT-2: [300, 385]
+      EXT-B-RT-1: [460, 385]
+      B-BL-1:     [300, 480]
+      B-BL-2:     [460, 480]
+      B-BGW-1:    [640, 480]
+      B-SP-1:     [380, 575]
+      B-SP-2:     [560, 575]
+      B-LF-1:     [300, 670]
+      B-LF-2:     [470, 670]
+      B-LF-3:     [640, 670]
+      MGMT-R-B:   [840, 195]       # 관리 장비는 패브릭 오른쪽 세로줄 (12/02)
+      MGMT-SRV-B: [840, 385]
+    images:                        # 12/03: 장비가 아닌 그림 (구름). links = 이어 줄 장비
+      - { image: MFO_cloud_internet, x: 356, y: 6, links: [EXT-B-SW-1, EXT-B-SW-2], kind: ext }
+      - { image: MFO_cloud_dci, label: "Site A (서울) 쪽", label_location: 2, x: 616, y: 360, links: [B-BGW-1], kind: dci }   # BGW 위 = DCI
+  MGMT:
+    name: "관리망 (전용선 서비스)"     # 12/03 이름 변경 (옛: 통신사 관리 전용회선). 관리 회선만 통신사 전용선, DCI 는 본사 백본
+    size: { width: 1250, height: 680 }
+    rows:
+      - [MGMT-R-A, MGMT-R-NOC, MGMT-R-B]
+      - [MGMT-SRV-A, MGMT-SRV-CENTRAL, DCI-R1, MGMT-SRV-B, DCI-R2]
+    # 12/06 최종 전체 구성도: 사이트마다 관리 라우터 1(존 게이트웨이 · 전용선) + 관리 방화벽 1(백업 IPsec VPN), 서울 관리 스위치 1대.
+    #   4대 OSPF — 평소 전용선(라우터끼리), 끊기면 VPN(방화벽끼리). 방화벽 · 스위치 · 콘솔 서버는 그림만.
+    #   실제 라우터 MGMT-R-A = 서울 관리 라우터 · MGMT-R-NOC = 서울 관리 방화벽 · MGMT-R-B = 부산 관리 라우터 자리 (이름·아이콘만 다르게).
+    #   실제 링크 A–B = 서울–부산 전용선 · NOC–A = 서울 라우터–방화벽 안쪽 링크 → 링크 장애 표시는 실제 장비 그대로. NOC–B 직결(관리 링크 2)은 감춤.
+    #   선이 안 겹치게: 전용선은 위(y 72) · VPN 은 아래(y 602) 가장자리, 서울 스위치·서버는 그 사이 띠 안, 부산 스위치·서버는 부산 열 오른쪽 바깥
+    labels:
+      MGMT-R-A:   "MGMT-R-SEOUL"
+      MGMT-R-NOC: "MGMT-FW-SEOUL"
+    icons:
+      MGMT-R-NOC: firewall
+    label_locations:               # 라우터는 이름을 위에 (아래로 안쪽 링크가 지나감)
+      MGMT-R-A: 3
+      MGMT-R-B: 3
+    positions:                     # 서울 열 x 130 · 부산 열 x 930 (아이콘 왼쪽 위 기준)
+      MGMT-R-A:         [98, 40]
+      MGMT-R-NOC:       [98, 570]
+      MGMT-R-B:         [898, 40]
+      MGMT-SRV-CENTRAL: [380, 100]
+      DCI-R1:           [380, 200]
+      DCI-R2:           [1110, 120]     # 그림 = 부산 (실제 관리 포트·수집은 NOC 존 그대로)
+      MGMT-SRV-A:       [380, 300]
+      MGMT-SRV-B:       [1110, 280]
+    images:
+      - { id: MGMT-FW-B,      image: MFO_fw_cisco,     label: "MGMT-FW-B",      x: 898,  y: 570 }
+      - { id: MGMT-SW-SEOUL,  image: MFO_switch_cisco, label: "MGMT-SW-SEOUL",  label_location: 1, x: 230, y: 250 }
+      - { id: MGMT-SW-B,      image: MFO_switch_cisco, label: "MGMT-SW-B",      label_location: 1, x: 1000, y: 305 }
+      - { id: MGMT-CON-SEOUL, image: MFO_server,       label: "MGMT-CON-SEOUL", x: 380,  y: 400 }
+      - { id: MGMT-CON-B,     image: MFO_server,       label: "MGMT-CON-B",     x: 1110, y: 360 }
+    hide_links:                    # 이 맵에서만 감춤: 목표 설계에 없는 NOC–B 직결선, 스위치가 사이에 들어가는 서버·DCI 직결선
+      - [MGMT-R-NOC, MGMT-R-B]
+      - [MGMT-R-A, MGMT-SRV-A]
+      - [MGMT-R-B, MGMT-SRV-B]
+      - [MGMT-R-NOC, MGMT-SRV-CENTRAL]
+      - [MGMT-R-NOC, DCI-R1]
+      - [MGMT-R-NOC, DCI-R2]           # 실제 관리 포트는 NOC 랜 그대로 (그림만 부산)
+    kind_override:                 # 실제 링크를 목표 설계 모양으로 — 링크 장애 표시는 그대로
+      - { a: MGMT-R-A,   b: MGMT-R-B, kind: leased }   # 서울–부산 전용선 (라우터끼리)
+      - { a: MGMT-R-NOC, b: MGMT-R-A, kind: inner }    # 서울 라우터–방화벽 안쪽 링크
+    plan_links:
+      - { a: MGMT-R-NOC, b: MGMT-FW-B, kind: vpn }      # 백업 IPsec VPN (서울 방화벽 ↔ 부산 방화벽)
+      - { a: MGMT-R-B,   b: MGMT-FW-B, kind: inner }    # 부산 라우터–방화벽 안쪽 링크
+      # 서울: 라우터 ↔ 관리 스위치 1대 ↔ 서버
+      - { a: MGMT-R-A,      b: MGMT-SW-SEOUL,    kind: inner }
+      - { a: MGMT-SW-SEOUL, b: MGMT-SRV-CENTRAL, kind: inner }
+      - { a: MGMT-SW-SEOUL, b: DCI-R1,           kind: inner }
+      - { a: MGMT-SW-SEOUL, b: MGMT-SRV-A,       kind: inner }
+      - { a: MGMT-SW-SEOUL, b: MGMT-CON-SEOUL,   kind: inner }
+      # 부산
+      - { a: MGMT-R-B,  b: MGMT-SW-B,  kind: inner }
+      - { a: MGMT-SW-B, b: MGMT-SRV-B, kind: inner }
+      - { a: MGMT-SW-B, b: MGMT-CON-B, kind: inner }
+      - { a: MGMT-SW-B, b: DCI-R2,     kind: inner }
+
+# 위 단 링크: 사이트 ↔ DCI 는 BGW–DCI 링크에서, 관리망 ↔ 사이트 는 관리 링크에서 자동으로 만듦
+# 링크 종류별 선 (drawtype 0 실선, 2 굵은 선, 3 점선, 4 파선)
+styles:
+  underlay: { color: "7A8A99", drawtype: 0 }
+  peer:     { color: "4A90D9", drawtype: 2 }
+  dci:      { color: "E8A33D", drawtype: 2 }
+  ext:      { color: "3DAA6D", drawtype: 0 }
+  mgmt:     { color: "9B7BD1", drawtype: 2 }
+  server:   { color: "9B7BD1", drawtype: 3 }
+  leased:   { color: "9B7BD1", drawtype: 2 }   # 12/04 전용선 — 보라 굵은 실선 (구현된 mgmt 와 같은 모양)
+  vpn:      { color: "6FB1D9", drawtype: 4 }   # 12/04 백업 VPN (그림만) — 하늘색 파선
+  inner:    { color: "9B7BD1", drawtype: 0 }   # 존 안 (라우터 · 방화벽 · 스위치 · 서버) 보라 가는 실선
+problem: { color: "DD0000", drawtype: 2 }   # 링크 트리거가 걸렸을 때
+
+links:
+  # 관리 전용회선 (3-3-1)
+  - { a: MGMT-R-NOC,  a_port: "Et0/1", b: MGMT-R-A,    b_port: "Et0/1", kind: mgmt }   # 관리 링크 1
+  - { a: MGMT-R-NOC,  a_port: "Et0/2", b: MGMT-R-B,    b_port: "Et0/1", kind: mgmt }   # 관리 링크 2
+  - { a: MGMT-R-A,    a_port: "Et0/2", b: MGMT-R-B,    b_port: "Et0/2", kind: mgmt }   # 관리 링크 3 (11/30 실제 결선)
+  # 언더레이 (3-3-2 ~ 3-3-5) — Site A 포트는 12/01 장비 포트 설명(Zabbix)에서 옮김
+  - { a: A-SSP-1,     a_port: "Ethernet1/1", b: A-OLD-SP-1,  b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-SSP-1,     a_port: "Ethernet1/3", b: A-NEW-SP-1,  b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-SSP-2,     a_port: "Ethernet1/1", b: A-OLD-SP-1,  b_port: "Ethernet1/2", kind: underlay }
+  - { a: A-SSP-2,     a_port: "Ethernet1/3", b: A-NEW-SP-1,  b_port: "Ethernet1/2", kind: underlay }
+  - { a: A-OLD-SP-1,  a_port: "Ethernet1/3", b: A-OLD-LF-1,  b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-OLD-SP-1,  a_port: "Ethernet1/4", b: A-OLD-LF-2,  b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-NEW-SP-1,  a_port: "Ethernet1/3", b: A-NEW-LF-1,  b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-NEW-SP-1,  a_port: "Ethernet1/4", b: A-NEW-LF-2,  b_port: "Ethernet1/1", kind: underlay }
+  # Site A 2세대 EVPN 패브릭 (12/01 밤 구축, 장비 포트 설명 TO-… 확인)
+  - { a: A-EVPN-SP-1, a_port: "Ethernet1/1", b: A-EVPN-LF-1, b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-EVPN-SP-1, a_port: "Ethernet1/2", b: A-EVPN-LF-2, b_port: "Ethernet1/1", kind: underlay }
+  - { a: A-EVPN-SP-1, a_port: "Ethernet1/3", b: A-BGW-1,     b_port: "Ethernet1/1", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/1", b: B-LF-1,      b_port: "Ethernet1", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/2", b: B-LF-2,      b_port: "Ethernet1", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/3", b: B-BL-1,      b_port: "Ethernet1", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/4", b: B-BL-2,      b_port: "Ethernet1", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/5", b: B-BGW-1,     b_port: "Ethernet1/1", kind: underlay }
+  - { a: B-SP-2,      a_port: "Ethernet1/1", b: B-LF-1,      b_port: "Ethernet2", kind: underlay }
+  - { a: B-SP-2,      a_port: "Ethernet1/2", b: B-LF-2,      b_port: "Ethernet2", kind: underlay }
+  - { a: B-SP-2,      a_port: "Ethernet1/3", b: B-BL-1,      b_port: "Ethernet2", kind: underlay }
+  - { a: B-SP-2,      a_port: "Ethernet1/4", b: B-BL-2,      b_port: "Ethernet2", kind: underlay }
+  - { a: B-SP-2,      a_port: "Ethernet1/5", b: B-BGW-1,     b_port: "Ethernet1/2", kind: underlay }
+  - { a: B-SP-1,      a_port: "Ethernet1/6", b: B-LF-3,      b_port: "Ethernet1", kind: underlay }   # ZTP 증설 (12/01 PNET 결선)
+  - { a: B-SP-2,      a_port: "Ethernet1/6", b: B-LF-3,      b_port: "Ethernet2", kind: underlay }
+  # BGW ↔ DCI (3-3-6)
+  - { a: A-BGW-1,     a_port: "Ethernet1/3", b: DCI-R1,      b_port: "", kind: dci }   # 12/01 밤 새 A-BGW-1 (172.19.0.0/31)
+  - { a: A-BGW-1,     a_port: "Ethernet1/4", b: DCI-R2,      b_port: "", kind: dci }   # 172.19.0.2/31
+  - { a: B-BGW-1,     a_port: "Ethernet1/3", b: DCI-R1,      b_port: "", kind: dci }
+  - { a: B-BGW-1,     a_port: "Ethernet1/4", b: DCI-R2,      b_port: "", kind: dci }
+  # 보더 리프 ↔ EXT 라우터 (3-3-7)
+  - { a: B-BL-1,      a_port: "Ethernet3", b: EXT-B-RT-2,  b_port: "Et0/1", kind: ext }
+  - { a: B-BL-2,      a_port: "Ethernet3", b: EXT-B-RT-1,  b_port: "Et0/1", kind: ext }
+  # Site B 외부망 안쪽 (12/01 장비 CDP·포트 설명으로 확인). 인터넷 회선은 EXT-B-SW-1 Et0/0 (맵에 인터넷 장비 없음)
+  #   ASA 는 포트 대신 nameif(outside·inside·FOLINK) 로 트리거가 붙음
+  - { a: EXT-B-SW-1,  a_port: "Et0/1", b: EXT-B-FW-1,  b_port: "outside", kind: ext }
+  - { a: EXT-B-SW-2,  a_port: "Et0/1", b: EXT-B-FW-2,  b_port: "outside", kind: ext }
+  - { a: EXT-B-FW-1,  a_port: "GigabitEthernet0/1", b: EXT-B-SW-3, b_port: "Et0/1", kind: ext }   # 12/03: inside = Gi0/1 (ASA 트리거 이름에 맞춤)
+  - { a: EXT-B-FW-2,  a_port: "GigabitEthernet0/1", b: EXT-B-SW-4, b_port: "Et0/1", kind: ext }   # 12/03: inside = Gi0/1 (ASA 트리거 이름에 맞춤)
+  - { a: EXT-B-SW-3,  a_port: "Et0/0", b: EXT-B-RT-1,  b_port: "Et0/2", kind: ext }
+  - { a: EXT-B-SW-4,  a_port: "Et0/0", b: EXT-B-RT-2,  b_port: "Et0/2", kind: ext }
+  # 리프 쌍 peer-link (vPC / MLAG)
+  - { a: A-OLD-LF-1,  a_port: "port-channel500", b: A-OLD-LF-2,  b_port: "port-channel500", kind: peer }
+  - { a: A-NEW-LF-1,  a_port: "port-channel500", b: A-NEW-LF-2,  b_port: "port-channel500", kind: peer }
+  - { a: A-EVPN-LF-1, a_port: "port-channel500", b: A-EVPN-LF-2, b_port: "port-channel500", kind: peer }   # vPC domain 60
+  - { a: B-LF-1,      a_port: "Port-Channel10", b: B-LF-2,      b_port: "Port-Channel10", kind: peer }
+  # 외부망 이중화 묶음 (스위치 Po1, 방화벽 페일오버 링크)
+  - { a: EXT-B-SW-1,  a_port: "Po1", b: EXT-B-SW-2,  b_port: "Po1", kind: peer }
+  - { a: EXT-B-SW-3,  a_port: "Po1", b: EXT-B-SW-4,  b_port: "Po1", kind: peer }
+  - { a: EXT-B-FW-1,  a_port: "FOLINK", b: EXT-B-FW-2, b_port: "FOLINK", kind: peer }
+  # 관리 라우터 ↔ 관리 서버 (같은 존 LAN)
+  - { a: MGMT-R-NOC,  a_port: "", b: MGMT-SRV-CENTRAL, b_port: "", kind: server }
+  - { a: MGMT-R-NOC,  a_port: "", b: DCI-R1,      b_port: "", kind: server }   # 12/03 DCI 관리 포트 (NOC 랜 10.255.0.31)
+  - { a: MGMT-R-NOC,  a_port: "", b: DCI-R2,      b_port: "", kind: server }   # 10.255.0.32
+  - { a: MGMT-R-A,    a_port: "", b: MGMT-SRV-A,  b_port: "", kind: server }
+  - { a: MGMT-R-B,    a_port: "", b: MGMT-SRV-B,  b_port: "", kind: server }

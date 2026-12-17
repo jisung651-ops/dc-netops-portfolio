@@ -1,0 +1,76 @@
+# =====================================================================
+#  MFO 차별화 관제 (12/02) — mfo_checks.py 가 이 파일대로 Zabbix 에 만듦
+#  B 구성 준수 + 변경 추적 · C 오버레이 상태 · D 서비스 트리 + SLA (A 서비스 경로는 12/02 뺌 — 호스트는 범위 밖)
+#  수집: 장비 API(NX-API·eAPI)를 Zabbix Script 항목이 직접 부름 → 사이트 프록시가 실행 (외부 수집기 없음)
+#        DCI(IOS-XE)는 API 가 없어 중앙 서버가 SSH 항목으로 읽음
+#  12/02 밤 실제 장애 3건이 출발점: ① BGP·Multi-Site 는 Up 인데 사이트 간 ping 실패
+#        ② 팀원이 BGW 를 콘솔로 재구성하며 관리 설정이 빠짐 ③ boot 변수 없이 재부팅 → 부트로더
+# =====================================================================
+
+# 장비 API 계정 (전역 매크로. 암호는 비밀 매크로로 넣음 — 웹에서 안 보임)
+#   zabbix 계정(network-operator)은 show boot·running-config diff 권한이 없어 MFO 계정을 씀 (12/02 확인)
+api_macros:
+  "{$MFO.API.USER}": mfo
+  "{$MFO.API.PASSWORD}": CHANGE_ME          # 비밀 매크로
+ios_macros:                              # DCI SSH (IOS-XE)
+  "{$MFO.IOS.USER}": admin
+  "{$MFO.IOS.PASSWORD}": CHANGE_ME
+
+# 관리 기본 설정 필수 줄 (MFO 01_mgmt_baseline 이 넣는 것 중 핵심) — "이름: 정규식", Nexus·Arista 공통으로 맞게
+baseline_required:
+  username mfo: '^username mfo '
+  username zabbix: '^username zabbix '
+  SNMP 커뮤니티: '^snmp-server community '
+  중앙 로그 서버: '^logging (server|vrf \S+ host|host) 10\.255\.0\.10'
+  NTP: '^ntp server '
+
+# 장비 종류별 템플릿 (zabbix.yml kinds 에 이름을 넣어 register.py 가 붙임)
+templates:
+  nxos:
+    name: "MFO Nexus 오버레이·준수 (NX-API)"
+    overlay_js: js/nxos_overlay.js
+    compliance_js: js/nxos_compliance.js
+  eos:
+    name: "MFO Arista 오버레이·준수 (eAPI)"
+    overlay_js: js/eos_overlay.js
+    compliance_js: js/eos_compliance.js
+intervals: { overlay: 1m, compliance: 5m, path: 1m }
+
+# A. 서비스 경로 — 12/02 뺌: 시험 호스트(VPCS)는 시연 소품이고 우리 범위는 DC 패브릭. 호스트가 꺼지면 경로 장애로 잘못 뜸
+#   (실무도 고객 서버는 고객 몫). 데이터 경로까지 보려면 리프마다 테넌트 VRF 감시용 루프백을 두는 방식이 표준 — 팀 장비·BGW 필터 변경이 필요해 보류
+paths: []
+
+# B. DCI 저장 안 한 변경 (IOS-XE SSH) — 12/02 DCI-R1·R2 에 진단 ACL 이 저장 안 된 채 남아 있던 것
+dci_unsaved:
+  hosts: [DCI-R1, DCI-R2]
+  ssh_options: "KexAlgorithms=diffie-hellman-group14-sha1;HostkeyAlgorithms=ssh-rsa"
+  # 팀이 두기로 한 미저장 ACL — 이 ACL 본문과 access-group 줄은 세지 않음 (그 밖의 미저장 줄은 그대로 경고)
+  #   DBG-VXLAN: 12/02 사이트 간 진단용, 모두 허용, 저장하지 않고 그대로 두기로 함 (12/02 사용자 결정)
+  accepted_acls: [DBG-VXLAN]
+
+# 호스트 태그 (register.py 가 붙임) → 서비스가 이 태그로 장애를 모음
+#   mfo.fabric: A-2세대 / A-1세대 / B / DCI     mfo.role: spine·leaf·border·bgw
+# D. 서비스 트리 + SLA — 장애의 태그로 서비스 상태를 계산 (Zabbix 7.0 Services)
+services:
+  - name: "퍼블릭 DC (TN-INTERLINK)"
+    children:
+      - { name: "사이트 간 연결 (Multi-Site)", problem_tags: { mfo.layer: multisite }, tags: { sla: public-dc } }
+      - { name: "EVPN Multi-Site (BGW)", problem_tags: { mfo.role: bgw } }
+      - { name: "DCI 언더레이",          problem_tags: { mfo.fabric: DCI } }
+      - { name: "Site A 2세대 패브릭",   problem_tags: { mfo.fabric: A-2세대 } }
+      - { name: "Site B 패브릭",         problem_tags: { mfo.fabric: B } }
+  - name: "범용 서비스 (1세대 NTP-SVC · SYSLOG-SVC)"   # 12/03 본사 인트라(TN-INTRA) → 범용 서비스
+    children:
+      - { name: "Site A 1세대 패브릭",   problem_tags: { mfo.fabric: A-1세대 } }
+  - name: "구성 준수"
+    children:
+      - { name: "부팅·저장·관리 설정",   problem_tags: { mfo.check: compliance } }
+      - { name: "설정 변경 기록",        problem_tags: { mfo.check: change } }
+
+# SLA = 사이트 간 연결 가용성 (BGW 의 Multi-Site DCI·패브릭 링크). 장비 경고(CPU·미저장 등)는 서비스 트리에는 보이지만 SLA 에는 안 셈
+sla:
+  name: "퍼블릭 DC 사이트 간 가용성"
+  slo: 99.9
+  period: 0                 # 0 = 일 단위 보고
+  timezone: Asia/Seoul
+  service_tags: { sla: public-dc }

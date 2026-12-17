@@ -1,0 +1,141 @@
+# 자동 생성 파일 — 직접 고치지 말고 inventory/devices.yml 을 고친 뒤 'mfo/run inventory'
+all:
+  children:
+    bgw:
+      hosts:
+        A-BGW-1: null
+        B-BGW-1: null
+    border:
+      hosts:
+        B-BL-1: null
+        B-BL-2: null
+    eos:
+      hosts:
+        B-LF-1:
+          ansible_host: 10.255.2.41
+          mfo_site: B
+          mfo_role: leaf
+        B-LF-2:
+          ansible_host: 10.255.2.42
+          mfo_site: B
+          mfo_role: leaf
+        B-BL-1:
+          ansible_host: 10.255.2.51
+          mfo_site: B
+          mfo_role: border
+        B-BL-2:
+          ansible_host: 10.255.2.52
+          mfo_site: B
+          mfo_role: border
+        B-LF-3:
+          ansible_host: 10.255.2.43
+          mfo_site: B
+          mfo_role: leaf
+    leaf:
+      hosts:
+        A-NEW-LF-1: null
+        A-NEW-LF-2: null
+        A-OLD-LF-1: null
+        A-OLD-LF-2: null
+        A-EVPN-LF-1: null
+        A-EVPN-LF-2: null
+        B-LF-1: null
+        B-LF-2: null
+        B-LF-3: null
+    nxos:
+      hosts:
+        A-SSP-1:
+          ansible_host: 10.255.1.11
+          mfo_site: A
+          mfo_role: spine
+        A-SSP-2:
+          ansible_host: 10.255.1.12
+          mfo_site: A
+          mfo_role: spine
+        A-OLD-SP-1:
+          ansible_host: 10.255.1.21
+          mfo_site: A
+          mfo_role: spine
+        A-NEW-SP-1:
+          ansible_host: 10.255.1.23
+          mfo_site: A
+          mfo_role: spine
+        A-NEW-LF-1:
+          ansible_host: 10.255.1.45
+          mfo_site: A
+          mfo_role: leaf
+        A-NEW-LF-2:
+          ansible_host: 10.255.1.46
+          mfo_site: A
+          mfo_role: leaf
+        A-OLD-LF-1:
+          ansible_host: 10.255.1.51
+          mfo_site: A
+          mfo_role: leaf
+        A-OLD-LF-2:
+          ansible_host: 10.255.1.52
+          mfo_site: A
+          mfo_role: leaf
+        A-BGW-1:
+          ansible_host: 10.255.1.61
+          mfo_site: A
+          mfo_role: bgw
+        A-EVPN-SP-1:
+          ansible_host: 10.255.1.25
+          mfo_site: A
+          mfo_role: spine
+        A-EVPN-LF-1:
+          ansible_host: 10.255.1.41
+          mfo_site: A
+          mfo_role: leaf
+        A-EVPN-LF-2:
+          ansible_host: 10.255.1.42
+          mfo_site: A
+          mfo_role: leaf
+        B-BGW-1:
+          ansible_host: 10.255.2.61
+          mfo_site: B
+          mfo_role: bgw
+        B-SP-1:
+          ansible_host: 10.255.2.21
+          mfo_site: B
+          mfo_role: spine
+        B-SP-2:
+          ansible_host: 10.255.2.22
+          mfo_site: B
+          mfo_role: spine
+    site_a:
+      hosts:
+        A-SSP-1: null
+        A-SSP-2: null
+        A-OLD-SP-1: null
+        A-NEW-SP-1: null
+        A-NEW-LF-1: null
+        A-NEW-LF-2: null
+        A-OLD-LF-1: null
+        A-OLD-LF-2: null
+        A-BGW-1: null
+        A-EVPN-SP-1: null
+        A-EVPN-LF-1: null
+        A-EVPN-LF-2: null
+    site_b:
+      hosts:
+        B-BGW-1: null
+        B-SP-1: null
+        B-SP-2: null
+        B-LF-1: null
+        B-LF-2: null
+        B-BL-1: null
+        B-BL-2: null
+    spine:
+      hosts:
+        A-SSP-1: null
+        A-SSP-2: null
+        A-OLD-SP-1: null
+        A-NEW-SP-1: null
+        A-EVPN-SP-1: null
+        B-SP-1: null
+        B-SP-2: null
+    ztp_b:
+      hosts:
+        B-LF-3: null

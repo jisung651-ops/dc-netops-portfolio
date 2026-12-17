@@ -1,0 +1,42 @@
+# 테넌트 배포 — 정책 파일(policy/tenants.yml)대로 leaf·border·bgw 에 넣는다
+# 장비에 이미 있는 줄은 건너뛰고(match line) 없는 줄만 넣는다 → 수동 구축분과 같으면 바뀌는 것 없음
+# 실행:
+#   mfo/run validate --strict                                                 # 정책 검사 먼저
+#   ansible-playbook playbooks/02_tenants_deploy.yml --check --diff           # 미리 보기 (바뀔 줄만)
+#   ansible-playbook playbooks/02_tenants_deploy.yml [--limit site_b]         # 적용
+- name: 테넌트 설정 파일 만들기 (장비에 넣지 않음)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tags: [render]
+  tasks:
+    - name: 실행 시각
+      ansible.builtin.set_fact:
+        mfo_stamp_fact: "{{ now(fmt='%Y%m%d-%H%M%S') }}"
+
+    - name: 정책 검사 + 설정 생성 (오류가 있으면 여기서 멈춤)
+      ansible.builtin.command: "{{ mfo_run }} render --plain --out {{ mfo_out }}"
+      changed_when: false
+      check_mode: false
+
+- name: 테넌트 설정 넣기
+  hosts: leaf:border:bgw:vtep   # vtep = Site A BVTEP (12/01 F&L 포함)
+  gather_facts: false
+  serial: 5
+  vars:
+    mfo_stamp: "{{ hostvars['localhost']['mfo_stamp_fact'] }}"
+  tasks:
+    - name: 설정 넣기
+      ansible.builtin.include_tasks: ../tasks/push_config.yml
+      vars:
+        cfg_file: "{{ mfo_out }}/{{ inventory_hostname }}.cfg"
+
+- name: 변경 기록
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    mfo_job: 테넌트 배포
+    mfo_changed_hosts: "{{ groups['all'] | map('extract', hostvars) | selectattr('mfo_changed', 'defined') | selectattr('mfo_changed') | map(attribute='inventory_hostname') | list }}"
+  tasks:
+    - ansible.builtin.include_tasks: ../tasks/log_change.yml

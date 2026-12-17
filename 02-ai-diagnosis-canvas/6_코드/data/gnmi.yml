@@ -1,0 +1,6 @@
+targets:
+  - {name: B-LF-1, ip: 10.255.2.41}
+  - {name: B-LF-2, ip: 10.255.2.42}
+  - {name: B-LF-3, ip: 10.255.2.43}
+  - {name: B-BL-1, ip: 10.255.2.51}
+  - {name: B-BL-2, ip: 10.255.2.52}

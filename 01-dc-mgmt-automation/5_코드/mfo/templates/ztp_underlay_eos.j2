@@ -1,0 +1,48 @@
+! generated from MFO policy (underlay.devices.{{ d.name }}), same shape as Site B Arista leaves
+! Spine side is prepared in advance (12/01 decision). ZTP never touches spines.
+ip routing
+!
+{% for l in u.links %}
+interface {{ l.ifn }}
+   description TO-{{ l.peer }}
+   mtu 9000
+   no switchport
+   ip address {{ l.ip }}
+   ip ospf network point-to-point
+!
+{% endfor %}
+interface Loopback0
+   description RID-BGP
+   ip address {{ u.lo0 }}/32
+!
+interface Loopback1
+   description VTEP
+   ip address {{ u.lo1 }}/32
+!
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+!
+router bgp {{ u.asn }}
+   router-id {{ u.bgp_id }}
+   no bgp default ipv4-unicast
+   maximum-paths 8
+   neighbor SPINE peer group
+   neighbor SPINE remote-as {{ u.asn }}
+   neighbor SPINE update-source Loopback0
+   neighbor SPINE send-community extended
+{% for p in u.peers %}
+   neighbor {{ p.ip }} peer group SPINE
+   neighbor {{ p.ip }} description {{ p.name }}
+{% endfor %}
+   !
+   address-family evpn
+      neighbor SPINE activate
+!
+router ospf {{ u.ospf }}
+   router-id {{ u.ospf_id }}
+{% for n in u.networks %}
+   network {{ n }}
+{% endfor %}
+   max-lsa 12000
+   maximum-paths 8

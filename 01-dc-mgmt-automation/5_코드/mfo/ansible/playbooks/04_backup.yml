@@ -1,0 +1,23 @@
+# 설정 백업 — 모든 Nexus·Arista 의 running-config 를 mfo/backups/<장비>/ 에 저장 (원복 기준)
+# 실행: ansible-playbook playbooks/04_backup.yml [--limit site_a]
+- name: 설정 백업
+  hosts: nxos:eos
+  gather_facts: false
+  vars:
+    mfo_stamp: "{{ now(fmt='%Y%m%d-%H%M%S') }}"
+  tasks:
+    - name: Nexus 백업
+      cisco.nxos.nxos_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ mfo_backup_dir }}/{{ inventory_hostname }}"
+          filename: "{{ inventory_hostname }}_{{ mfo_stamp }}.cfg"
+      when: ansible_network_os == 'cisco.nxos.nxos'
+
+    - name: Arista 백업
+      arista.eos.eos_config:
+        backup: true
+        backup_options:
+          dir_path: "{{ mfo_backup_dir }}/{{ inventory_hostname }}"
+          filename: "{{ inventory_hostname }}_{{ mfo_stamp }}.cfg"
+      when: ansible_network_os == 'arista.eos.eos'

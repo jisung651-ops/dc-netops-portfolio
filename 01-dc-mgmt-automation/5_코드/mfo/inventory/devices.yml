@@ -1,0 +1,52 @@
+# =====================================================================
+#  MFO 대상 장비 목록 — 12/01 밤 Site A 2세대 패브릭 전환 (구축 완료, 장비에서 이름·AS 65001·Lo0 확인)
+#  전환 전 목록(F&L BVTEP·옛 BGW)은 tests/fixtures/devices_1201_gen1.yml
+#  - A-BVTEP-1·2, 옛 A-BGW-1·2 삭제 (팀 확정) → 핸드오프 없음
+#  - 새 2세대 EVPN 패브릭 4대 (PNET3 .148): A-BGW-1(.61 재사용) · A-EVPN-SP-1 · A-EVPN-LF-1·2, 장비별 overlay: evpn
+#  - Site A 기본 방식은 그대로 flood-learn (1세대 인트라 패브릭 8대)
+#  - 새 리프 A-EVPN-LF-1·2 = vPC 쌍 (domain 60, 공용 VTEP 172.17.1.106), 이미지 nxos64-cs-lite 10.3.8
+# =====================================================================
+mgmt:
+  central_server: 10.255.0.10
+  accounts: { admin: admin, mfo: mfo, zabbix: zabbix }
+
+# overlay: evpn = 2세대(nxos.j2·eos.j2) / flood-learn = 1세대 F&L(nxos_fl.j2: 멀티캐스트 BUM, BVTEP HSRP 게이트웨이, BGW 핸드오프) — 둘 다 배포·점검 대상 (12/01)
+# vtep_asn: F&L 사이트 BVTEP 의 BGP AS (BGW 와 VRF 안 eBGP), vpc_peer_link: 새 VLAN 을 허용할 vPC 피어링크
+sites:
+  A: { asn: 65001, mgmt_zone: 10.255.1.0/24, overlay: flood-learn, vpc_peer_link: port-channel500,
+       stp_priority: 8192, infra_vlans: { leaf: [3901] } }   # 피어링크·STP 줄 = 테넌트 VLAN + 인프라 VLAN (구축 값)
+  B: { asn: 65002, mgmt_zone: 10.255.2.0/24, overlay: evpn }
+
+# 핸드오프 없음 — BVTEP·옛 BGW 삭제, 1·2세대 사이 통신 안 함 (12/01 밤 결정)
+
+devices:
+  # Site A 1세대 인트라 패브릭 (Nexus 8대, VXLAN F&L) — PNET 실습 노드 기준, 관리 IP는 IP 배정표 3-2 (11/30)
+  - { name: A-SSP-1,    site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.11 }
+  - { name: A-SSP-2,    site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.12 }
+  - { name: A-OLD-SP-1, site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.21 }
+  - { name: A-NEW-SP-1, site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.23 }
+  - { name: A-NEW-LF-1, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.45 }   # vPC 쌍
+  - { name: A-NEW-LF-2, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.46 }
+  - { name: A-OLD-LF-1, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.51 }   # vPC 쌍, 옛 A-BL-1 (관리 IP 유지)
+  - { name: A-OLD-LF-2, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.52 }   # 옛 A-BL-2
+
+  # Site A 2세대 EVPN 패브릭 (12/01 밤, PNET3 .148) — 퍼블릭 DC (Site B 와 EVPN Multi-Site). 1세대와 연결 없음
+  - { name: A-BGW-1,     site: A, role: bgw,   platform: nxos, mgmt_ip: 10.255.1.61, overlay: evpn }   # 옛 A-BGW-1 자리 재사용
+  - { name: A-EVPN-SP-1, site: A, role: spine, platform: nxos, mgmt_ip: 10.255.1.25, overlay: evpn }
+  - { name: A-EVPN-LF-1, site: A, role: leaf,  platform: nxos, mgmt_ip: 10.255.1.41, overlay: evpn,
+      vpc_peer_link: port-channel500, infra_vlans: [3901] }   # Anycast GW, vPC 쌍 — peer-link 허용 VLAN 을 MFO 가 맞춤 (12/02)
+  - { name: A-EVPN-LF-2, site: A, role: leaf,  platform: nxos, mgmt_ip: 10.255.1.42, overlay: evpn,
+      vpc_peer_link: port-channel500, infra_vlans: [3901] }
+
+  # Site B (Nexus 3대 + Arista 4대, 2세대 BGP EVPN)
+  - { name: B-BGW-1,    site: B, role: bgw,    platform: nxos, mgmt_ip: 10.255.2.61 }
+  - { name: B-SP-1,     site: B, role: spine,  platform: nxos, mgmt_ip: 10.255.2.21 }
+  - { name: B-SP-2,     site: B, role: spine,  platform: nxos, mgmt_ip: 10.255.2.22 }
+  - { name: B-LF-1,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.41 }   # MLAG 쌍
+  - { name: B-LF-2,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.42 }
+  - { name: B-BL-1,     site: B, role: border, platform: eos,  mgmt_ip: 10.255.2.51 }
+  - { name: B-BL-2,     site: B, role: border, platform: eos,  mgmt_ip: 10.255.2.52 }
+
+  # ZTP 증설 (12/01 팀 협의) — 새 Arista 리프, 외부망 없음. 설정 없이 켜면 MGMT-SRV-B 의 DHCP·ZTP 로 받음
+  #   ztp: pending = 콘솔 "장비 증설(ZTP)"에서 승인할 후보. 사이트 장비 목록에는 합류(Day-1·Zabbix 끝) 뒤에 들어감
+  - { name: B-LF-3,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.43, ztp: pending }

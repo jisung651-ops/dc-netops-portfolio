@@ -1,0 +1,58 @@
+{#- =====================================================================
+    Arista 테넌트 설정 (leaf / border) — MFO 정책 파일에서 생성
+    border는 VRF만 (서버 네트워크·가상 MAC 없음, 외부 연결은 구축·EXTERNAL)
+    전제: 언더레이·BGP EVPN 이웃·Vxlan1 기본(source-interface, udp-port)·MLAG은
+          사이트별 구축 담당(A·B)이 이미 넣어 둠. 이 파일은 테넌트 부분만.
+    Arista는 L3 VNI용 VLAN이 필요 없음 (vxlan vrf ... vni 로 바로 연결)
+    변수: device, asn, defaults, vrfs[], networks[], lo0
+    RD: defaults.rd = manual 이면 VRF RD = <Lo0>:<L3 VNI>, L2(VLAN) RD = auto (B-LF·B-BL 장비 값과 같음, 11/30)
+    SVI 설명 <이름>-GW·MTU 9000(업링크 MTU), redistribute connected 는 leaf 만 — 12/01 Site B 구축 값에 맞춤
+    SVI 'no shutdown' 은 EOS 기본값이라 running-config 에 안 보임 → 넣으면 매번 '바뀜'으로 잡혀 뺌
+    ===================================================================== -#}
+{%- set rt = defaults.rt_asn %}
+! ==== MFO 생성: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, EOS) ====
+{% if device.role == 'leaf' %}
+ip virtual-router mac-address {{ defaults.anycast_gw_mac | mac_eos }}
+{% endif %}
+{% for t in vrfs %}
+! ---- 테넌트 {{ t.name }} (L3 VNI {{ t.l3vni }}) ----
+vrf instance {{ t.name }}
+ip routing vrf {{ t.name }}
+{% endfor %}
+{% for n in networks %}
+! ---- 네트워크 {{ n.name }} ({{ n.tenant }}, VLAN {{ n.vlan }} / VNI {{ n.vni }}{{ ', 사이트 간 확장' if n.stretched }}) ----
+vlan {{ n.vlan }}
+   name {{ n.name }}
+{% if n.gw %}
+interface Vlan{{ n.vlan }}
+   description {{ n.name }}-GW
+   mtu 9000
+   vrf {{ n.tenant }}
+   ip address virtual {{ n.gw }}
+{% endif %}
+{% endfor %}
+{% if vrfs or networks %}
+interface Vxlan1
+{% for n in networks %}
+   vxlan vlan {{ n.vlan }} vni {{ n.vni }}
+{% endfor %}
+{% for t in vrfs %}
+   vxlan vrf {{ t.name }} vni {{ t.l3vni }}
+{% endfor %}
+router bgp {{ asn }}
+{% for n in networks %}
+   vlan {{ n.vlan }}
+      rd {{ 'auto' if defaults.rd == 'manual' else defaults.rd }}
+      route-target both {{ rt }}:{{ n.vni }}
+      redistribute learned
+{% endfor %}
+{% for t in vrfs %}
+   vrf {{ t.name }}
+      rd {{ (lo0 ~ ':' ~ t.l3vni) if defaults.rd == 'manual' else defaults.rd }}
+      route-target import evpn {{ rt }}:{{ t.l3vni }}
+      route-target export evpn {{ rt }}:{{ t.l3vni }}
+{% if device.role == 'leaf' %}
+      redistribute connected
+{% endif %}
+{% endfor %}
+{% endif %}

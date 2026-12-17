@@ -1,0 +1,36 @@
+#!/bin/bash
+# {{ s.name }} — 방화벽 (관리망_구성_초안 9.3). 자동 생성, 직접 고치지 말 것
+# NIC3({{ c.nic_names.internet }}, 공인 IP)로 들어오는 연결은 전부 차단 — 인터넷에 직접 노출되므로
+set -euo pipefail
+ufw --force reset >/dev/null
+ufw default deny incoming
+ufw default allow outgoing
+ufw default deny routed                       # 서버는 망 사이를 라우팅하지 않음
+
+# NIC2 강의실 망 — 팀원·관리자 접속
+{% if s.role == 'central' %}
+ufw allow in on {{ c.nic_names.classroom }} to any port 22,80,443,{{ c.mfo_web_port }} proto tcp comment 'SSH, Zabbix web, MFO console'
+{% else %}
+ufw allow in on {{ c.nic_names.classroom }} to any port 22,{{ c.mfo_web_port }} proto tcp comment 'SSH, site local screen'
+{% endif %}
+
+# NIC1 관리망
+{% if s.role == 'central' %}
+ufw allow in on {{ c.nic_names.mgmt }} from {{ c.mgmt_supernet }} to any port 10051 proto tcp comment 'Zabbix proxies (active)'
+ufw allow in on {{ c.nic_names.mgmt }} from {{ c.mgmt_supernet }} to any port 514 proto udp comment 'syslog from all devices'
+ufw allow in on {{ c.nic_names.mgmt }} from {{ zone_net }} to any port 162 proto udp comment 'SNMP traps (NOC: DCI, MGMT-R-NOC)'
+ufw allow in on {{ c.nic_names.mgmt }} from {{ c.mgmt_supernet }} to any port 123 proto udp comment 'NTP to MGMT-R-NOC (central = time source, 12/01)'
+{% for ip in site_servers %}
+ufw allow in on {{ c.nic_names.mgmt }} from {{ ip }} to any port 22 proto tcp comment 'site server git sync'
+{% endfor %}
+{% else %}
+ufw allow in on {{ c.nic_names.mgmt }} from {{ c.central_ip }} to any port 22,{{ c.mfo_api_port }} proto tcp comment 'central MFO -> site controller'
+ufw allow in on {{ c.nic_names.mgmt }} from {{ c.mgmt_supernet }} to any port 514 proto udp comment 'syslog'
+ufw allow in on {{ c.nic_names.mgmt }} from {{ zone_net }} to any port 162 proto udp comment 'SNMP traps (zone devices)'
+# (선택 과제 ZTP) DHCP — 쓰게 되면 주석 해제
+# ufw allow in on {{ c.nic_names.mgmt }} to any port 67 proto udp comment 'DHCP for ZTP'
+{% endif %}
+
+# NIC3 인터넷 — 허용 규칙 없음 (기본 deny)
+ufw --force enable
+ufw status verbose

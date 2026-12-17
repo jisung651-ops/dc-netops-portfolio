@@ -1,0 +1,174 @@
+
+[15:00:54] ##### 시험 1: 중앙 정상 — 중앙 지시 → 사이트 B 실행 → 결과·백업 회수
+$ mfo-central status
+중앙 원본 정책 버전: 2b37349
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+A     정상      2b37349    15    -                     -
+B     정상      2b37349    7     -                     -
+(걸린 시간 1초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1,B-SP-1
+[15:00:55] 지시: 01_mgmt_baseline 미리보기, 정책 2b37349, 사이트 B, 장비 B-LF-1,B-SP-1
+[15:00:55] 사이트 B: 접수 20261130-150055-B
+[15:01:31] 사이트 B: 끝 (done, 36초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+B     B-SP-1        변경 없음          7     0     0       0
+      (정책)          2b37349 중앙 원본
+      (백업)          새 백업 499b658, 중앙 전송 1건
+
+요약: 미리보기 성공 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 37초)
+$ mfo-central backups --site B -n 3
+== 사이트 B (backups.git 브랜치 site-B)
+499b658 11/30 15:01 20261130-150055-B 01_mgmt_baseline 미리보기 직전 백업, 정책 2b37349, 실행 operator
+
+ B-SP-1.cfg | 187 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+7b44c2d 11/30 14:52 20261130-145220-B 01_mgmt_baseline 미리보기 직전 백업, 정책 6c8ca73, 실행 operator
+
+ B-LF-1.cfg | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+(걸린 시간 1초)
+
+[15:01:32] ##### 시험 2: 중앙 ↔ 사이트 B MFO 통신 차단 (사이트 B에서 8443 들어옴·git 22 나감 DROP, Zabbix 10051 은 그대로)
+-A INPUT -s 10.255.0.10/32 -p tcp -m tcp --dport 8443 -m comment --comment mfo-test -j DROP
+-A OUTPUT -d 10.255.0.10/32 -p tcp -m tcp --dport 22 -m comment --comment mfo-test -j DROP
+$ mfo-central status
+중앙 원본 정책 버전: 2b37349
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+A     정상      2b37349    15    -                     -
+B     안 됨     -          -     -                     timed out
+(걸린 시간 11초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1
+어느 사이트 장비인지 모름 (또는 그 사이트 연결 안 됨): B-LF-1
+(걸린 시간 11초)
+
+[15:01:55] ##### 시험 2-2: 사이트 B 서버에서 로컬 모드로 직접 실행
+$ mfo-central status
+[로컬 모드] 사이트 B 서버에서 실행 — 자기 사이트만
+로컬 사본 정책 버전: 2b37349
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+B     정상      2b37349    7     -                     20261130-150055-B 01_mgmt_baseline done
+(걸린 시간 1초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1,B-SP-1
+[로컬 모드] 사이트 B 서버에서 직접 실행 (중앙 거치지 않음)
+[15:01:56] 지시: 01_mgmt_baseline 미리보기, 정책 2b37349, 사이트 B, 장비 B-LF-1,B-SP-1
+[15:01:57] 사이트 B: 접수 20261130-150157-B
+[15:03:57] 사이트 B: 끝 (failed, 120초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     -             failed        Command '['git', '-C', '/opt/mfo', 'fetch', '-q', 'origin', 'main']' timed out after 120 seconds
+
+요약: 미리보기 문제 1건 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 121초)
+$ cd /opt/mfo-backups && git log --oneline -n 3 && git status -sb | head -1
+499b658 20261130-150055-B 01_mgmt_baseline 미리보기 직전 백업, 정책 2b37349, 실행 operator
+7b44c2d 20261130-145220-B 01_mgmt_baseline 미리보기 직전 백업, 정책 6c8ca73, 실행 operator
+## site-B
+(걸린 시간 0초)
+
+[15:03:57] ##### 시험 2-3: 차단 해제 → 중앙에서 다시 지시 (밀린 백업 전송 확인)
+차단 규칙 없음
+$ mfo-central status
+중앙 원본 정책 버전: 2b37349
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+A     정상      2b37349    15    -                     -
+B     정상      2b37349    7     -                     20261130-150157-B 01_mgmt_baseline failed
+(걸린 시간 1초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1
+[15:04:01] 지시: 01_mgmt_baseline 미리보기, 정책 2b37349, 사이트 B, 장비 B-LF-1
+[15:04:01] 사이트 B: 접수 20261130-150401-B
+[15:04:22] 사이트 B: 끝 (done, 21초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+      (정책)          2b37349 중앙 원본
+      (백업)          변경 없음 (1대 확인)
+
+요약: 미리보기 성공 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 22초)
+$ mfo-central backups --site B -n 3
+== 사이트 B (backups.git 브랜치 site-B)
+499b658 11/30 15:01 20261130-150055-B 01_mgmt_baseline 미리보기 직전 백업, 정책 2b37349, 실행 operator
+
+ B-SP-1.cfg | 187 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+7b44c2d 11/30 14:52 20261130-145220-B 01_mgmt_baseline 미리보기 직전 백업, 정책 6c8ca73, 실행 operator
+
+ B-LF-1.cfg | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+(걸린 시간 1초)
+
+[15:04:23] ##### 시험 3: 관리 링크 단절 — MGMT-R-NOC e0/2 (NOC–B) shutdown
+show ip route 10.255.2.0 | i via|\*
+  Known via "ospf 1", distance 110, metric 20, type intra area
+  * 10.255.255.6, from 10.255.2.1, 01:24:33 ago, via Ethernet0/2
+MGMT-R-NOC#
+$ mtr -n -r -c 3 10.255.2.10
+Start: 2026-11-30T15:04:28+0900
+HOST: MGMT-SRV-CENTRAL            Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 10.255.0.1                 0.0%     3    1.0   1.0   1.0   1.1   0.1
+  2.|-- 10.255.255.6               0.0%     3    1.8   1.5   1.3   1.8   0.2
+  3.|-- 10.255.2.10                0.0%     3    1.7   1.7   1.6   1.8   0.1
+(걸린 시간 8초)
+[15:04:39] e0/2 shutdown
+
+Nov 30 15:04:26.043: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.2.1 on Ethernet0/2 from FULL to DOWN, Neighbor Down: Interface down or detached
+Nov 30 15:04:26.727: %SYS-5-CONFIG_I: Configured from console by console
+MGMT-R-NOC#
+Nov 30 15:04:28.045: %LINK-5-CHANGED: Interface Ethernet0/2, changed state to administratively down
+Nov 30 15:04:29.048: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to down
+MGMT-R-NOC#show ip route 10.255.2.0 | i via|\*
+  Known via "ospf 1", distance 110, metric 30, type intra area
+  * 10.255.255.2, from 10.255.2.1, 00:00:11 ago, via Ethernet0/1
+MGMT-R-NOC#
+$ mtr -n -r -c 3 10.255.2.10
+Start: 2026-11-30T15:04:57+0900
+HOST: MGMT-SRV-CENTRAL            Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 10.255.0.1                 0.0%     3    1.1   1.1   0.9   1.2   0.1
+  2.|-- 10.255.255.2               0.0%     3    1.7   1.7   1.5   1.8   0.1
+  3.|-- 10.255.255.10              0.0%     3    1.9   1.7   1.4   2.0   0.3
+  4.|-- 10.255.2.10                0.0%     3    2.0   2.2   2.0   2.3   0.1
+(걸린 시간 8초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1,B-SP-1
+[15:05:05] 지시: 01_mgmt_baseline 미리보기, 정책 2b37349, 사이트 B, 장비 B-LF-1,B-SP-1
+[15:05:05] 사이트 B: 접수 20261130-150505-B
+[15:05:38] 사이트 B: 끝 (done, 33초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+B     B-SP-1        변경 없음          7     0     0       0
+      (정책)          2b37349 중앙 원본
+      (백업)          변경 없음 (2대 확인)
+
+요약: 미리보기 성공 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 34초)
+[15:05:41] e0/2 no shutdown (단절 65초)
+
+Nov 30 15:05:28.596: %SYS-5-CONFIG_I: Configured from console by console
+MGMT-R-NOC#
+Nov 30 15:05:29.932: %LINK-3-UPDOWN: Interface Ethernet0/2, changed state to up
+Nov 30 15:05:30.936: %LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to up
+MGMT-R-NOC#
+Nov 30 15:05:35.643: %OSPF-5-ADJCHG: Process 1, Nbr 10.255.2.1 on Ethernet0/2 from LOADING to FULL, Loading Done
+MGMT-R-NOC#show ip ospf neighbor
+
+Neighbor ID     Pri   State           Dead Time   Address         Interface
+10.255.2.1        0   FULL/  -        00:00:36    10.255.255.6    Ethernet0/2
+10.255.1.1        0   FULL/  -        00:00:39    10.255.255.2    Ethernet0/1
+MGMT-R-NOC#
+show ip route 10.255.2.0 | i via|\*
+  Known via "ospf 1", distance 110, metric 20, type intra area
+  * 10.255.255.6, from 10.255.2.1, 00:00:15 ago, via Ethernet0/2
+MGMT-R-NOC#
+$ mtr -n -r -c 3 10.255.2.10
+Start: 2026-11-30T15:06:06+0900
+HOST: MGMT-SRV-CENTRAL            Loss%   Snt   Last   Avg  Best  Wrst StDev
+  1.|-- 10.255.0.1                 0.0%     3    1.0   1.1   0.8   1.5   0.4
+  2.|-- 10.255.255.6               0.0%     3    2.2   1.5   0.9   2.2   0.7
+  3.|-- 10.255.2.10                0.0%     3    1.6   1.8   1.6   1.9   0.1
+(걸린 시간 8초)
+차단 규칙 없음
+
+[15:06:15] 끝 — 차단 규칙 정리 완료

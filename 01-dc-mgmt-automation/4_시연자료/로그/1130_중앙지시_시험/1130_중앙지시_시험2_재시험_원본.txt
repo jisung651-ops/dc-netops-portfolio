@@ -1,0 +1,80 @@
+
+[15:07:22] ##### 시험 2: 중앙 ↔ 사이트 B MFO 통신 차단 (사이트 B에서 8443 들어옴·git 22 나감 DROP, Zabbix 10051 은 그대로)
+-A INPUT -s 10.255.0.10/32 -p tcp -m tcp --dport 8443 -m comment --comment mfo-test -j DROP
+-A OUTPUT -d 10.255.0.10/32 -p tcp -m tcp --dport 22 -m comment --comment mfo-test -j DROP
+$ mfo-central status
+중앙 원본 정책 버전: 8051f59
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+A     정상      8051f59    15    -                     -
+B     안 됨     -          -     -                     timed out
+(걸린 시간 11초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1
+[15:07:46] 지시 못 함: B-LF-1 — 연결 안 되는 사이트 B(timed out). 그 사이트 서버에서 로컬 모드로 실행 가능 (mfo-central run ...)
+(걸린 시간 11초)
+
+[15:07:46] ##### 시험 2-2: 사이트 B 서버에서 로컬 모드로 직접 실행
+$ mfo-central status
+[로컬 모드] 사이트 B 서버에서 실행 — 자기 사이트만
+로컬 사본 정책 버전: 8051f59
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+B     정상      8051f59    7     -                     -
+(걸린 시간 1초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1,B-SP-1
+[로컬 모드] 사이트 B 서버에서 직접 실행 (중앙 거치지 않음)
+[15:07:47] 지시: 01_mgmt_baseline 미리보기, 정책 8051f59, 사이트 B, 장비 B-LF-1,B-SP-1
+[15:07:47] 사이트 B: 접수 20261130-150747-B
+[15:08:32] 사이트 B: 끝 (done, 45초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+B     B-SP-1        변경 없음          7     0     0       0
+      (정책)          8051f59 로컬 사본 (중앙 연결 안 됨)
+      (백업)          새 백업 a7c9337, 중앙 전송 실패 — 사이트에 1건 보관 (다음 작업 때 다시 전송)
+
+요약: 미리보기 성공 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 46초)
+$ cd /opt/mfo-backups && git log --oneline -n 3 && git status -sb | head -1
+a7c9337 20261130-150747-B 01_mgmt_baseline 미리보기 직전 백업, 정책 8051f59, 실행 operator
+499b658 20261130-150055-B 01_mgmt_baseline 미리보기 직전 백업, 정책 2b37349, 실행 operator
+7b44c2d 20261130-145220-B 01_mgmt_baseline 미리보기 직전 백업, 정책 6c8ca73, 실행 operator
+## site-B
+(걸린 시간 0초)
+
+[15:08:33] ##### 시험 2-3: 차단 해제 → 중앙에서 다시 지시 (밀린 백업 전송 확인)
+차단 규칙 없음
+$ mfo-central status
+중앙 원본 정책 버전: 8051f59
+사이트   연결      사본 버전      장비    실행 중                  마지막 작업
+A     정상      8051f59    15    -                     -
+B     정상      8051f59    7     -                     20261130-150747-B 01_mgmt_baseline done
+(걸린 시간 1초)
+$ mfo-central run 01_mgmt_baseline --devices B-LF-1
+[15:08:36] 지시: 01_mgmt_baseline 미리보기, 정책 8051f59, 사이트 B, 장비 B-LF-1
+[15:08:36] 사이트 B: 접수 20261130-150836-B
+[15:09:12] 사이트 B: 끝 (done, 36초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+      (정책)          8051f59 중앙 원본
+      (백업)          변경 없음 (1대 확인), 중앙 전송 1건
+
+요약: 미리보기 성공 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 37초)
+$ mfo-central backups --site B -n 3
+== 사이트 B (backups.git 브랜치 site-B)
+a7c9337 11/30 15:08 20261130-150747-B 01_mgmt_baseline 미리보기 직전 백업, 정책 8051f59, 실행 operator
+
+ B-SP-1.cfg | 78 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 77 insertions(+), 1 deletion(-)
+499b658 11/30 15:01 20261130-150055-B 01_mgmt_baseline 미리보기 직전 백업, 정책 2b37349, 실행 operator
+
+ B-SP-1.cfg | 187 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 187 insertions(+)
+7b44c2d 11/30 14:52 20261130-145220-B 01_mgmt_baseline 미리보기 직전 백업, 정책 6c8ca73, 실행 operator
+
+ B-LF-1.cfg | 72 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 72 insertions(+)
+(걸린 시간 1초)
+차단 규칙 없음
+
+[15:09:14] 끝 — 차단 규칙 정리 완료

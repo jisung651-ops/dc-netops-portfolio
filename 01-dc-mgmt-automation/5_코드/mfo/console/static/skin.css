@@ -1,0 +1,77 @@
+/* MFO 콘솔 기본 화면 — 어두운 운영 화면 (11/30 B안 채택). app.css 위에 덮어씀
+:root, :root:not([x]) {
+  --bg: #111418; --panel: #191d22; --panel2: #1f2329; --line: #2b3038; --text: #e3e6ea; --muted: #b0b8c1;   /* 12/01 회색 글씨 밝게 (#8c959f → 대비 약 5:1 → 8:1) */
+  --side: #0c0e11; --side-text: #b8c0c8; --side-act: #1a2628;
+  --accent: #26a69a; --accent-soft: #123330;
+  --ok: #3fb97a; --ok-soft: #13301f; --bad: #f0605d; --bad-soft: #391a19; --warn: #e5a03a; --warn-soft: #382a10;
+  --extra: #9f8cf0; --extra-soft: #251f42; --gray: #6b737d; --gray-soft: #1e2228;
+  --siteA: #5a9bf0; --siteB: #26a69a; --siteAB: #9f8cf0;
+  --mono: "SF Mono", Menlo, Consolas, "D2Coding", monospace;
+  --shadow: none;
+}
+body { font-family: "Pretendard Variable", Pretendard, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; font-size: 13px; letter-spacing: -0.005em; -webkit-font-smoothing: antialiased; }
+
+/* 세로 메뉴 */
+.app { grid-template-columns: 84px 1fr; }
+.side { padding: 12px 6px; border-right: 1px solid var(--line); }
+.brand { flex-direction: column; padding: 2px 0 12px; gap: 0; }
+.brand div { display: none; }
+.logo { width: 32px; height: 32px; border-radius: 6px; background: var(--accent); color: #0c1413; font-weight: 700; font-size: 15px; }
+.nav-h { height: 1px; overflow: hidden; background: var(--line); margin: 8px 12px; padding: 0; font-size: 0; opacity: 1; }
+nav a { flex-direction: column; gap: 4px; padding: 9px 2px 8px; font-size: 11px; text-align: center; border-radius: 6px; line-height: 1.25; }
+nav a i { width: auto; opacity: 1; display: block; height: 18px; }
+nav a:hover { background: #15191d; color: var(--text); }
+nav a.on { background: var(--side-act); color: var(--accent); box-shadow: none; }
+.side-foot { padding: 0; text-align: center; font-size: 11px; gap: 8px; }
+.side-foot .ext { font-size: 0; color: var(--side-text); text-decoration: none; }
+.side-foot .ext::before { content: "Zabbix"; font-size: 11px; }
+.side-foot .ext:hover::before { color: var(--text); }
+.who { flex-direction: column; gap: 2px; color: var(--muted); }
+
+/* 위 띠 */
+.top { background: var(--bg); border-bottom: 1px solid var(--line); height: 48px; padding: 0 22px; }
+.top h1 { font-size: 15px; font-weight: 600; }
+.top h1::before { content: "MFO / "; color: var(--muted); font-weight: 400; }
+.chip { background: var(--panel); border-radius: 4px; font-size: 12px; }
+
+/* 카드 */
+.view { gap: 12px; padding: 16px 22px 120px; }
+.card { border-radius: 6px; padding: 14px; }
+h2 { font-size: 13px; font-weight: 600; color: var(--text); }
+h3 { font-size: 12px; }
+.stat .k { font-size: 12px; font-weight: 500; }
+.stat .v { font-family: var(--mono); font-size: 26px; font-weight: 500; color: var(--text); letter-spacing: -0.02em; }
+
+/* 버튼·배지·표 */
+.btn { border-radius: 4px; background: var(--panel2); font-weight: 500; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #0c1413; font-weight: 600; }
+.btn.primary:hover { background: #2bb8ab; }
+.badge { border-radius: 3px; font-weight: 600; }
+input, textarea, select { border-radius: 4px; }
+th { font-size: 12px; font-weight: 500; background: var(--panel2); }
+th, td { padding: 6px 8px; }
+td { font-variant-numeric: tabular-nums; }
+pre { background: #0d1014; }
+.tcard { border-radius: 6px; border-top-width: 2px; background: var(--panel2); }
+.drawer, .modal-card { border-radius: 8px; }
+.msgs b { font-weight: 600; margin-right: 4px; }
+.link { text-decoration: none; }
+.login { background: var(--bg); }
+.login-card { border-radius: 8px; }
+.toast { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 6px; }
+.steps .n { display: inline-grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; border: 1px solid currentColor; font-size: 10.5px; font-weight: 600; margin-right: 6px; }
+.top-r .zbx { display: inline-flex; align-items: center; gap: 6px; border-color: #c4433a; color: #f3d5d2; background: #3a1d1b; padding: 4px 12px; }
+.top-r .zbx:hover { background: #4d2421; border-color: #e0574d; color: #fff; }
+.top-r .clock { font-size: 12px; color: var(--muted); padding-left: 10px; margin-left: 2px; border-left: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+/* 두 칸 배치: 내용이 길어도 칸이 넘치지 않게 */
+.grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+.grid-35 { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.form > *, .form label, .netrow > * { min-width: 0; }
+.form input:not([type=checkbox]), .form select, .netrow input { width: 100%; }
+#fOut pre { overflow: auto; }
+.form .seg { justify-self: start; }
+
+/* 12/01 개요 토폴로지: 넓은 화면에서 끝없이 커지지 않게 최대 폭 제한·가운데, 글씨는 조금 키워 줄어든 만큼 보정 */
+.topo { max-width: 860px; margin: 4px auto 0; }
+.topo text { font-size: 13px; }
+.topo .sub { fill: var(--muted); font-size: 12px; }

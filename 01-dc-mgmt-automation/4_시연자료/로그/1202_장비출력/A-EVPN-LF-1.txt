@@ -1,0 +1,70 @@
+# 2026-12-02 12:06:59 10.255.1.41 (A-EVPN-LF-1)
+
+A-EVPN-LF-1# show nve peers
+Interface Peer-IP                                 State LearnType Uptime   Router-Mac       
+--------- --------------------------------------  ----- --------- -------- -----------------
+nve1      172.17.1.42                             Up    CP        13:41:22 5000.0200.1b08   
+nve1      172.17.1.61                             Up    CP        00:13:32 n/a              
+nve1      172.17.1.200                            Up    CP        01:33:09 0200.ac11.01c8   
+
+
+A-EVPN-LF-1# show ip route vrf TN-INTERLINK
+IP Route Table for VRF "TN-INTERLINK"
+'*' denotes best ucast next-hop
+'**' denotes best mcast next-hop
+'[x/y]' denotes [preference/metric]
+'%<string>' in via output denotes VRF <string>
+
+10.3.1.0/24, ubest/mbest: 1/0, attached
+    *via 10.3.1.1, Vlan310, [0/0], 14:05:02, direct
+10.3.1.1/32, ubest/mbest: 1/0, attached
+    *via 10.3.1.1, Vlan310, [0/0], 14:05:02, local
+10.3.1.11/32, ubest/mbest: 1/0, attached
+    *via 10.3.1.11, Vlan310, [190/0], 01:40:13, hmm
+10.3.2.0/24, ubest/mbest: 1/0
+    *via 172.17.1.200%default, [200/2000], 01:33:51, bgp-65001, internal, tag 65002, segid: 50301 tunnelid: 0xac1101c8 encap: VXLAN
+ 
+
+
+A-EVPN-LF-1# show ip arp vrf TN-INTERLINK
+
+Flags: * - Adjacencies learnt on non-active FHRP router
+       + - Adjacencies synced via CFSoE
+       # - Adjacencies Throttled for Glean
+       CP - Added via L2RIB, Control plane Adjacencies
+       PS - Added via L2RIB, Peer Sync
+       RO - Re-Originated Peer Sync Entry
+       D - Static Adjacencies attached to down interface
+
+IP ARP Table for context TN-INTERLINK
+Total number of entries: 1
+Address         Age       MAC Address     Interface       Flags
+10.3.1.11       00:01:26  0050.7966.680f  Vlan310                  
+
+A-EVPN-LF-1# show vpc brief
+Legend:
+		(*) - local vPC is down, forwarding via vPC peer-link
+
+vPC domain id                     : 60  
+Peer status                       : peer adjacency formed ok      
+vPC keep-alive status             : peer is alive                 
+Configuration consistency status  : success 
+Per-vlan consistency status       : success                       
+Type-2 consistency status         : success 
+vPC role                          : primary                       
+Number of vPCs configured         : 0   
+Peer Gateway                      : Enabled
+Dual-active excluded VLANs        : -
+Graceful Consistency Check        : Enabled
+Auto-recovery status              : Disabled
+Delay-restore status              : Timer is off.(timeout = 30s)
+Delay-restore SVI status          : Timer is off.(timeout = 10s)
+Delay-restore Orphan-port status  : Timer is off.(timeout = 0s)
+Operational Layer3 Peer-router    : Disabled
+Virtual-peerlink mode             : Disabled
+
+vPC Peer-link status
+---------------------------------------------------------------------
+id    Port   Status Active vlans    
+--    ----   ------ -------------------------------------------------
+1     Po500  up     310,3901                                                             

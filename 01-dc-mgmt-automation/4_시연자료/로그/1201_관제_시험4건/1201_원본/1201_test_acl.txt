@@ -1,0 +1,32 @@
+## TC-08-5 관리 접근 차단 2026-12-01 22:37:18
+Secsh channel 0 open FAILED: Connection refused: Connect failed
+Secsh channel 0 open FAILED: Connection refused: Connect failed
+  MGMT-SRV-B (10.255.2.10, 자기 사이트 서버) → 10.255.2.21: 접속 성공 (B-SP-1)
+  MGMT-SRV-A (10.255.1.10, 다른 사이트 서버) → 10.255.2.21: 차단 (ChannelException: ChannelException(2, 'Connect failed'))
+  MGMT-SRV-CENTRAL (10.255.0.10) → 10.255.2.21: 접속 성공 (B-SP-1)
+  MGMT-SRV-B (10.255.2.10, 자기 사이트 서버) → 10.255.2.41: 접속 성공 (FQDN:     B-LF-1)
+  MGMT-SRV-A (10.255.1.10, 다른 사이트 서버) → 10.255.2.41: 차단 (SSHException: Timeout opening channel.)
+  MGMT-SRV-CENTRAL (10.255.0.10) → 10.255.2.41: 접속 성공 (FQDN:     B-LF-1)
+  MGMT-SRV-A (자기 사이트) → 10.255.1.11: 접속 성공 (A-SSP-1)
+  MGMT-SRV-B (다른 사이트 서버) → 10.255.1.11: 차단 (ChannelException: ChannelException(2, 'Connect failed'))
+## B-SP-1 show ip access-lists ACL-MGMT-SSH
+IP access list ACL-MGMT-SSH
+	10 permit tcp 10.255.2.10/32 any eq 22 
+	20 permit tcp 10.255.0.10/32 any eq 22
+## B-SP-1 show ip access-lists ACL-SNMP
+IP access list ACL-SNMP
+	10 permit udp 10.255.2.10/32 any eq snmp 
+	20 permit udp 10.255.0.10/32 any eq snmp
+## B-LF-1 show ip access-lists ACL-MGMT-SSH
+> show ip access-lists ACL-MGMT-SSH
+% Invalid input (privileged mode required) at line 1
+## B-LF-1 show management ssh
+SSHD status for Default VRF is enabled
+SSH connection limit is 50
+SSH per host connection limit is 20
+FIPS status: disabled
+
+## 콘솔 로그인 없이 API 접근 22:38:31
+  GET /api/overview: 401
+  POST /api/jobs (배포 지시): 401
+  POST /api/policy/save: 401

@@ -1,0 +1,53 @@
+# 테넌트 회수 — 이전 정책에는 있고 현재 정책에는 없는 VRF·네트워크만 지운다
+# 예: MFO 시연으로 추가한 테넌트를 정책에서 빼고 회수
+# 실행:
+#   ansible-playbook playbooks/03_tenants_reclaim.yml -e old_policy=/경로/이전_tenants.yml --check --diff
+#   ansible-playbook playbooks/03_tenants_reclaim.yml -e old_policy=/경로/이전_tenants.yml
+#   (이전 정책은 git 에서: git show HEAD~1:lab5_final_project/mfo/policy/tenants.yml > /tmp/old.yml)
+- name: 회수 설정 파일 만들기 (장비에 넣지 않음)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tags: [render]
+  tasks:
+    - name: 이전 정책 파일 지정 확인
+      ansible.builtin.assert:
+        that: old_policy is defined
+        fail_msg: "-e old_policy=이전정책.yml 이 필요합니다"
+
+    - name: 실행 시각
+      ansible.builtin.set_fact:
+        mfo_stamp_fact: "{{ now(fmt='%Y%m%d-%H%M%S') }}"
+
+    - name: 지난 회수 파일 지우기 (이번에 회수할 장비만 남기려고)
+      ansible.builtin.shell: "rm -f {{ mfo_out }}/*.delete.cfg"
+      changed_when: false
+      check_mode: false
+
+    - name: 회수 설정 생성
+      ansible.builtin.command: "{{ mfo_run }} render --plain --old {{ old_policy }} --out {{ mfo_out }}"
+      changed_when: false
+      check_mode: false
+
+- name: 회수 설정 넣기 (회수 파일이 있는 장비만)
+  hosts: leaf:border:bgw:vtep   # vtep = Site A BVTEP (12/01 F&L 포함)
+  gather_facts: false
+  serial: 5
+  vars:
+    mfo_stamp: "{{ hostvars['localhost']['mfo_stamp_fact'] }}"
+  tasks:
+    - name: 설정 넣기 (no 명령은 장비에 없는 줄이라 그대로 전부 보냄)
+      ansible.builtin.include_tasks: ../tasks/push_config.yml
+      vars:
+        cfg_file: "{{ mfo_out }}/{{ inventory_hostname }}.delete.cfg"
+        cfg_match: none
+
+- name: 변경 기록
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    mfo_job: 테넌트 회수
+    mfo_changed_hosts: "{{ groups['all'] | map('extract', hostvars) | selectattr('mfo_changed', 'defined') | selectattr('mfo_changed') | map(attribute='inventory_hostname') | list }}"
+  tasks:
+    - ansible.builtin.include_tasks: ../tasks/log_change.yml

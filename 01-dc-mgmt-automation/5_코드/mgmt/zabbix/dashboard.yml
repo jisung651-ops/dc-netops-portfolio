@@ -1,0 +1,125 @@
+# =====================================================================
+#  관제 대시보드 — 3장 (register.py 가 자동으로 만듦)
+#  격자: 가로 72칸 (Zabbix 7.0), 세로 한 칸 약 70px. x·y·w·h 는 칸 단위
+#  위젯 종류: hostavail(장비 응답) · problemsbysv(심각도별 장애) · item(숫자 하나) · slareport(SLA, sla: 이름)
+#            problems 에 tags: [태그] 를 주면 그 태그가 있는 장애만 (12/02)
+#            map(네트워크 맵) · problems(장애 목록) · honeycomb(장비 벌집) · svggraph(그래프)
+#  맵 이름은 topology.yml 의 overview / A / B / MGMT
+#  Zabbix 가 받지 않는 위젯이 있으면 그 위젯만 빼고 만들고 경고를 출력함
+#  12/01 배치: 1080p 한 화면(세로 15칸, 전체 화면 기준)에 맞춤. 1쪽 = 숫자 + Site A·B 맵 나란히 + 장애, 맵은 960×480 으로 만들어 글씨가 안 줄게
+# =====================================================================
+name: "MFO 통합 관제"
+display_period: 30          # 슬라이드 쇼로 넘길 때 페이지당 초
+
+pages:
+  - name: "1. 전체 현황"
+    widgets:
+      - { type: hostavail,    name: "장비 응답",            x: 0,  y: 0,  w: 18, h: 3 }
+      - { type: problemsbysv, name: "현재 장애 (심각도별)", x: 18, y: 0,  w: 24, h: 3, fields: { show_type: 1 } }
+      - { type: item,         name: "MFO 드리프트 (건)",    x: 42, y: 0,  w: 15, h: 3, item: { host: MFO, key: mfo.drift.count } }
+      - { type: clock,        name: "현재 시각",            x: 57, y: 0,  w: 15, h: 3, fields: { clock_type: 1 } }
+      - { type: map,          name: "Site A (서울)",        x: 0,  y: 3,  w: 36, h: 8, map: A }
+      - { type: map,          name: "Site B (부산)",        x: 36, y: 3,  w: 36, h: 8, map: B }
+      - { type: problems,     name: "최근 장애",            x: 0,  y: 11, w: 44, h: 4, fields: { show_lines: 6 } }
+      - type: honeycomb
+        name: "장비 상태 (초록 응답 / 빨강 응답 없음)"
+        x: 44
+        y: 11
+        w: 28
+        h: 4
+        groups: ["Site A (서울)", "Site B (부산)", "NOC"]
+        fields: { items.0: "ICMP ping", thresholds.0.color: "E45959", thresholds.0.threshold: "0", thresholds.1.color: "59DB8F", thresholds.1.threshold: "1" }
+
+  - name: "2. 패브릭 (언더레이·오버레이)"
+    widgets:
+      - { type: map, name: "Site A (서울)", x: 0,  y: 0, w: 36, h: 7, map: A }
+      - { type: map, name: "Site B (부산)", x: 36, y: 0, w: 36, h: 7, map: B }
+      - type: svggraph
+        name: "Site A 스파인 트래픽"
+        x: 0
+        y: 7
+        w: 36
+        h: 4
+        datasets: [{ hosts: "A-*SP-*", items: "Interface *: Bits received", color: "4A90D9" }]
+      - type: svggraph
+        name: "Site B 스파인 트래픽"
+        x: 36
+        y: 7
+        w: 36
+        h: 4
+        datasets: [{ hosts: "B-SP-*", items: "Interface *: Bits received", color: "3DAA6D" }]
+      - type: problems
+        name: "패브릭 장애"
+        x: 0
+        y: 11
+        w: 72
+        h: 4
+        groups: ["패브릭-스파인", "패브릭-리프", "패브릭-보더리프", "패브릭-BGW"]
+
+  - name: "3. 사이트 간 · 관리망"
+    widgets:
+      - { type: map, name: "전체 토폴로지 (사이트 ↔ DCI)", x: 0,  y: 0, w: 36, h: 7, map: overview }
+      - { type: map, name: "관리망",                      x: 36, y: 0, w: 36, h: 7, map: MGMT }
+      - type: svggraph
+        name: "BGW ↔ DCI 트래픽"
+        x: 0
+        y: 7
+        w: 36
+        h: 4
+        datasets: [{ hosts: "*-BGW-*", items: "Interface *(TO-DCI*): Bits received", color: "E8A33D" }]
+      - type: svggraph
+        name: "MFO 드리프트 추이"
+        x: 36
+        y: 7
+        w: 36
+        h: 4
+        datasets: [{ hosts: "MFO", items: "MFO 드리프트*", color: "9B7BD1" }]
+      - type: problems
+        name: "관리망 · DCI 장애"
+        x: 0
+        y: 11
+        w: 72
+        h: 4
+        groups: ["관리망", "DCI", "관리 서버"]
+
+  # 12/02 차별화 관제 (mfo_checks.py · checks.yml): 사이트 간 연결 SLA, BGW EVPN·Multi-Site, 구성 준수·변경, 오버레이 (호스트 경로 감시는 뺌)
+  - name: "4. 서비스 · 구성 준수"
+    widgets:
+      - { type: slareport, name: "퍼블릭 DC 사이트 간 가용성 (목표 99.9%)", x: 0, y: 0, w: 36, h: 4, sla: "퍼블릭 DC 사이트 간 가용성" }
+      - type: svggraph
+        name: "BGW EVPN 세션 Established 수 (상대 BGW·스파인)"
+        x: 36
+        y: 0
+        w: 36
+        h: 4
+        datasets: [{ hosts: "*-BGW-*", items: "EVPN 세션 Established 수", color: "E8A33D" }]
+      - type: problems
+        name: "구성 준수 · 설정 변경 (누가·언제·무엇)"
+        x: 0
+        y: 4
+        w: 36
+        h: 7
+        tags: [mfo.check]
+        fields: { show_lines: 12 }
+      - type: svggraph
+        name: "Multi-Site 링크 down 수 (DCI·패브릭)"
+        x: 36
+        y: 4
+        w: 36
+        h: 4
+        datasets: [{ hosts: "*-BGW-*", items: "Multi-Site * down 수", color: "E45959" }]
+      - type: svggraph
+        name: "NVE(VTEP) 피어 수"
+        x: 36
+        y: 8
+        w: 36
+        h: 3
+        # 스파인은 NVE 가 없어 값이 -1(해당 없음) → VTEP 장비만 그림 (12/03)
+        datasets: [{ hosts: ["*-LF-*", "*-BL-*", "*-BGW-*"], items: "NVE(VTEP) 피어 수", color: "3DAA6D" }]
+      - type: problems
+        name: "오버레이 · Multi-Site 장애"
+        x: 0
+        y: 11
+        w: 72
+        h: 4
+        tags: [mfo.layer]

@@ -1,0 +1,60 @@
+# 관리-13 호스트 포트 보호 · 보조 보호 (Site B) — 장비에서 읽은 적용 뒤 상태, 12/02 20:37 (Site B 서버에서 eAPI · NX-API 읽기)
+
+== B-LF-1
+Port       Name                Status       Vlan     Duplex Speed  Type            Flags Encapsulation
+Et6        TEST-WEB-HOST       connected    210      full   1G     EbraTestPhyPort                   
+Et7        TEST-INTERLINK-HOST connected    310      full   1G     EbraTestPhyPort                   
+Et8        TEST-L2EXT-HOST     connected    320      full   1G     EbraTestPhyPort                   
+   Bpdu guard is enabled by default
+   BPDU: sent 56175, received 0, taggedErr 0, otherErr 0, rateLimiterCount 0
+   Rate-Limiter: enabled, Window: 10 sec, Max-BPDU: 400
+   Errdisable Reason              Timer Status   Timer Interval
+   bpduguard                      Enabled                   300
+management ssh
+   ip access-group ACL-MGMT-SSH vrf MGMT in
+   idle-timeout 10
+   !
+   vrf MGMT
+      no shutdown
+
+== B-LF-2
+Port       Name                Status       Vlan     Duplex Speed  Type            Flags Encapsulation
+Et6        TEST-WEB-HOST       connected    210      full   1G     EbraTestPhyPort                   
+Et7        TEST-INTERLINK-HOST connected    310      full   1G     EbraTestPhyPort                   
+Et8                            connected    1        full   1G     EbraTestPhyPort                   
+   Bpdu guard is enabled by default
+   BPDU: sent 53660, received 0, taggedErr 0, otherErr 0, rateLimiterCount 0
+   Rate-Limiter: enabled, Window: 10 sec, Max-BPDU: 400
+   Errdisable Reason              Timer Status   Timer Interval
+   bpduguard                      Enabled                   300
+management ssh
+   ip access-group ACL-MGMT-SSH vrf MGMT in
+   idle-timeout 10
+   !
+   vrf MGMT
+      no shutdown
+
+== B-SP-1
+line vty
+  exec-timeout 10
+  access-class ACL-MGMT-SSH in
+copp profile strict
+
+== B-BGW-1
+line vty
+  exec-timeout 10
+  access-class ACL-MGMT-SSH in
+copp profile strict
+172.19.0.5      4 65100        676        609       16    0    0 10:07:45 3         
+172.19.0.7      4 65100        676        609       16    0    0 10:07:47 3
+172.16.1.61     4 65001        706        628      344    0    0 10:07:42 10        
+172.16.1.61     E 65001 10         8          1          0          1
+Maximum prefixes allowed 100
+  Threshold for warning messages 80%
+Maximum prefixes allowed 1000
+  Threshold for warning messages 80%
+
+# 적용 전 (20:0x): 호스트 포트 5개 BPDU received 0 (B-LF-1 Eth6·7·8, B-LF-2 Eth6·7)
+# storm-control: B-LF-2 설정 세션(확정 안 함)에서 '% Unavailable command (not supported on this hardware platform)' → abort, 정책 storm_on: [nxos]
+# Zabbix 구성 준수 mfo.cfg.dupmac 20:31: B-LF-1·B-LF-2·B-BL-1·B-LF-3 = 1(켜짐), B-BGW-1 = -1(Nexus 확인 안 함)
+# 적용: Day-1 01_mgmt_baseline — edge B-LF-2 20:09 → B-LF-1 20:10 / protect B-SP-2 20:28 → 나머지 7대 20:29, 실패 0

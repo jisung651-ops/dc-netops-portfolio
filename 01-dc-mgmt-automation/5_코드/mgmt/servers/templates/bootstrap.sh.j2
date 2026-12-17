@@ -1,0 +1,142 @@
+#!/bin/bash
+# =====================================================================
+#  {{ s.name }} 초기 설정 ({{ '중앙: MFO·Zabbix 서버' if s.role == 'central' else '사이트 ' ~ s.zone ~ ': 사이트 컨트롤러·Zabbix proxy' }})
+#  자동 생성 (mgmt/servers/gen) — 직접 고치지 말고 servers.yml·템플릿을 고칠 것
+#  사용: 이 폴더를 서버에 복사한 뒤  sudo ./bootstrap.sh
+#  다시 실행해도 됨 (같은 결과)
+# =====================================================================
+set -euo pipefail
+cd "$(dirname "$0")"
+[ "$(id -u)" -eq 0 ] || { echo "sudo 로 실행하세요"; exit 1; }
+step() { echo; echo "==== $* ===="; }
+
+step "0. NIC 이름 확인 ({{ c.nic_names.mgmt }} / {{ c.nic_names.classroom }} / {{ c.nic_names.internet }})"
+for nic in {{ c.nic_names.mgmt }} {{ c.nic_names.classroom }} {{ c.nic_names.internet }}; do
+  ip link show "$nic" >/dev/null 2>&1 || { echo "NIC $nic 없음 — 'ip -br link' 확인 후 servers.yml nic_names 수정"; exit 1; }
+done
+
+step "0-1. 디스크 — OVA는 40GB 디스크에 루트 11GB만 씀 → 남은 공간까지 루트로 늘림 (다시 실행해도 됨)"
+ROOTDEV=$(findmnt -no SOURCE /)
+PV=$(pvs --noheadings -o pv_name 2>/dev/null | head -1 | tr -d ' ')
+if [ -n "$PV" ]; then
+  DISK=/dev/$(lsblk -no PKNAME "$PV"); PART=${PV##*[!0-9]}
+  growpart "$DISK" "$PART" || true          # 이미 끝까지면 NOCHANGE
+  pvresize "$PV"
+  lvextend -l +100%FREE -r "$ROOTDEV" || true
+fi
+df -h /
+
+step "1. 호스트 이름·시간대"
+hostnamectl set-hostname {{ s.name }}
+timedatectl set-timezone {{ c.timezone }}
+
+step "2. 네트워크 (netplan) — 설치 때 만든 설정은 /root/netplan-backup 으로 옮김"
+mkdir -p /root/netplan-backup
+for f in /etc/netplan/*.yaml; do
+  [ "$f" = /etc/netplan/60-mfo.yaml ] && continue
+  [ -e "$f" ] && mv "$f" /root/netplan-backup/
+done
+echo 'network: {config: disabled}' > /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg 2>/dev/null || true
+install -m 600 netplan.yaml /etc/netplan/60-mfo.yaml
+netplan generate
+netplan apply
+ip -br addr
+ip route
+
+step "3. IP 포워딩 끔 (망 사이 라우팅 안 함)"
+echo 'net.ipv4.ip_forward=0' > /etc/sysctl.d/90-mfo-noforward.conf
+sysctl -p /etc/sysctl.d/90-mfo-noforward.conf
+
+step "4. 인터넷 확인 (NIC3 → {{ c.internet_gw }})"
+ping -c 2 -W 2 {{ c.internet_gw }} || echo "경고: 인터넷 게이트웨이 응답 없음 — ESXi vSwitch Internet / 포트 그룹 Internet-PG(vmnic5) 확인"
+
+step "5. 기본 패키지"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update
+apt-get install -y chrony rsyslog ufw git python3-yaml python3-jinja2 snmp curl{% if s.role == 'site' %} ansible{% endif %}
+
+step "6. 시간 동기 (chrony → {{ s.mgmt_gw }}, 임시로 인터넷 NTP)"
+install -m 644 chrony.conf /etc/chrony/chrony.conf
+systemctl restart chrony
+
+step "7. syslog 수신 (UDP 514, 관리망)"
+install -m 644 rsyslog-mfo.conf /etc/rsyslog.d/30-mfo-remote.conf
+install -m 644 mfo-hosts.json /etc/rsyslog.d/mfo-hosts.json          # 보낸 주소 → 장비 이름
+install -d -o syslog -g adm -m 755 /var/log/remote                   # rsyslog 는 syslog 계정으로 씀 (root 소유면 기록 실패)
+chown syslog:adm /var/log/remote
+rsyslogd -N1 >/dev/null
+cat > /etc/logrotate.d/mfo-remote <<'LR'
+/var/log/remote/*.log {
+  weekly
+  rotate 4
+  compress
+  missingok
+  notifempty
+}
+LR
+systemctl restart rsyslog
+
+step "8. Zabbix {{ c.zabbix_version }} 저장소"
+if ! dpkg -s zabbix-release >/dev/null 2>&1; then
+  # 주소는 zabbix.com 다운로드 페이지(7.0 LTS, Ubuntu 24.04)와 같은지 설치 전에 확인
+  curl -fsSLo /tmp/zabbix-release.deb \
+    "https://repo.zabbix.com/zabbix/{{ c.zabbix_version }}/ubuntu/pool/main/z/zabbix-release/zabbix-release_latest_{{ c.zabbix_version }}+ubuntu24.04_all.deb"
+  dpkg -i /tmp/zabbix-release.deb
+  apt-get update
+fi
+
+{% if s.role == 'central' %}
+step "9. Zabbix 서버 + 웹 + MySQL (중앙)"
+apt-get install -y zabbix-server-mysql zabbix-frontend-php zabbix-apache-conf zabbix-sql-scripts zabbix-agent2 mysql-server
+# 그래프(PNG) 글꼴: 기본 DejaVuSans 에는 한글이 없어 네모로 깨짐 → 나눔고딕으로 (12/01)
+apt-get install -y fonts-nanum
+update-alternatives --install /usr/share/zabbix/assets/fonts/graphfont.ttf zabbix-frontend-font /usr/share/fonts/truetype/nanum/NanumGothic.ttf 50
+if [ -z "${ZBX_DB_PASSWORD:-}" ]; then read -rsp "Zabbix DB 암호 (새로 정함): " ZBX_DB_PASSWORD; echo; fi
+if ! mysql -uroot -e "use zabbix" 2>/dev/null; then
+  mysql -uroot <<SQL
+CREATE DATABASE zabbix CHARACTER SET utf8mb4 COLLATE utf8mb4_bin;
+CREATE USER IF NOT EXISTS 'zabbix'@'localhost' IDENTIFIED BY '${ZBX_DB_PASSWORD}';
+GRANT ALL PRIVILEGES ON zabbix.* TO 'zabbix'@'localhost';
+SET GLOBAL log_bin_trust_function_creators = 1;
+SQL
+  zcat /usr/share/zabbix-sql-scripts/mysql/server.sql.gz | mysql --default-character-set=utf8mb4 -uzabbix -p"${ZBX_DB_PASSWORD}" zabbix
+  mysql -uroot -e "SET GLOBAL log_bin_trust_function_creators = 0;"
+fi
+sed -i "s/^# DBPassword=.*/DBPassword=${ZBX_DB_PASSWORD}/; s/^DBPassword=.*/DBPassword=${ZBX_DB_PASSWORD}/" /etc/zabbix/zabbix_server.conf
+grep -q '^DBPassword=' /etc/zabbix/zabbix_server.conf || echo "DBPassword=${ZBX_DB_PASSWORD}" >> /etc/zabbix/zabbix_server.conf
+install -m 644 zabbix_agent2.conf /etc/zabbix/zabbix_agent2.conf
+systemctl enable --now zabbix-server zabbix-agent2 apache2
+systemctl restart zabbix-server zabbix-agent2 apache2
+echo "→ 웹 설정 마법사: http://{{ s.classroom_ip }}/zabbix  (DB 암호 입력, 서버 이름 MFO-Zabbix)"
+{% else %}
+step "9. Zabbix proxy (active, SQLite) — 중앙 {{ c.central_ip }} 로 전송"
+apt-get install -y zabbix-proxy-sqlite3 zabbix-agent2 zabbix-sql-scripts sqlite3
+install -d -o zabbix -g zabbix /var/lib/zabbix /var/log/snmptrap
+# 프록시 DB: 자동 생성이 중간에 끊기면 빈 DB가 남아 시작 실패("database version UNKNOWN", 11/30 실제 발생)
+# → 표 구조가 없으면 지우고 스키마를 직접 넣음 (이미 정상이면 건드리지 않음)
+DB=/var/lib/zabbix/zabbix_proxy.db
+if ! sqlite3 "$DB" "select mandatory from dbversion" >/dev/null 2>&1; then
+  systemctl stop zabbix-proxy 2>/dev/null || true
+  rm -f "$DB" "$DB-journal"
+  sqlite3 "$DB" < /usr/share/zabbix-sql-scripts/sqlite3/proxy.sql
+  chown zabbix:zabbix "$DB"
+fi
+install -m 640 -g zabbix zabbix_proxy.conf /etc/zabbix/zabbix_proxy.conf
+install -m 644 zabbix_agent2.conf /etc/zabbix/zabbix_agent2.conf
+systemctl enable --now zabbix-proxy zabbix-agent2
+systemctl restart zabbix-proxy zabbix-agent2
+echo "→ 중앙 Zabbix 웹에서 프록시 '{{ s.name }}'(active) 등록 — mgmt/zabbix/register.py 가 자동 등록"
+{% endif %}
+
+step "9-1. SNMP 트랩 수신 (UDP 162 → snmptrapd → Zabbix, 12/01)"
+bash snmptrap.sh
+
+step "10. 방화벽 (ufw) — NIC3 인바운드 전부 차단"
+bash ufw.sh
+
+step "완료 — 확인"
+echo "  ip route | grep default        → via {{ c.internet_gw }} dev {{ c.nic_names.internet }}"
+echo "  ip route | grep 10.255.0.0/16  → via {{ s.mgmt_gw }} dev {{ c.nic_names.mgmt }}"
+echo "  chronyc sources                 → {{ s.mgmt_gw }} (PNET 구축 후)"
+echo "  ufw status verbose"
+echo "  systemctl status {{ 'zabbix-server' if s.role == 'central' else 'zabbix-proxy' }}"

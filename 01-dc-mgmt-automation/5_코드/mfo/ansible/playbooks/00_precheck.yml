@@ -1,0 +1,30 @@
+# 사전 점검 — 접속 확인, 장비 버전 확인 (Arista 4.30 미만이면 multi-agent 경고)
+# 실행: ansible-playbook playbooks/00_precheck.yml [--limit site_a]
+# 처음(관리 기본 설정 전)에는 API가 꺼져 있으므로 SSH로: -e mfo_ssh=true
+- name: 장비 사전 점검
+  hosts: nxos:eos
+  gather_facts: false
+  vars:
+    ansible_connection: "{{ 'ansible.netcommon.network_cli' if (mfo_ssh | default(false) | bool) else 'ansible.netcommon.httpapi' }}"
+    ansible_user: "{{ 'admin' if (mfo_ssh | default(false) | bool) else 'mfo' }}"
+  tasks:
+    - name: Nexus 버전
+      cisco.nxos.nxos_facts:
+        gather_subset: min
+      when: ansible_network_os == 'cisco.nxos.nxos'
+
+    - name: Arista 버전
+      arista.eos.eos_facts:
+        gather_subset: min
+      when: ansible_network_os == 'arista.eos.eos'
+
+    - name: Arista 4.30 미만이면 EVPN multi-agent 설정 필요 (구축 담당 Day-0)
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} EOS {{ ansible_net_version }} — 4.30 미만: service routing protocols model multi-agent + 재부팅 필요"
+      when:
+        - ansible_network_os == 'arista.eos.eos'
+        - ansible_net_version is version('4.30', '<')
+
+    - name: 요약
+      ansible.builtin.debug:
+        msg: "{{ inventory_hostname }} ({{ mfo_site }}/{{ mfo_role }}) {{ ansible_net_hostname | default('?') }} {{ ansible_net_version | default('?') }}"

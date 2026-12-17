@@ -1,0 +1,56 @@
+# =====================================================================
+#  관리 서버 3대 — 주소·역할 정의 (관리망_구성_초안 9장, 세부설계 3-2)
+#  여기만 고치고 'mgmt/servers/gen' 을 실행하면 서버별 설정 파일이 만들어진다.
+#  classroom_ip(10.99.34.x)는 .111~.113 사용 (11/30)
+#  NIC 이름은 VM에서 'ip -br link' 로 확인한 실제 값 (11/30).
+# =====================================================================
+common:
+  os: Ubuntu 24.04 LTS
+  timezone: Asia/Seoul
+  dns: [1.1.1.1, 8.8.8.8]            # NIC3(인터넷)으로 질의
+  mgmt_supernet: 10.255.0.0/16       # 관리망 전체 → NIC1 정적 경로
+  classroom_prefix: 24               # 10.99.34.0/24 — 기본 경로는 두지 않음 (기본 경로는 NIC3 인터넷)
+  classroom_gw: 10.99.34.254         # 강의실 망 게이트웨이 (ESXi vmk0 과 같음)
+  # 강의실 망 답장 경로 — 강의실 방화벽 NAT(10.99.99.254)를 거쳐 들어오는 접속
+  #   서버에는 출발지 10.99.99.254 로 들어오므로 그 주소만 .254 로 돌려보내면 됨 (192.168.0.0/24 는 NAT 안 될 때 대비)
+  classroom_routes: [10.99.99.254/32, 192.168.0.0/24]
+  internet_gw: 203.0.113.254
+  internet_prefix: 24
+  central_ip: 10.255.0.10
+  snmp_community: CHANGE_ME_SNMP           # 장비 공통 SNMP v2c (11/29) — 트랩 받을 때 확인 (snmptrap.sh, 12/01)
+  zabbix_version: "7.0"              # LTS
+  mfo_web_port: 8080                 # MFO 콘솔 (중앙, 강의실 망에서만) — 콘솔 구현 시 확정
+  mfo_api_port: 8443                 # 중앙 → 사이트 컨트롤러 지시용 (관리망에서만) — 구현 시 확정
+  # 실제 VM (11/30 확인, 세 대 같음): 어댑터1 VM Network=ens34, 어댑터2 Internet-PG=ens35, 어댑터3 MGMT-*=ens38 (vmxnet3, PCI 슬롯 34/35/38)
+  nic_names: { mgmt: ens38, classroom: ens34, internet: ens35 }
+
+servers:
+  - name: MGMT-SRV-CENTRAL
+    role: central                    # MFO 콘솔, Zabbix 서버(+DB), 정책 원본 git
+    zone: NOC
+    mgmt_ip: 10.255.0.10
+    mgmt_prefix: 24
+    mgmt_gw: 10.255.0.1              # MGMT-R-NOC (12/01부터 NTP 는 반대로 중앙 → MGMT-R-NOC)
+    classroom_ip: 10.99.34.111
+    internet_ip: 203.0.113.126
+    resources: { vcpu: "2~4", ram_gb: 8, disk_gb: 40 }
+
+  - name: MGMT-SRV-A
+    role: site                       # 사이트 컨트롤러(Ansible), Zabbix proxy, syslog, (선택) DHCP·ZTP
+    zone: A
+    mgmt_ip: 10.255.1.10
+    mgmt_prefix: 24
+    mgmt_gw: 10.255.1.1
+    classroom_ip: 10.99.34.112
+    internet_ip: 203.0.113.127
+    resources: { vcpu: 2, ram_gb: 4, disk_gb: 30 }
+
+  - name: MGMT-SRV-B
+    role: site
+    zone: B
+    mgmt_ip: 10.255.2.10
+    mgmt_prefix: 24
+    mgmt_gw: 10.255.2.1
+    classroom_ip: 10.99.34.113
+    internet_ip: 203.0.113.128
+    resources: { vcpu: 2, ram_gb: 4, disk_gb: 30 }

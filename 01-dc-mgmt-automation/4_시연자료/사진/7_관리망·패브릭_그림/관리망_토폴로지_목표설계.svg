@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="800" viewBox="0 0 1500 800" font-family="Apple SD Gothic Neo, Malgun Gothic, Noto Sans KR, sans-serif">
+<defs><style>
+.t{font-size:13px;fill:#1f2328}.ts{font-size:11px;fill:#4b5563}.tb{font-size:14px;font-weight:700;fill:#1f2328}.tz{font-size:16px;font-weight:700}.tt{font-size:19px;font-weight:700;fill:#111827}
+.ip{font-size:12px;fill:#1f2328;font-family:Menlo,Consolas,monospace}
+.ng{fill:#fdeceb;stroke:#dc2626;stroke-width:1.8}.sv{fill:#fff;stroke:#374151;stroke-width:1.4}.dv{fill:#e8f1fb;stroke:#1f5f9e;stroke-width:1.2}.cs{fill:#f3f4f6;stroke:#6b7280;stroke-width:1.2}.sw{fill:#eef2ff;stroke:#4f46e5;stroke-width:1.6}
+.wan{stroke:#9B7BD1;stroke-width:4;fill:none}.vpn{stroke:#38a3d8;stroke-width:3;fill:none;stroke-dasharray:9 5}.ha{stroke:#d97706;stroke-width:2.6;fill:none}.ln{stroke:#6b7280;stroke-width:2;fill:none}
+</style></defs>
+<rect width="1500" height="800" fill="#fff"/>
+<text x="20" y="28" class="tt">관리망 구성도</text>
+<text x="150" y="28" class="ts">본사 NOC · Site A · Site B — 서비스망 패브릭 · DCI 와 분리된 관리 전용 네트워크 · 서울은 한 관리망, 서울–부산은 전용선 1개와 백업 VPN</text>
+<rect x="20" y="46" width="1460" height="34" rx="8" fill="#f9fafb" stroke="#9ca3af"/>
+<text x="34" y="68" class="tb">운영자 접속망 10.99.34.0/24</text><text x="250" y="68" class="ts">운영자 PC 는 접속망으로 관리 서버에 직접 접속 · 서버는 접속망과 관리망 사이를 라우팅하지 않음 · 인터넷은 서버의 나가는 연결만</text>
+<rect x="20" y="95" width="860" height="610" rx="14" fill="#fafafa" stroke="#9ca3af" stroke-width="1.6"/><text x="36" y="114" class="tz" style="fill:#374151">서울 — 본사 NOC · Site A</text>
+<rect x="1060" y="95" width="420" height="610" rx="14" fill="#fafafa" stroke="#9ca3af" stroke-width="1.6"/><text x="1076" y="114" class="tz" style="fill:#374151">부산 — Site B</text>
+<rect x="620" y="125" width="200" height="205" rx="10" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 4"/><text x="720" y="141" class="ts" text-anchor="middle">NGFW HA 쌍 · 존 사이 정책</text>
+<rect x="640" y="150" width="160" height="56" rx="8" class="ng"/><text x="720.0" y="175" class="tb" text-anchor="middle">MGMT-NGFW-SEOUL-1</text><text x="720.0" y="194" class="ts" text-anchor="middle">라우팅 + 방화벽</text>
+<rect x="640" y="250" width="160" height="56" rx="8" class="ng"/><text x="720.0" y="275" class="tb" text-anchor="middle">MGMT-NGFW-SEOUL-2</text><text x="720.0" y="294" class="ts" text-anchor="middle">라우팅 + 방화벽</text>
+<line x1="720" y1="206" x2="720" y2="250" class="ha"/><text x="728" y="233" class="ts">HA</text>
+<text x="720" y="320" class="ts" text-anchor="middle">존 게이트웨이 10.255.0.1 · 10.255.1.1</text>
+<polyline points="640,178 590,178 590,340 375,340" class="ln"/><line x1="640" y1="278" x2="590" y2="278" class="ln"/>
+<line x1="375" y1="340" x2="375" y2="355" class="ln"/><line x1="525" y1="340" x2="525" y2="355" class="ln"/>
+<rect x="310" y="355" width="130" height="44" rx="6" class="sw"/><text x="375" y="382" class="tb" text-anchor="middle">MGMT-SW-S1</text>
+<rect x="460" y="355" width="130" height="44" rx="6" class="sw"/><text x="525" y="382" class="tb" text-anchor="middle">MGMT-SW-S2</text>
+<line x1="440" y1="377" x2="460" y2="377" class="ln"/>
+<text x="310" y="331" class="ts">관리 스위치 2대 · 두 존의 VLAN 이 양쪽에 걸침</text>
+<line x1="590" y1="377" x2="700" y2="377" class="ln" style="stroke-dasharray:5 3"/>
+<rect x="700" y="355" width="170" height="44" rx="6" class="cs"/><text x="710" y="374" class="tb">MGMT-CON-SEOUL</text>
+<text x="860" y="374" class="ip" text-anchor="end">.5</text>
+<text x="710" y="391" class="ts">콘솔 서버</text>
+<rect x="40" y="440" width="360" height="250" rx="10" fill="#fff" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="54" y="464" class="tz" style="fill:#7c3aed">본사 NOC 존</text><text x="386" y="464" class="ip" text-anchor="end" style="fill:#7c3aed">10.255.0.0/24</text>
+<rect x="54" y="480" width="332" height="46" rx="6" class="sv"/><text x="64" y="499" class="tb">MGMT-SRV-CENTRAL</text>
+<text x="376" y="499" class="ip" text-anchor="end">10.255.0.10</text>
+<text x="64" y="516" class="ts">MFO 콘솔 · Zabbix 서버 · git · syslog</text>
+<rect x="54" y="536" width="332" height="46" rx="6" class="dv"/><text x="64" y="555" class="tb">DCI 라우터 2대 관리 포트</text>
+<text x="376" y="555" class="ip" text-anchor="end">.31 · .32</text>
+<text x="64" y="572" class="ts">DCI-R1 · DCI-R2 — 중앙 서버가 직접 수집</text>
+<rect x="54" y="592" width="332" height="46" rx="6" class="cs"/><text x="64" y="611" class="tb">접속망 10.99.34.111</text>
+<text x="64" y="628" class="ts">운영자가 서버에 직접 접속</text>
+<rect x="430" y="440" width="360" height="250" rx="10" fill="#fff" stroke="#2563eb" stroke-width="1.8"/>
+<text x="444" y="464" class="tz" style="fill:#2563eb">Site A 존</text><text x="776" y="464" class="ip" text-anchor="end" style="fill:#2563eb">10.255.1.0/24</text>
+<rect x="444" y="480" width="332" height="46" rx="6" class="sv"/><text x="454" y="499" class="tb">MGMT-SRV-A</text>
+<text x="766" y="499" class="ip" text-anchor="end">10.255.1.10</text>
+<text x="454" y="516" class="ts">사이트 컨트롤러 · Zabbix proxy · syslog</text>
+<rect x="444" y="536" width="332" height="46" rx="6" class="dv"/><text x="454" y="555" class="tb">장비 관리 포트</text>
+<text x="766" y="555" class="ip" text-anchor="end">.11 ~ .69</text>
+<text x="454" y="572" class="ts">패브릭 12대</text>
+<rect x="444" y="592" width="332" height="46" rx="6" class="cs"/><text x="454" y="611" class="tb">접속망 10.99.34.112</text>
+<text x="454" y="628" class="ts">운영자가 서버에 직접 접속</text>
+<line x1="375" y1="399" x2="375" y2="440" class="ln"/><line x1="525" y1="399" x2="525" y2="440" class="ln"/>
+<rect x="1080" y="125" width="190" height="205" rx="10" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="7 4"/><text x="1175" y="141" class="ts" text-anchor="middle">NGFW HA 쌍 · 존 사이 정책</text>
+<rect x="1095" y="150" width="160" height="56" rx="8" class="ng"/><text x="1175.0" y="175" class="tb" text-anchor="middle">MGMT-NGFW-B-1</text><text x="1175.0" y="194" class="ts" text-anchor="middle">라우팅 + 방화벽</text>
+<rect x="1095" y="250" width="160" height="56" rx="8" class="ng"/><text x="1175.0" y="275" class="tb" text-anchor="middle">MGMT-NGFW-B-2</text><text x="1175.0" y="294" class="ts" text-anchor="middle">라우팅 + 방화벽</text>
+<line x1="1175" y1="206" x2="1175" y2="250" class="ha"/><text x="1183" y="233" class="ts">HA</text>
+<text x="1175" y="320" class="ts" text-anchor="middle">존 게이트웨이 10.255.2.1</text>
+<polyline points="1255,178 1325,178 1325,340" class="ln"/><line x1="1255" y1="278" x2="1325" y2="278" class="ln"/><line x1="1325" y1="340" x2="1325" y2="355" class="ln"/>
+<rect x="1250" y="355" width="150" height="44" rx="6" class="sw"/><text x="1325" y="382" class="tb" text-anchor="middle">MGMT-SW-B</text>
+<line x1="1250" y1="377" x2="1230" y2="377" class="ln" style="stroke-dasharray:5 3"/>
+<rect x="1090" y="355" width="140" height="44" rx="6" class="cs"/><text x="1100" y="374" class="tb">MGMT-CON-B</text>
+<text x="1220" y="374" class="ip" text-anchor="end">.5</text>
+<text x="1100" y="391" class="ts">콘솔 서버</text>
+<line x1="1325" y1="399" x2="1325" y2="440" class="ln"/>
+<rect x="1110" y="440" width="340" height="250" rx="10" fill="#fff" stroke="#059669" stroke-width="1.8"/>
+<text x="1124" y="464" class="tz" style="fill:#059669">Site B 존</text><text x="1436" y="464" class="ip" text-anchor="end" style="fill:#059669">10.255.2.0/24</text>
+<rect x="1124" y="480" width="312" height="46" rx="6" class="sv"/><text x="1134" y="499" class="tb">MGMT-SRV-B</text>
+<text x="1426" y="499" class="ip" text-anchor="end">10.255.2.10</text>
+<text x="1134" y="516" class="ts">사이트 컨트롤러 · Zabbix proxy · syslog</text>
+<rect x="1124" y="536" width="312" height="46" rx="6" class="dv"/><text x="1134" y="555" class="tb">장비 관리 포트</text>
+<text x="1426" y="555" class="ip" text-anchor="end">.11 ~ .78</text>
+<text x="1134" y="572" class="ts">패브릭 9대 · 외부망 8대</text>
+<rect x="1124" y="592" width="312" height="46" rx="6" class="cs"/><text x="1134" y="611" class="tb">접속망 10.99.34.113</text>
+<text x="1134" y="628" class="ts">운영자가 서버에 직접 접속</text>
+<line x1="800" y1="178" x2="1095" y2="178" class="wan"/>
+<text x="970" y="130" class="t" text-anchor="middle">관리 전용선</text><text x="970" y="147" class="t" text-anchor="middle">서울–부산</text><text x="970" y="164" class="ip" text-anchor="middle">10.255.255.4/30</text>
+<line x1="800" y1="278" x2="1095" y2="278" class="vpn"/>
+<path d="M930 302h54a20 20 0 0 0 3-39.8A26 26 0 0 0 938 257a18 18 0 0 0-26 16A15 15 0 0 0 930 302z" transform="translate(0,-6)" fill="#f3f4f6" stroke="#8C949E" stroke-width="1.8"/><text x="958" y="283" class="tb" text-anchor="middle">INTERNET</text>
+<text x="970" y="335" class="t" text-anchor="middle">백업 VPN · IPsec</text><text x="970" y="351" class="ts" text-anchor="middle">2호끼리 · 전용선 장애 시 전환</text>
+<g transform="translate(900,430)"><text x="0" y="0" class="tb">범례</text><rect x="0" y="12" width="26" height="16" rx="3" class="ng"/><text x="34" y="25" class="t">NGFW</text><rect x="0" y="36" width="26" height="16" rx="3" class="sw"/><text x="34" y="49" class="t">관리 스위치</text><rect x="0" y="60" width="26" height="16" rx="3" class="cs"/><text x="34" y="73" class="t">콘솔 서버</text><line x1="0" y1="94" x2="26" y2="94" class="wan"/><text x="34" y="98" class="t">관리 전용선</text><line x1="0" y1="116" x2="26" y2="116" class="vpn"/><text x="34" y="120" class="t">백업 VPN</text><line x1="0" y1="138" x2="26" y2="138" class="ha"/><text x="34" y="142" class="t">HA 링크</text></g>
+<rect x="20" y="715" width="1460" height="70" rx="8" fill="#f9fafb" stroke="#d1d5db"/>
+<text x="34" y="737" class="t">서울의 본사 NOC 와 Site A 는 NGFW 한 쌍과 관리 스위치 2대를 함께 쓰고, NGFW 가 두 존 사이와 부산 방향 정책을 건다. 서울 안에는 전용선이 없다.</text>
+<text x="34" y="757" class="t">서울–부산은 전용선 1개를 1호 NGFW 가, 백업 VPN 을 2호 NGFW 가 맡는다. 전용선이 끊기면 NGFW 가 HA 전환되고 반대편도 같이 전환되어 VPN 으로 이어진다.</text>
+<text x="34" y="776" class="ts">NGFW 가 멈춰도 운영자는 접속망으로 관리 서버에 들어가 콘솔 서버로 장비를 복구한다 · 장비 관리 포트는 관리 VRF 에만 · 관리 IP = 존 대역 + 끝자리</text>
+</svg>

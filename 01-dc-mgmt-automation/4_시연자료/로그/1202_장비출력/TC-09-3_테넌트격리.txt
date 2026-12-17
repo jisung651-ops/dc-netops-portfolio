@@ -1,0 +1,59 @@
+2026-12-02 14:17:30
+## B-LF-1# show ip route vrf TN-WEB
+VRF: TN-WEB
+Codes: C - connected, S - static, K - kernel, 
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route
+
+Gateway of last resort:
+ B I      0.0.0.0/0 [200/0] via VTEP 172.17.2.51 VNI 50201 router-mac 50:ae:c6:c3:c5:e1 local-interface Vxlan1
+                            via VTEP 172.17.2.52 VNI 50201 router-mac 50:f3:c3:c5:a9:88 local-interface Vxlan1
+
+ C        10.2.210.0/24 is directly connected, Vlan210
+
+## B-LF-1# ping vrf TN-WEB 10.3.1.11 (다른 테넌트 A 호스트)
+PING 10.3.1.11 (10.3.1.11) 72(100) bytes of data.
+
+--- 10.3.1.11 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 20ms
+
+## B-LF-1# ping vrf TN-WEB 10.3.2.1 (다른 테넌트 B 게이트웨이)
+PING 10.3.2.1 (10.3.2.1) 72(100) bytes of data.
+
+--- 10.3.2.1 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 20ms
+
+## B-LF-1# show ip route vrf TN-INTERLINK 10.2.210.0/24
+VRF: TN-INTERLINK
+Codes: C - connected, S - static, K - kernel, 
+       O - OSPF, IA - OSPF inter area, E1 - OSPF external type 1,
+       E2 - OSPF external type 2, N1 - OSPF NSSA external type 1,
+       N2 - OSPF NSSA external type2, B - Other BGP Routes,
+       B I - iBGP, B E - eBGP, R - RIP, I L1 - IS-IS level 1,
+       I L2 - IS-IS level 2, O3 - OSPFv3, A B - BGP Aggregate,
+       A O - OSPF Summary, NG - Nexthop Group Static Route,
+       V - VXLAN Control Service, M - Martian,
+       DH - DHCP client installed default route,
+       DP - Dynamic Policy Route, L - VRF Leaked,
+       G  - gRIBI, RC - Route Cache Route
+
+Gateway of last resort is not set
+
+## B-LF-1# ping vrf TN-INTERLINK 10.3.1.11 (같은 테넌트, 비교용)
+PING 10.3.1.11 (10.3.1.11) 72(100) bytes of data.
+
+--- 10.3.1.11 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 21ms
+
+## B-LF-1# ping vrf TN-INTERLINK 10.3.1.11 repeat 5 (같은 테넌트, 다시)
+5 packets transmitted, 3 received, 40% packet loss, time 63ms
+## B-LF-1# ping vrf TN-INTERLINK 10.3.1.11 repeat 5 (같은 테넌트, 다시)
+5 packets transmitted, 2 received, 60% packet loss, time 42ms

@@ -1,0 +1,154 @@
+case,kind,start,로그 줄,감지,몇 초 뒤,첫 줄,모델,묶음,잘못 울림(1대·하루)
+F1,관리자 shutdown,12-12 21:50,9,True,1.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down",지금(Zabbix 정답),,
+F2,관리자 shutdown,12-12 22:03,6,False,,,지금(Zabbix 정답),,
+F3,트래픽 급증,12-12 22:17,0,False,,,지금(Zabbix 정답),,
+F4,관리자 shutdown,12-12 22:30,21,True,301.0,%ETHPORT-5-IF_ADMIN_UP: Interface Ethernet1/1 is admin up .,지금(Zabbix 정답),,
+F5,관리자 shutdown,12-12 22:44,4,False,,,지금(Zabbix 정답),,
+E1,관리자 shutdown,12-12 23:49,9,True,0.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down",지금(Zabbix 정답),,
+E2,관리자 shutdown,12-13 00:04,6,False,,,지금(Zabbix 정답),,
+E3,관리자 shutdown,12-13 00:12,21,True,362.0,%ETHPORT-5-IF_ADMIN_UP: Interface Ethernet1/1 is admin up .,지금(Zabbix 정답),,
+E4,관리자 shutdown,12-13 00:32,2,False,,,지금(Zabbix 정답),,
+H1,설정 실수,12-13 00:57,24,True,0.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down",지금(Zabbix 정답),,
+H2,설정 실수,12-13 01:05,22,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 01:14,8,False,,,지금(Zabbix 정답),,
+H4,장비 멈춤,12-13 01:24,29,False,,,지금(Zabbix 정답),,
+H6,깜빡임,12-13 01:31,30,False,,,지금(Zabbix 정답),,
+H5,손실 · 지연,12-13 01:41,2,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 01:55,22,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 02:03,8,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 02:15,25,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 02:24,4,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 02:38,4,False,,,지금(Zabbix 정답),,
+H1,설정 실수,12-13 11:32,22,True,0.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to up",지금(Zabbix 정답),,
+H2,설정 실수,12-13 11:37,22,False,,,지금(Zabbix 정답),,
+H5,손실 · 지연,12-13 11:49,0,False,,,지금(Zabbix 정답),,
+H6,깜빡임,12-13 12:00,33,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 12:16,8,False,,,지금(Zabbix 정답),,
+H4,장비 멈춤,12-13 12:28,44,True,229.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down",지금(Zabbix 정답),,
+H1,설정 실수,12-13 12:40,4,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 12:47,26,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 12:57,8,False,,,지금(Zabbix 정답),,
+H5,손실 · 지연,12-13 13:06,17,True,279.0,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to up",지금(Zabbix 정답),,
+H1,설정 실수,12-13 13:18,2,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 13:24,22,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 13:34,8,False,,,지금(Zabbix 정답),,
+G1,트래픽 급증,12-13 13:42,0,False,,,지금(Zabbix 정답),,
+H5,손실 · 지연,12-13 13:44,0,False,,,지금(Zabbix 정답),,
+H6,깜빡임,12-13 13:57,36,False,,,지금(Zabbix 정답),,
+H4,장비 멈춤,12-13 14:21,17,False,,,지금(Zabbix 정답),,
+H1,설정 실수,12-13 14:31,3,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 14:35,23,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 14:42,8,False,,,지금(Zabbix 정답),,
+G2,트래픽 급증,12-13 14:58,2,False,,,지금(Zabbix 정답),,
+O1,설정 실수,12-13 15:06,0,False,,,지금(Zabbix 정답),,
+O2,설정 실수,12-13 15:17,2,False,,,지금(Zabbix 정답),,
+O3,설정 실수,12-13 15:22,9,False,,,지금(Zabbix 정답),,
+O4,설정 실수,12-13 15:30,0,False,,,지금(Zabbix 정답),,
+H5,손실 · 지연,12-13 15:42,0,False,,,지금(Zabbix 정답),,
+H2,설정 실수,12-13 15:54,19,False,,,지금(Zabbix 정답),,
+H3,물리 끊김,12-13 16:01,8,False,,,지금(Zabbix 정답),,
+H4,장비 멈춤,12-13 16:12,36,False,,,지금(Zabbix 정답),,
+H6,깜빡임,12-13 16:23,24,False,,,지금(Zabbix 정답),,
+H1,설정 실수,12-13 16:35,4,False,,,지금(Zabbix 정답),,
+E1,관리자 shutdown,12-12 23:49,9,True,38.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 장애 하나씩 빼고,E1@1797086942,0.22
+E2,관리자 shutdown,12-13 00:04,6,False,,,새 · 장애 하나씩 빼고,E2@1797087890,0.22
+E3,관리자 shutdown,12-13 00:12,21,True,1.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5958]  Nbr 172.18.1.96 on Ethernet1/1 went DOWN,새 · 장애 하나씩 빼고,E3@1797088375,0.22
+E4,관리자 shutdown,12-13 00:32,2,False,,,새 · 장애 하나씩 빼고,E4@1797089529,0.22
+F1,관리자 shutdown,12-12 21:50,9,True,41.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 장애 하나씩 빼고,F1@1797079831,0.22
+F2,관리자 shutdown,12-12 22:03,6,False,,,새 · 장애 하나씩 빼고,F2@1797080632,0.22
+F3,트래픽 급증,12-12 22:17,0,False,,,새 · 장애 하나씩 빼고,F3@1797081433,0.22
+F4,관리자 shutdown,12-12 22:30,21,True,8.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5958]  Nbr 172.18.1.96 on Ethernet1/1 went DOWN,새 · 장애 하나씩 빼고,F4@1797082242,0.22
+F5,관리자 shutdown,12-12 22:44,4,False,,,새 · 장애 하나씩 빼고,F5@1797083050,0.22
+G1,트래픽 급증,12-13 13:42,0,False,,,새 · 장애 하나씩 빼고,G1@1797136975,0.22
+G2,트래픽 급증,12-13 14:58,2,False,,,새 · 장애 하나씩 빼고,G2@1797141483,0.22
+H1,설정 실수,12-13 00:57,24,True,3.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 장애 하나씩 빼고,H1@1797091024,0.22
+H1,설정 실수,12-13 11:32,22,True,3.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 장애 하나씩 빼고,H1@1797129141,0.22
+H1,설정 실수,12-13 12:40,4,True,8.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 장애 하나씩 빼고,H1@1797133236,0.22
+H1,설정 실수,12-13 13:18,2,True,5.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 장애 하나씩 빼고,H1@1797135517,0.22
+H1,설정 실수,12-13 14:31,3,True,6.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 장애 하나씩 빼고,H1@1797139907,0.22
+H1,설정 실수,12-13 16:35,4,True,4.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 장애 하나씩 빼고,H1@1797147346,0.22
+H2,설정 실수,12-13 01:05,22,True,3.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797091523,0.22
+H2,설정 실수,12-13 01:55,22,True,1.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797094507,0.22
+H2,설정 실수,12-13 02:15,25,True,5.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797095741,0.22
+H2,설정 실수,12-13 11:37,22,True,7.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797129478,0.22
+H2,설정 실수,12-13 12:47,26,True,5.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797133653,0.22
+H2,설정 실수,12-13 13:24,22,True,3.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797135884,0.22
+H2,설정 실수,12-13 14:35,23,True,4.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797140149,0.22
+H2,설정 실수,12-13 15:54,19,True,2.0,Ospf: Instance 1: OSPF: invalid HELLO packet from 172.18.2.12: Invalid Hello interval (rcvd/configured: 10/3) ,새 · 장애 하나씩 빼고,H2@1797144871,0.22
+H3,물리 끊김,12-13 01:14,8,True,40.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797092071,0.22
+H3,물리 끊김,12-13 02:03,8,True,37.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 장애 하나씩 빼고,H3@1797095005,0.22
+H3,물리 끊김,12-13 02:24,4,True,37.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797096264,0.22
+H3,물리 끊김,12-13 02:38,4,True,33.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797097096,0.22
+H3,물리 끊김,12-13 12:16,8,True,40.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797131770,0.22
+H3,물리 끊김,12-13 12:57,8,True,36.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 장애 하나씩 빼고,H3@1797134235,0.22
+H3,물리 끊김,12-13 13:34,8,True,32.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797136452,0.22
+H3,물리 끊김,12-13 14:42,8,True,38.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 장애 하나씩 빼고,H3@1797140571,0.22
+H3,물리 끊김,12-13 16:01,8,True,32.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 장애 하나씩 빼고,H3@1797145298,0.22
+H4,장비 멈춤,12-13 01:24,29,True,38.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [6150]  Nbr 172.18.2.23 on Ethernet1/6 went DOWN,새 · 장애 하나씩 빼고,H4@1797092647,0.22
+H4,장비 멈춤,12-13 12:28,44,True,40.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 장애 하나씩 빼고,H4@1797132534,0.22
+H4,장비 멈춤,12-13 14:21,17,True,43.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 장애 하나씩 빼고,H4@1797139315,0.22
+H4,장비 멈춤,12-13 16:12,36,True,42.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 장애 하나씩 빼고,H4@1797145928,0.22
+H5,손실 · 지연,12-13 01:41,2,False,,,새 · 장애 하나씩 빼고,H5@1797093666,0.22
+H5,손실 · 지연,12-13 11:49,0,False,,,새 · 장애 하나씩 빼고,H5@1797130150,0.22
+H5,손실 · 지연,12-13 13:06,17,False,,,새 · 장애 하나씩 빼고,H5@1797134765,0.22
+H5,손실 · 지연,12-13 13:44,0,False,,,새 · 장애 하나씩 빼고,H5@1797137052,0.22
+H5,손실 · 지연,12-13 15:42,0,False,,,새 · 장애 하나씩 빼고,H5@1797144146,0.22
+H6,깜빡임,12-13 01:31,30,True,39.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 장애 하나씩 빼고,H6@1797093081,0.22
+H6,깜빡임,12-13 12:00,33,True,43.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 장애 하나씩 빼고,H6@1797130835,0.22
+H6,깜빡임,12-13 13:57,36,True,34.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 장애 하나씩 빼고,H6@1797137863,0.22
+H6,깜빡임,12-13 16:23,24,True,32.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 장애 하나씩 빼고,H6@1797146611,0.22
+O1,설정 실수,12-13 15:06,0,False,,,새 · 장애 하나씩 빼고,O1@1797141962,0.22
+O2,설정 실수,12-13 15:17,2,False,,,새 · 장애 하나씩 빼고,O2@1797142624,0.22
+O3,설정 실수,12-13 15:22,9,True,42.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [8375]  Nbr 172.18.1.97 on Ethernet1/1 went DOWN,새 · 장애 하나씩 빼고,O3@1797142970,0.22
+O4,설정 실수,12-13 15:30,0,False,,,새 · 장애 하나씩 빼고,O4@1797143459,0.22
+F1,관리자 shutdown,12-12 21:50,9,True,41.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+F2,관리자 shutdown,12-12 22:03,6,False,,,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+F4,관리자 shutdown,12-12 22:30,21,True,8.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5958]  Nbr 172.18.1.96 on Ethernet1/1 went DOWN,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+F5,관리자 shutdown,12-12 22:44,4,False,,,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+E1,관리자 shutdown,12-12 23:49,9,True,38.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+E2,관리자 shutdown,12-13 00:04,6,False,,,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+E3,관리자 shutdown,12-13 00:12,21,True,1.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5958]  Nbr 172.18.1.96 on Ethernet1/1 went DOWN,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+E4,관리자 shutdown,12-13 00:32,2,False,,,새 · 종류 하나씩 빼고,관리자 shutdown,0.22
+H6,깜빡임,12-13 01:31,30,True,39.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,깜빡임,0.22
+H6,깜빡임,12-13 12:00,33,True,43.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,깜빡임,0.22
+H6,깜빡임,12-13 13:57,36,True,34.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,깜빡임,0.22
+H6,깜빡임,12-13 16:23,24,True,32.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,깜빡임,0.22
+H3,물리 끊김,12-13 01:14,8,True,40.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 02:03,8,True,37.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 02:24,4,True,37.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 02:38,4,True,33.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 12:16,8,True,40.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 12:57,8,True,36.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 13:34,8,True,32.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 14:42,8,True,38.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.21, interface 172.18.2.3 adjacency dropped: inactivity timer exp",새 · 종류 하나씩 빼고,물리 끊김,0.22
+H3,물리 끊김,12-13 16:01,8,True,32.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.3 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,물리 끊김,0.22
+H1,설정 실수,12-13 00:57,24,True,3.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 01:05,22,True,34.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 01:55,22,True,31.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 02:15,25,True,37.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,설정 실수,0.22
+H1,설정 실수,12-13 11:32,22,True,3.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 11:37,22,True,38.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [6150]  Nbr 172.18.2.13 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,설정 실수,0.22
+H1,설정 실수,12-13 12:40,4,True,8.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 12:47,26,True,34.0,"%OSPF-5-NBRSTATE:  ospf-UNDERLAY [6150]  Process UNDERLAY, Nbr 172.18.2.13 on Ethernet1/2 from FULL to DOWN, D",새 · 종류 하나씩 빼고,설정 실수,0.22
+H1,설정 실수,12-13 13:18,2,True,5.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went EXSTART,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 13:24,22,True,35.0,"%OSPF-4-OSPF_ADJACENCY_TEARDOWN: NGB 172.16.2.22, interface 172.18.2.13 adjacency dropped: inactivity timer ex",새 · 종류 하나씩 빼고,설정 실수,0.22
+H1,설정 실수,12-13 14:31,3,True,6.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 14:35,23,True,36.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [6150]  Nbr 172.18.2.13 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,설정 실수,0.22
+O1,설정 실수,12-13 15:06,0,False,,,새 · 종류 하나씩 빼고,설정 실수,0.22
+O2,설정 실수,12-13 15:17,2,False,,,새 · 종류 하나씩 빼고,설정 실수,0.22
+O3,설정 실수,12-13 15:22,9,True,42.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [8375]  Nbr 172.18.1.97 on Ethernet1/1 went DOWN,새 · 종류 하나씩 빼고,설정 실수,0.22
+O4,설정 실수,12-13 15:30,0,False,,,새 · 종류 하나씩 빼고,설정 실수,0.22
+H2,설정 실수,12-13 15:54,19,True,34.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [6150]  Nbr 172.18.2.13 on Ethernet1/2 went DOWN,새 · 종류 하나씩 빼고,설정 실수,0.22
+H1,설정 실수,12-13 16:35,4,True,4.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went INIT,새 · 종류 하나씩 빼고,설정 실수,0.22
+H5,손실 · 지연,12-13 01:41,2,False,,,새 · 종류 하나씩 빼고,손실 · 지연,0.22
+H5,손실 · 지연,12-13 11:49,0,False,,,새 · 종류 하나씩 빼고,손실 · 지연,0.22
+H5,손실 · 지연,12-13 13:06,17,False,,,새 · 종류 하나씩 빼고,손실 · 지연,0.22
+H5,손실 · 지연,12-13 13:44,0,False,,,새 · 종류 하나씩 빼고,손실 · 지연,0.22
+H5,손실 · 지연,12-13 15:42,0,False,,,새 · 종류 하나씩 빼고,손실 · 지연,0.22
+H4,장비 멈춤,12-13 01:24,29,True,38.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [6150]  Nbr 172.18.2.23 on Ethernet1/6 went DOWN,새 · 종류 하나씩 빼고,장비 멈춤,0.22
+H4,장비 멈춤,12-13 12:28,44,True,40.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 종류 하나씩 빼고,장비 멈춤,0.22
+H4,장비 멈춤,12-13 14:21,17,True,43.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 종류 하나씩 빼고,장비 멈춤,0.22
+H4,장비 멈춤,12-13 16:12,36,True,42.0,%OSPF-5-ADJCHANGE:  ospf-UNDERLAY [5984]  Nbr 172.18.2.21 on Ethernet1/6 went DOWN,새 · 종류 하나씩 빼고,장비 멈춤,0.22
+F3,트래픽 급증,12-12 22:17,0,False,,,새 · 종류 하나씩 빼고,트래픽 급증,0.22
+G1,트래픽 급증,12-13 13:42,0,False,,,새 · 종류 하나씩 빼고,트래픽 급증,0.22
+G2,트래픽 급증,12-13 14:58,2,False,,,새 · 종류 하나씩 빼고,트래픽 급증,0.22

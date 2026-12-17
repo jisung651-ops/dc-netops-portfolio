@@ -1,0 +1,44 @@
+# 관리-16 OS 이미지 기준선 · 정책 문서 자동 생성 — 12/02 21시
+
+# 1) OS 기준선 — 중앙 백업 최신(12/02 20:4x)과 정책 os 절 비교
+  A-SSP-1      nxos64-cs.10.2.4.M.bin         일치
+  A-SSP-2      nxos64-cs.10.2.4.M.bin         일치
+  A-OLD-SP-1   nxos64-cs.10.2.4.M.bin         일치
+  A-NEW-SP-1   nxos64-cs.10.2.4.M.bin         일치
+  A-NEW-LF-1   nxos64-cs-lite.10.3.8.M.bin    일치
+  A-NEW-LF-2   nxos64-cs-lite.10.3.8.M.bin    일치
+  A-OLD-LF-1   nxos64-cs-lite.10.3.8.M.bin    일치
+  A-OLD-LF-2   nxos64-cs-lite.10.3.8.M.bin    일치
+  A-BGW-1      nxos64-cs.10.2.4.M.bin         일치
+  A-EVPN-SP-1  nxos64-cs-lite.10.3.8.M.bin    일치
+  A-EVPN-LF-1  nxos64-cs-lite.10.3.8.M.bin    일치
+  A-EVPN-LF-2  nxos64-cs-lite.10.3.8.M.bin    일치
+  B-BGW-1      nxos64-cs.10.2.4.M.bin         일치
+  B-SP-1       nxos64-cs-lite.10.3.8.M.bin    일치
+  B-SP-2       nxos64-cs-lite.10.3.8.M.bin    일치
+  B-LF-1       EOS-4.29.2F                    일치
+  B-LF-2       EOS-4.29.2F                    일치
+  B-BL-1       EOS-4.29.2F                    일치
+  B-BL-2       EOS-4.29.2F                    일치
+  B-LF-3       EOS-4.29.2F                    일치
+  → 20대 일치. 표준: {'nxos': ['nxos64-cs-lite.10.3.8.M.bin', 'nxos64-cs.10.2.4.M.bin'], 'eos': ['EOS-4.29.2F']}
+
+# 2) 이미지를 바꾼 백업으로 감지 확인
+  B-SP-1: nxos64-cs-lite.10.3.8.M.bin → nxos64-cs.10.5.1.F.bin  ⇒ diff ['이미지 nxos64-cs.10.5.1.F.bin (정책 nxos64-cs-lite.10.3.8.M.bin)', '표준 이미지 아님: nxos64-cs.10.5.1.F.bin']
+  B-LF-1: EOS-4.29.2F → EOS-4.31.1F  ⇒ diff ['이미지 EOS-4.31.1F (정책 EOS-4.29.2F)', '표준 이미지 아님: EOS-4.31.1F']
+
+# 3) 정책 → 문서 자동 생성 (mfo/run docs)
+생성 lab5_final_project/docs/정책_자동생성_배선표.md — 장비 20, 링크 28쌍, 외짝 12
+   맞은편이 정책에 없는 포트 (Site A 1세대):
+   - 172.18.1.2/31: A-SSP-1 Ethernet1/2 172.18.1.2
+   - 172.18.1.6/31: A-SSP-1 Ethernet1/4 172.18.1.6
+   - 172.18.1.12/31: A-SSP-2 Ethernet1/2 172.18.1.12
+   - 172.18.1.16/31: A-SSP-2 Ethernet1/4 172.18.1.16
+   - 172.18.1.36/31: A-OLD-SP-1 Ethernet1/5 172.18.1.36
+   - 172.18.1.38/31: A-OLD-SP-1 Ethernet1/6 172.18.1.38
+   - 172.18.1.40/31: A-OLD-LF-1 Ethernet1/2 172.18.1.41
+   - 172.18.1.42/31: A-OLD-LF-2 Ethernet1/2 172.18.1.43
+   - 172.18.1.68/31: A-NEW-SP-1 Ethernet1/5 172.18.1.68
+   - 172.18.1.70/31: A-NEW-SP-1 Ethernet1/6 172.18.1.70
+   - 172.18.1.72/31: A-NEW-LF-1 Ethernet1/2 172.18.1.73
+   - 172.18.1.74/31: A-NEW-LF-2 Ethernet1/2 172.18.1.75

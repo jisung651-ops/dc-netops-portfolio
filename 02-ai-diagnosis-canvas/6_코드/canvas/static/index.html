@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 진단 캔버스</title>
+<style>
+:root { --bg:#f3f5f8; --card:#fff; --line:#dde2e8; --text:#1d2733; --sub:#5f6b7a; --blue:#1f6feb; --red:#d1242f;
+        --orange:#d4710c; --green:#1a7f37; --purple:#8250df; --mono: ui-monospace, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; }
+body { margin:0; font:14px/1.5 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; background:var(--bg); color:var(--text); }
+button { font:inherit; cursor:pointer; border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 10px; }
+button.pri { background:var(--blue); color:#fff; border-color:var(--blue); }
+button.warn { background:var(--orange); color:#fff; border-color:var(--orange); }
+button:disabled { opacity:.45; cursor:default; }
+input, textarea, select { font:inherit; border:1px solid var(--line); border-radius:6px; padding:5px 8px; background:#fff; }
+textarea { width:100%; resize:vertical; }
+code, pre { font-family:var(--mono); font-size:12px; }
+pre { background:#f6f8fa; border:1px solid var(--line); border-radius:6px; padding:8px; overflow:auto; max-height:320px; white-space:pre-wrap; margin:6px 0; }
+header { display:flex; align-items:center; gap:14px; padding:8px 16px; background:#14202e; color:#fff; }
+header h1 { font-size:16px; margin:0; font-weight:600; }
+header .sp { flex:1; }
+header .meter { font-size:12px; color:#c9d4e0; }
+header button { background:transparent; color:#c9d4e0; border-color:#3a4a5c; }
+#app { display:grid; grid-template-columns: 310px 1fr 430px; height: calc(100vh - 44px); }
+aside { border-right:1px solid var(--line); overflow:auto; padding:10px; background:#fafbfc; }
+aside h3 { font-size:12px; color:var(--sub); margin:14px 0 6px; font-weight:600; letter-spacing:.02em; }
+.prob { background:#fff; border:1px solid var(--line); border-left:4px solid #999; border-radius:6px; padding:6px 8px; margin-bottom:6px; font-size:13px; }
+.prob .h { font-weight:600; }
+.prob .m { color:var(--sub); font-size:12px; display:flex; gap:6px; align-items:center; }
+.prob .m .sp { flex:1; }
+.sev2 { border-left-color:#e3b341 } .sev3 { border-left-color:#f0883e } .sev4 { border-left-color:#d1242f } .sev5 { border-left-color:#82071e }
+.run { padding:6px 8px; border-radius:6px; cursor:pointer; font-size:13px; border:1px solid transparent; }
+.run:hover { background:#eef2f6; } .run.on { background:#e6efff; border-color:#b6cdfb; }
+.run .m { color:var(--sub); font-size:11px; }
+.chip { display:inline-block; font-size:11px; padding:0 7px; border-radius:10px; background:#eef1f4; color:var(--sub); white-space:nowrap; }
+.chip.확인중, .chip.running, .chip.checking, .chip.applying, .chip.starting { background:#fff1d6; color:#9a5b00; }
+.chip.원인추정 { background:#ffe2cc; color:#a14b00; } .chip.확정, .chip.error, .chip.apply_failed, .chip.check_failed { background:#ffd8d8; color:#a40e26; }
+.chip.정상, .chip.done, .chip.applied, .chip.checked { background:#d6f5dd; color:#116329; } .chip.proposed { background:#ece2ff; color:#5a32a3; }
+table.u { border-collapse:collapse; width:100%; font-size:12px; } table.u td, table.u th { border-bottom:1px solid var(--line); padding:2px 4px; text-align:right; } table.u th:first-child, table.u td:first-child { text-align:left; }
+main { overflow:auto; padding:14px 16px; }
+#side { border-left:1px solid var(--line); display:flex; flex-direction:column; background:#fafbfc; min-height:0; }
+#chat { flex:1; overflow:auto; padding:10px 12px; }
+#ask { border-top:1px solid var(--line); padding:8px 10px; background:#fff; }
+.empty { color:var(--sub); padding:40px; text-align:center; }
+.runhead { display:flex; align-items:center; gap:10px; margin-bottom:10px; flex-wrap:wrap; }
+.runhead h2 { font-size:17px; margin:0; }
+.banner { background:#fff; border:1px solid var(--line); border-radius:10px; padding:12px 14px; margin-bottom:12px; border-left:6px solid var(--orange); }
+.banner.정상 { border-left-color:var(--green) } .banner.확정 { border-left-color:var(--red) } .banner.확인중 { border-left-color:#e3b341 }
+.banner .t { font-size:16px; font-weight:600; display:flex; gap:8px; align-items:center; }
+.cards { display:grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap:12px; align-items:start; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 12px; border-top:4px solid #8c959f; animation: pop .35s ease; }
+.card.wide { grid-column: 1 / -1; }
+@keyframes pop { from { opacity:0; transform: translateY(6px); } to { opacity:1; transform:none; } }
+.card .k { font-size:11px; color:var(--sub); font-weight:600; }
+.card .t { font-weight:600; margin:2px 0 6px; }
+.card.evidence { border-top-color:var(--blue) } .card.hypothesis { border-top-color:var(--purple) } .card.chart { border-top-color:#0a7ea4 }
+.card.topology { border-top-color:#57606a } .card.next { border-top-color:#9a6700 } .card.verify { border-top-color:var(--green) }
+.card.action { border-top-color:var(--red); }
+.md table { border-collapse:collapse; margin:6px 0; font-size:13px; } .md td, .md th { border:1px solid var(--line); padding:3px 7px; vertical-align:top; } .md th { background:#f6f8fa; }
+.md p { margin:4px 0; } .md ul { margin:4px 0; padding-left:20px; } .md h4 { margin:8px 0 4px; font-size:14px; }
+.msg { margin:8px 0; }
+.msg.user { text-align:right; } .msg.user .b { display:inline-block; background:#1f6feb; color:#fff; border-radius:12px 12px 2px 12px; padding:6px 10px; text-align:left; max-width:90%; }
+.msg.sys .b { display:inline-block; background:#eef1f4; color:var(--sub); border-radius:8px; padding:4px 10px; font-size:12px; }
+.msg.ai .b { background:#fff; border:1px solid var(--line); border-radius:12px 12px 12px 2px; padding:8px 10px; }
+.msg.err .b { background:#fff0f0; border:1px solid #f3b6b6; color:#a40e26; border-radius:8px; padding:6px 10px; }
+.usage { font-size:11px; color:var(--sub); margin-top:4px; }
+details.proc { margin:6px 0; background:#fff; border:1px solid var(--line); border-radius:8px; padding:4px 8px; font-size:12px; }
+details.proc summary { cursor:pointer; color:var(--sub); }
+.step { border-top:1px dashed var(--line); padding:4px 0; }
+.step .nm { font-family:var(--mono); color:#0a3069; } .step.bad .nm { color:var(--red); }
+.step .th { color:var(--sub); font-style:italic; }
+.step details summary { color:var(--sub); font-size:11px; }
+.acts { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+.loglines { font-size:12px; color:var(--sub); margin-top:6px; }
+svg text { font-family: -apple-system, sans-serif; }
+#login { position:fixed; inset:0; background:var(--bg); display:flex; align-items:center; justify-content:center; }
+#login[hidden] { display:none; }
+#login form { background:#fff; padding:24px; border-radius:10px; border:1px solid var(--line); display:flex; flex-direction:column; gap:8px; width:280px; }
+.dots::after { content:'…'; animation: blink 1s infinite; } @keyframes blink { 50% { opacity:.2 } }
+.row { display:flex; gap:6px; align-items:center; margin-top:6px; }
+</style>
+</head>
+<body>
+<div id="login" hidden>
+  <form onsubmit="login(event)">
+    <b>AI 진단 캔버스</b>
+    <input id="lu" placeholder="계정" value="admin" autocomplete="username">
+    <input id="lp" type="password" placeholder="암호" autocomplete="current-password">
+    <button class="pri">로그인</button><div id="lerr" style="color:var(--red);font-size:12px"></div>
+  </form>
+</div>
+<header>
+  <h1>AI 진단 캔버스</h1><span class="meter" id="meter"></span><span class="sp"></span>
+  <span class="meter" id="busy"></span>
+</header>
+<div id="app">
+  <aside>
+    <h3>사건 (경보 묶음) <span id="icount"></span> <button style="float:right;padding:0 6px;font-size:11px" onclick="loadIncidents()">새로</button></h3>
+    <div id="incs"></div>
+    <details><summary class="usage">Zabbix 장애 그대로 보기 <span id="pcount"></span></summary><div id="probs" style="margin-top:6px"></div></details>
+    <h3>증상 · 질문 직접 입력</h3>
+    <textarea id="sym" rows="3" placeholder="예) A 쪽 서버에서 B 쪽 서버로 큰 파일 전송이 멈춘다 / B-LF-1 BGP 이웃 상태 알려줘"></textarea>
+    <div class="row"><select id="model"></select><span style="flex:1"></span><button class="pri" id="go" onclick="diagnose()">진단 시작</button></div>
+    <h3>진단 기록</h3>
+    <div id="runs"></div>
+    <h3>규칙 밖 감지 (lab6)</h3>
+    <div id="signals"></div>
+    <h3>데이터 품질 <button style="float:right;padding:0 6px;font-size:11px" onclick="refreshHealth()">지금 점검</button></h3>
+    <div id="health"></div>
+    <h3>변경 기록 (승인된 조치)</h3>
+    <div id="audit"></div>
+    <h3>사용량 (구독 한도)</h3>
+    <div id="usage"></div>
+    <h3>자동 진단</h3>
+    <div id="auto"></div>
+  </aside>
+  <main id="canvas"><div class="empty">왼쪽에서 장애를 고르거나 증상을 넣으면, AI 가 장비를 조회하면서 여기에 카드를 올립니다.</div></main>
+  <div id="side">
+    <div id="chat"></div>
+    <div id="ask">
+      <textarea id="q" rows="2" placeholder="이 진단에 이어서 질문 · 지시 (Enter 보내기, Shift+Enter 줄바꿈)"></textarea>
+      <div class="row"><span class="usage" id="askhint"></span><span style="flex:1"></span><button class="pri" id="qgo" onclick="ask()">보내기</button></div>
+    </div>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me = null, cur = null, es = null, topoData = null, busyRun = null, runsList = [], replaying = false, openSteps = new Set();
+const KIND = {summary:'판단', evidence:'근거', hypothesis:'원인 후보', chart:'추이', topology:'관련 장비', next:'다음 확인', verify:'검증', note:'메모', action:'조치안'};
+const ACT = {deploy:'정책대로 빠진 설정 넣기', restore:'정책 원복', read:'장비 설정 다시 읽기',
+             if_enable:'정해진 조치 · 인터페이스 다시 켜기', bgp_neighbor_enable:'정해진 조치 · BGP 이웃 다시 켜기',
+             config_revert:'정해진 조치 · 바뀐 설정 되돌리기'};
+const IST = {'열림':'proposed', '조사 중':'running', '조사 끝':'done', '조치 대기':'proposed', '조치 중':'applying', '해결':'applied', '닫힘':''};
+const PST = {invalid:'해당 없음', proposed:'승인 대기', starting:'시작', checking:'장비 미리보기 중', checked:'미리보기 끝', check_failed:'미리보기 실패',
+             applying:'적용 중', applied:'적용 끝', apply_failed:'적용 실패', rejected:'거절', error:'오류'};
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method:'POST', headers:{'Content-Type':'application/json','X-Canvas':'1'}, body:JSON.stringify(body)} : {});
+  const j = await r.json().catch(() => ({error: 'HTTP ' + r.status}));
+  if (r.status === 401 && path !== '/api/login') { $('#login').hidden = false; throw new Error('로그인 필요'); }
+  if (!r.ok) throw new Error(j.error || r.status);
+  return j;
+}
+async function login(e) {
+  e.preventDefault();
+  try { await api('/api/login', {user: $('#lu').value, password: $('#lp').value}); $('#login').hidden = true; boot(); }
+  catch (err) { $('#lerr').textContent = err.message; }
+}
+
+// ---------------------------------------------------------------- 마크다운 (작은 것)
+function inline(s) { return esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>'); }
+function md(src) {
+  const L = String(src || '').split('\n'); let o = '', i = 0;
+  while (i < L.length) {
+    const l = L[i];
+    if (l.startsWith('```')) { let b = []; i++; while (i < L.length && !L[i].startsWith('```')) b.push(L[i++]); i++; o += `<pre>${esc(b.join('\n'))}</pre>`; continue; }
+    if (/^\s*\|/.test(l)) {
+      let rows = []; while (i < L.length && /^\s*\|/.test(L[i])) rows.push(L[i++]);
+      rows = rows.filter(r => !/^\s*\|[\s:|-]+\|\s*$/.test(r)).map(r => r.trim().replace(/^\||\|$/g, '').split('|'));
+      o += '<table>' + rows.map((r, k) => '<tr>' + r.map(c => k ? `<td>${inline(c.trim())}</td>` : `<th>${inline(c.trim())}</th>`).join('') + '</tr>').join('') + '</table>';
+      continue;
+    }
+    if (/^\s*([-*]|\d+\.)\s+/.test(l)) {
+      let it = []; while (i < L.length && /^\s*([-*]|\d+\.)\s+/.test(L[i])) it.push(L[i++].replace(/^\s*([-*]|\d+\.)\s+/, ''));
+      o += '<ul>' + it.map(x => `<li>${inline(x)}</li>`).join('') + '</ul>'; continue;
+    }
+    if (/^#{1,6}\s/.test(l)) { o += `<h4>${inline(l.replace(/^#+\s*/, ''))}</h4>`; i++; continue; }
+    if (l.trim()) o += `<p>${inline(l)}</p>`;
+    i++;
+  }
+  return `<div class="md">${o}</div>`;
+}
+
+// ---------------------------------------------------------------- 왼쪽
+async function loadProblems() {
+  try {
+    const j = await api('/api/problems'); busyRun = j.busy; setBusy();
+    $('#pcount').textContent = `(${j.problems.length})`;
+    $('#probs').innerHTML = j.problems.map(p => {
+      const r = runsList.find(x => x.eventid === p.eventid);
+      return `<div class="prob sev${p.sev}"><div class="h">${esc(p.host)}</div><div>${esc(p.name)}</div>
+        <div class="m"><span>${esc(p.severity)} · ${esc(p.since)}${p.ack ? ' · 확인됨' : ''}</span><span class="sp"></span>
+        ${r ? `<button onclick="openRun('${r.id}')">보기</button>` : ''}
+        <button ${busyRun ? 'disabled' : ''} onclick="diagnose('${p.eventid}')">진단</button></div></div>`;
+    }).join('') || '<div class="usage">열린 장애 없음</div>';
+  } catch (e) { $('#probs').innerHTML = `<div class="usage">못 가져옴: ${esc(e.message)}</div>`; }
+}
+async function loadIncidents() {
+  try {
+    const j = await api('/api/incidents'); busyRun = j.busy; setBusy();
+    const open = j.incidents.filter(i => !['해결', '닫힘'].includes(i.state)).length;
+    $('#icount').textContent = `(열림 ${open} · 24시간 ${j.incidents.length})`;
+    $('#incs').innerHTML = j.incidents.map(i => `<div class="prob sev${i.sev}">
+      <div class="h">${esc(i.id)} <span class="chip ${IST[i.state] || ''}">${esc(i.state)}</span></div>
+      <div>${esc(i.title)}</div><div class="m"><span>${esc(i.summary)}</span></div>
+      <details><summary class="usage">경보 ${i.problems.length}건 · 처음 ${esc(i.created.slice(11, 16))}</summary>
+        ${i.problems.map(q => `<div class="usage">${q.eventid === i.root ? '★ ' : ''}${esc(q.since.slice(6))} ${esc(q.host)} ${esc(q.name)}${q.resolved ? ' (해소)' : ''}</div>`).join('')}
+        ${(i.changes || []).length ? `<div class="usage"><b>최근 변경</b></div>` + i.changes.map(c => `<div class="usage">↺ ${esc(c.at)} [${esc(c.src)}] ${esc(c.device)} ${esc(c.what)}</div>`).join('')
+          : i.changes ? '<div class="usage">최근 변경 기록 없음</div>' : ''}
+        ${(i.similar || []).length ? `<div class="usage"><b>비슷한 지난 사건 (참고로 AI 에 줌)</b></div>` + i.similar.map(r => `<div class="usage">≈ <a href="#inc=${esc(r.id)}">${esc(r.id)}</a> ${esc(r.at)} 닮음 ${r.score} · ${esc(r.title)} · ${esc(r.state)}${r.took ? ' · ' + esc(r.took) : ''}</div>`).join('') : ''}
+        ${Object.entries(i.config_vs_backup || {}).map(([d, r]) => `<div class="usage"><b>${esc(d)} 변경 전 백업(${esc(r.backup)}) ↔ 지금</b>${r.lines.length ? '' : ' 같음 (변경이 남아 있지 않음)'}</div>${r.lines.length ? `<pre class="usage">${esc(r.lines.join('\n'))}</pre>` : ''}`).join('')}
+        ${i.log.slice(-6).map(l => `<div class="usage">· ${esc(l)}</div>`).join('')}</details>
+      <div class="m"><span class="sp"></span>${i.run ? `<button onclick="openRun('${i.run}')">진단 보기</button>`
+        : ['해결', '닫힘'].includes(i.state) ? '' : `<button ${busyRun ? 'disabled' : ''} onclick="diagInc('${i.id}')">진단</button>`}
+        ${i.state !== '닫힘' ? `<button onclick="closeInc('${i.id}')">닫기</button>` : ''}</div></div>`).join('') || '<div class="usage">사건 없음</div>';
+  } catch (e) { $('#incs').innerHTML = `<div class="usage">못 가져옴: ${esc(e.message)}</div>`; }
+}
+async function diagInc(id) {
+  try { const j = await api('/api/incident', {id, op: 'diagnose', model: $('#model').value}); busyRun = j.id; openRun(j.id); loadIncidents(); }
+  catch (e) { alert(e.message); }
+}
+async function closeInc(id) {
+  const note = prompt(`${id} 사건을 닫습니다. 메모 (선택)`); if (note === null) return;
+  try { await api('/api/incident', {id, op: 'close', note}); loadIncidents(); } catch (e) { alert(e.message); }
+}
+async function loadHealth() {
+  const h = await api('/api/health');
+  if (!h.at) { $('#health').innerHTML = '<div class="usage">아직 점검 전 (서버 시작 30초 뒤 · 15분마다)</div>'; return; }
+  const k = h.summary.by_kind || {};
+  $('#health').innerHTML = `<div>${Object.entries(k).map(([a, b]) => `<span class="chip ${['말이 안 되는 값', '카운터 0 고정'].includes(a) ? '원인추정' : ''}">${esc(a)} ${b}</span>`).join(' ') || '<span class="chip 정상">문제 없음</span>'}</div>
+    <div class="usage">${esc(h.at.slice(5, 16))} · 항목 ${h.items} · 장비 ${h.hosts}대 · AI 진단에 경고로 들어감</div>
+    <details><summary class="usage">목록 ${h.issues.length}건</summary>${h.issues.map(i => `<div class="usage"><b>${esc(i.kind)}</b> ${esc(i.host)} ${esc(i.item)} — ${esc(i.detail)}</div>`).join('')}</details>`;
+}
+async function loadSignals() {
+  const g = await api('/api/signals');
+  const bad = g.probe.filter(p => p.last && (p.last.loss === null || p.last.loss > 0));
+  $('#signals').innerHTML = (g.active.map(a => `<div class="prob sev3"><div>${esc(a.name.replace('[감지] ', ''))}</div></div>`).join('') || '<span class="chip 정상">지금 없음</span>')
+    + `<div class="usage">로그(깜빡임 · OSPF 협상 오류) 30초마다 · 링크 ${g.links}개 ping 2분마다${g.probe_at ? ' (마지막 ' + new Date(g.probe_at * 1000).toTimeString().slice(0, 5) + ')' : ''}</div>`
+    + `<details><summary class="usage">링크 ping ${g.probe.length}개${bad.length ? ' · 손실 있음 ' + bad.length : ''}</summary>${g.probe.map(p => `<div class="usage">${esc(p.link)} — ${p.last ? (p.last.loss === null ? '실패 ' + esc(p.last.err) : `손실 ${p.last.loss}% · ${p.last.rtt ?? '-'}ms`) : '-'} (평소 ${p.base_ms ?? '-'}ms)</div>`).join('')}</details>`;
+}
+async function refreshHealth() { $('#health').innerHTML = '<div class="usage dots">점검 중</div>'; try { await api('/api/health_refresh', {}); } catch (e) { alert(e.message); } loadHealth(); }
+async function loadAudit() {
+  const a = (await api('/api/audit')).audit;
+  $('#audit').innerHTML = a.slice(0, 8).map(x => `<div class="usage"><b>${esc(x.at.slice(5, 16))}</b> ${esc(x.user)} · ${esc(x.device)} · ${esc(x.title)} → <span class="chip ${/성공|done/.test(x.result) ? 'applied' : 'error'}">${esc(x.result)}</span>${x.reason ? `<br>사유: ${esc(x.reason)}` : ''}</div>`).join('') || '<div class="usage">아직 없음</div>';
+}
+async function loadRuns() {
+  const j = await api('/api/runs'); runsList = j.runs; busyRun = j.busy; setBusy();
+  $('#runs').innerHTML = j.runs.map(r => `<div class="run ${cur && cur.id === r.id ? 'on' : ''}" onclick="openRun('${r.id}')">
+    <div>${r.auto ? '🤖 ' : ''}${esc(r.title)}</div>
+    <div class="m">${r.created.slice(5, 16)} · ${r.status ? `<span class="chip ${r.status.replace(' ', '')}">${esc(r.status)}</span>` : `<span class="chip ${r.state}">${r.state}</span>`}
+    · 실행 ${r.turns} · 토큰 ${(r.tokens / 1000).toFixed(0)}k${r.proposals.length ? ' · 조치안 ' + r.proposals.map(s => PST[s] || s).join(',') : ''}</div></div>`).join('') || '<div class="usage">아직 없음</div>';
+}
+async function loadUsage() {
+  const u = await api('/api/usage'); const L = u.limits;
+  const pct = v => v == null ? '-' : Math.round(v * 100) + '%';
+  $('#meter').textContent = `오늘 실행 ${u.today}/${u.cap}` + (L ? ` · 5시간 한도 ${pct(L.five_hour)} · 7일 ${pct(L.seven_day)} (${L.at.slice(11, 16)} 기준)` : '');
+  $('#usage').innerHTML = `<table class="u"><tr><th>날짜</th><th>진단</th><th>실행</th><th>토큰</th><th>초</th></tr>` +
+    u.days.map(d => `<tr><td>${d.day.slice(5)}</td><td>${d.diagnose}</td><td>${d.turns}</td><td>${(d.tokens / 1000).toFixed(0)}k</td><td>${d.seconds}</td></tr>`).join('') +
+    `</table><div class="usage">토큰은 캐시 읽기 포함. 한도 % 는 실행 때 받은 값 (같은 계정의 다른 사용 포함)</div>`;
+}
+async function loadAuto() {
+  const c = await api('/api/auto');
+  $('#auto').innerHTML = `<label><input type="checkbox" ${c.enabled ? 'checked' : ''} onchange="setAuto(this.checked)"> 켜기</label>
+    <div class="usage">켠 뒤 새로 생긴 사건 중 심각도
+    <select id="asev">${[2, 3, 4, 5].map(v => `<option value="${v}" ${v == c.min_sev ? 'selected' : ''}>${['', '', '경고', '보통', '높음', '심각'][v]}</option>`).join('')}</select> 이상,
+    하루 <input id="aday" type="number" min="1" max="20" value="${c.daily}" style="width:52px"> 번까지<br>
+    <label><input type="checkbox" id="aml" ${c.only_ml ? 'checked' : ''}> 규칙 밖 감지(lab7 ML · lab6 감지) 사건만</label><br>
+    사건 단위: 새 경보가 90초 동안 안 붙으면 시작</div>`;
+}
+async function setAuto(on) { await api('/api/auto', {enabled: on, min_sev: +$('#asev').value, daily: +$('#aday').value, only_ml: $('#aml').checked}); loadAuto(); }
+function setBusy() {
+  $('#busy').innerHTML = busyRun ? `<span class="dots">진단 실행 중 ${busyRun}</span>` : '대기';
+  $('#go').disabled = !!busyRun;
+  const mine = cur && cur.state !== 'running' && !busyRun && !replaying;
+  $('#qgo').disabled = !mine; $('#askhint').textContent = !cur ? '' : busyRun ? '실행 중에는 기다려 주세요' : replaying ? '재생 중' : '';
+}
+async function diagnose(eventid) {
+  const body = eventid ? {eventid, model: $('#model').value} : {symptom: $('#sym').value, model: $('#model').value};
+  try { const j = await api('/api/diagnose', body); $('#sym').value = ''; busyRun = j.id; openRun(j.id); loadRuns(); }
+  catch (e) { alert(e.message); }
+}
+
+// ---------------------------------------------------------------- 진단 화면
+async function openRun(id) {
+  if (es) es.close(); replaying = false;
+  location.hash = 'run=' + id;
+  const r = await api('/api/run?id=' + id);
+  cur = r; render(); loadRuns(); listen();
+}
+function listen() {
+  es = new EventSource(`/api/stream?id=${cur.id}&from=${cur.events.length}`);
+  es.onmessage = m => { const ev = JSON.parse(m.data); if (ev.n !== cur.events.length) return; cur.events.push(ev); if (ev.type === 'result' || ev.type === 'action') { loadRuns(); loadIncidents(); } if (ev.type === 'action_update' && ['applied', 'apply_failed', 'error'].includes(ev.state)) loadAudit(); schedule(); };
+  es.addEventListener('state', m => { const s = JSON.parse(m.data); const ch = s.state !== cur.state || s.busy !== busyRun; cur.state = s.state; busyRun = s.busy;
+    if (ch) { setBusy(); renderHead(); schedule(); loadUsage(); loadRuns(); } });  // 끝나면 조치안 카드 버튼도 다시 그림
+}
+let pending = false;
+function schedule() { if (!pending) { pending = true; requestAnimationFrame(() => { pending = false; render(); }); } }
+
+function renderHead() {
+  const h = $('#rh'); if (!h || !cur) return;
+  h.innerHTML = `<h2>${esc(cur.title)}</h2><span class="chip ${cur.state}">${{running: '실행 중', done: '끝', error: '오류', stopped: '중지됨', idle: '대기'}[cur.state] || cur.state}</span>
+    <span class="usage">${cur.created} · ${esc(cur.user)}${cur.model ? ' · ' + cur.model : ''}</span><span style="flex:1"></span>
+    ${cur.state === 'running' ? `<button onclick="stopRun()">중지</button>` : `<select id="spd"><option value="4">4배속</option><option value="1">실시간</option><option value="12">12배속</option></select><button onclick="replay()">▶ 재생</button>`}`;
+}
+function render() {
+  if (!cur) return;
+  const E = cur.events, props = {};
+  for (const e of E) {
+    if (e.type === 'action') props[e.proposal.id] = JSON.parse(JSON.stringify(e.proposal));
+    if (e.type === 'action_update' && props[e.id]) { const p = props[e.id]; p.state = e.state; p.log = (p.log || []).concat([new Date(e.t * 1000).toTimeString().slice(0, 8) + ' ' + e.msg]); if (e.job_lines) p.job_lines = e.job_lines; }
+  }
+  const summ = [...E].reverse().find(e => e.type === 'card' && e.kind === 'summary');
+  let html = `<div class="runhead" id="rh"></div>`;
+  if (summ) html += `<div class="banner ${(summ.status || '').replace(' ', '')}"><div class="t"><span class="chip ${(summ.status || '').replace(' ', '')}">${esc(summ.status)}</span>${esc(summ.title)}</div>${md(summ.body)}</div>`;
+  else if (cur.state === 'running') html += `<div class="banner 확인중"><div class="t dots">AI 가 살펴보는 중</div></div>`;
+  html += '<div class="cards">';
+  for (const e of E) {
+    if (e.type === 'card' && e.kind !== 'summary') html += cardHtml(e);
+    if (e.type === 'action') html += actionHtml(props[e.proposal.id]);
+  }
+  html += '</div>';
+  $('#canvas').innerHTML = html; renderHead(); drawTopos(); renderChat(); setBusy();
+}
+function cardHtml(e) {
+  const wide = e.kind === 'topology' || e.kind === 'hypothesis' || e.kind === 'verify';
+  let inner = '';
+  if (e.kind === 'chart') inner = chartHtml(e);
+  if (e.kind === 'topology') inner = `<div class="topo" data-dev='${esc(JSON.stringify(e.devices || []))}' data-links='${esc(JSON.stringify(e.links || []))}'></div>`;
+  return `<div class="card ${e.kind} ${wide ? 'wide' : ''}"><div class="k">${KIND[e.kind] || e.kind}</div><div class="t">${esc(e.title)}</div>${inner}${md(e.body)}</div>`;
+}
+function chartHtml(e) {
+  if (e.series_error) return `<div class="usage">그래프 값 못 가져옴: ${esc(e.series_error)}</div>`;
+  const s = e.series || []; const it = e.item || {};
+  const head = `<div class="usage">${esc(it.host)} · ${esc(it.name)} ${it.units ? '(' + esc(it.units) + ')' : ''} · ${s.length}개 값</div>`;
+  if (!s.length) return head + '<div class="usage">값 없음</div>';
+  const nums = s.map(x => parseFloat(x[1]));
+  if (nums.some(isNaN)) {
+    const ch = s.filter((x, i) => i === 0 || x[1] !== s[i - 1][1]).slice(-15);
+    return head + `<table class="u"><tr><th>시각</th><th style="text-align:left">값 (바뀐 때만)</th></tr>${ch.map(x => `<tr><td>${esc(x[0])}</td><td style="text-align:left">${esc(x[1])}</td></tr>`).join('')}</table>`;
+  }
+  const W = 520, Hh = 140, P = 34, mn = Math.min(...nums), mx = Math.max(...nums), rg = mx - mn || 1;
+  const pts = nums.map((v, i) => `${P + i * (W - P - 8) / Math.max(1, nums.length - 1)},${Hh - 18 - (v - mn) / rg * (Hh - 34)}`).join(' ');
+  return head + `<svg viewBox="0 0 ${W} ${Hh}" width="100%"><line x1="${P}" y1="${Hh - 18}" x2="${W - 8}" y2="${Hh - 18}" stroke="#ccd"/>
+    <text x="2" y="14" font-size="10" fill="#666">${mx}</text><text x="2" y="${Hh - 18}" font-size="10" fill="#666">${mn}</text>
+    <polyline points="${pts}" fill="none" stroke="#0a7ea4" stroke-width="2"/>
+    <text x="${P}" y="${Hh - 4}" font-size="10" fill="#666">${esc(s[0][0])}</text><text x="${W - 8}" y="${Hh - 4}" font-size="10" fill="#666" text-anchor="end">${esc(s[s.length - 1][0])}</text></svg>`;
+}
+async function drawTopos() {
+  const els = document.querySelectorAll('.topo'); if (!els.length) return;
+  if (!topoData) topoData = await api('/api/topo');
+  const T = topoData, pos = Object.fromEntries(T.nodes.map(n => [n.name, n]));
+  els.forEach(el => {
+    const dev = new Set(JSON.parse(el.dataset.dev).map(s => s.toUpperCase()));
+    const focus = T.nodes.filter(n => dev.has(n.name.toUpperCase()));      // 강조 장비가 있으면 그 둘레만 확대
+    const box = focus.length >= 2 ? focus : T.nodes, xs = box.map(n => n.x), ys = box.map(n => n.y);
+    let x0 = Math.min(...xs) - 90, y0 = Math.min(...ys) - 40, w = Math.max(...xs) - x0 + 90, h = Math.max(...ys) - y0 + 30;
+    if (w < 700) { x0 -= (700 - w) / 2; w = 700; }
+    const lk = new Set(JSON.parse(el.dataset.links).map(s => s.toUpperCase().split(/\s*(?::|\||↔|<->|->|—|,)\s*/).slice(0, 2).sort().join('|')));
+    const hl = l => lk.has([l.a.toUpperCase(), l.b.toUpperCase()].sort().join('|'));
+    let s = `<svg viewBox="${x0} ${y0} ${w} ${h}" width="100%">`;
+    s += `<text x="${x0 + 10}" y="${y0 + 16}" font-size="14" fill="#888">← Site A (서울)</text><text x="${x0 + w - 10}" y="${y0 + 16}" font-size="14" fill="#888" text-anchor="end">Site B (부산) →</text>`;
+    for (const l of T.links) {
+      const a = pos[l.a], b = pos[l.b], on = hl(l);
+      s += `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="${on ? '#d1242f' : l.kind === 'dci' ? '#6e9bd8' : '#c3cad3'}" stroke-width="${on ? 4 : 1.5}" ${l.kind === 'peer' ? 'stroke-dasharray="3 3"' : l.kind === 'dci' && !on ? 'stroke-dasharray="7 4"' : ''}/>`;
+    }
+    for (const n of T.nodes) {
+      const on = dev.has(n.name.toUpperCase()), dim = dev.size && !on;
+      s += `<g opacity="${dim ? .45 : 1}"><rect x="${n.x - 64}" y="${n.y - 16}" width="128" height="32" rx="6" fill="${on ? '#ffedd5' : '#fff'}" stroke="${on ? '#d4710c' : '#8c959f'}" stroke-width="${on ? 2.5 : 1}"/>
+        <text x="${n.x}" y="${n.y + 5}" font-size="14" text-anchor="middle" font-weight="${on ? 700 : 400}">${esc(n.name)}</text></g>`;
+    }
+    const miss = [...dev].filter(d => !pos[Object.keys(pos).find(k => k.toUpperCase() === d)]);
+    el.innerHTML = s + '</svg>' + (miss.length ? `<div class="usage">그림 밖 장비: ${esc(miss.join(', '))}</div>` : '');
+  });
+}
+function actionHtml(p) {
+  if (!p) return '';
+  const pl = p.plan || {};
+  let plan = `<div class="usage">${esc(pl.what || ACT[p.action])}${p.sites && p.sites.length ? ' · 사이트 ' + p.sites.join(',') : ''}${p.target_commit ? ' · 대상 버전 ' + esc(p.target_commit) : ''}</div>`;
+  if (pl.note) plan += `<p>${esc(pl.note)}</p>`;
+  for (const d of pl.devices || []) plan += `<div><b>${esc(d.device)}</b> 넣을 줄 ${d.adds} (백업 ${esc(d.backup_at || '-')})</div><pre>${esc((d.lines || []).join('\n'))}</pre>`;
+  if (pl.policy_diff) plan += `<div><b>정책 바뀔 내용</b></div><pre>${esc(pl.policy_diff)}</pre>`;
+  if (pl.commands) {
+    const L = (k, v) => `<tr><th style="white-space:nowrap">${k}</th><td style="text-align:left">${v}</td></tr>`;
+    const cm = c => c.filter(x => x !== 'configure' && x !== 'end').map(esc).join(' / ');
+    plan += `<table class="u">${L('대상', esc(pl.device + ' ' + (pl.interface || pl.neighbor || '')))}${L('지금 상태', esc(pl.pre_state))}
+      ${L('넣을 명령', `<code>${cm(pl.commands)}</code>`)}${L('영향 범위', (pl.blast_radius || []).map(esc).join('<br>'))}
+      ${L('사후 확인', esc(pl.post_check))}${L('되돌리기', `<code>${cm(pl.rollback || [])}</code>`)}</table>${pl.note ? `<div class="usage">${esc(pl.note)}</div>` : ''}
+      <div class="usage">실행 직전에 상태를 다시 확인하고, 전후 설정을 비교해 변경 기록에 남깁니다. 설정 저장(write)은 하지 않습니다.</div>`;
+  }
+  for (const d of pl.reclaim || []) plan += `<div><b>${esc(d.device)}</b> 지울 줄</div><pre>${esc((d.lines || []).join('\n'))}</pre>`;
+  const s = p.state, live = !replaying && cur.state !== 'running';
+  let btn = '';
+  if (live && p.action === 'deploy' && ['proposed', 'check_failed'].includes(s)) btn += `<button class="pri" onclick="act('${p.id}','check')">장비 미리보기 (--check)</button>`;
+  if (live && (p.action !== 'deploy' ? ['proposed'].includes(s) : s === 'checked')) btn += `<button class="warn" onclick="act('${p.id}','apply')">${pl.commands ? '승인 · 실행' : '승인 · 적용'}</button>`;
+  if (live && ['proposed', 'checked', 'check_failed'].includes(s)) btn += `<button onclick="act('${p.id}','reject')">거절</button>`;
+  return `<div class="card action wide"><div class="k">조치안 · ${esc(ACT[p.action] || p.action)} <span class="chip ${s}">${PST[s] || s}</span></div>
+    <div class="t">${esc(p.title)}</div><p>${esc(p.reason)}</p>${plan}
+    ${p.job_lines ? `<div><b>${pl.commands ? '실행 결과' : 'MFO 작업 결과'}</b></div><ul>${p.job_lines.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}
+    ${(p.log || []).length ? `<div class="loglines">${p.log.map(esc).join('<br>')}</div>` : ''}
+    <div class="acts">${btn}</div>${p.action === 'deploy' && s === 'proposed' ? '<div class="usage">deploy 는 장비 미리보기를 먼저 해야 적용 버튼이 나옵니다</div>' : ''}</div>`;
+}
+async function act(pid, op) {
+  let note = '';
+  if (op === 'apply') { note = prompt('장비에 실제로 적용합니다. 변경 사유(티켓 · 메모)를 넣으세요.'); if (note === null) return; if (!note.trim()) { alert('사유를 넣어야 적용합니다'); return; } }
+  if (op === 'reject') { note = prompt('거절 이유 (선택)') ?? ''; }
+  try { await api('/api/action', {id: cur.id, pid, op, note}); } catch (e) { alert(e.message); }
+}
+function renderChat() {
+  const E = cur.events; let html = '', turn = null;
+  const flush = () => {
+    if (!turn) return;
+    const st = turn.steps; if (!st.length) { turn = null; return; }
+    const tools = st.filter(x => x.type === 'tool' && x.name !== 'canvas_card').length, cards = st.filter(x => x.name === 'canvas_card' && x.type === 'tool').length;
+    const key = turn.key, open = turn.live || openSteps.has(key);
+    html += `<details class="proc" ${open ? 'open' : ''} ontoggle="this.open?openSteps.add('${key}'):openSteps.delete('${key}')"><summary>AI 작업 과정 — 조회 ${tools}번 · 카드 ${cards}장${turn.live ? ' <span class="dots">진행 중</span>' : ''}</summary>`;
+    const res = Object.fromEntries(st.filter(x => x.type === 'tool_result').map(x => [x.id, x]));
+    for (const x of st) {
+      if (x.type === 'text') html += `<div class="step"><span class="th">${esc(x.text)}</span></div>`;
+      if (x.type === 'tool' && x.name !== 'canvas_card') {
+        const r = res[x.id]; const a = Object.entries(x.input || {}).filter(([k, v]) => v !== '' && v !== false && !(Array.isArray(v) && !v.length) && !(k === 'vrf' && v === 'default') && !(k === 'count' && v === 3)).map(([k, v]) => k === 'command' || k === 'device' ? esc(v) : `${k}=${esc(JSON.stringify(v))}`).join(' ');
+        html += `<div class="step ${r && r.is_error ? 'bad' : ''}"><span class="nm">${esc(x.name)}</span> ${a}${r ? `<details><summary>결과 ${r.text.length}자</summary><pre>${esc(r.text)}</pre></details>` : ' <span class="dots"></span>'}</div>`;
+      }
+    }
+    html += '</details>'; turn = null;
+  };
+  E.forEach((e, i) => {
+    if (e.type === 'user_msg') {
+      flush();
+      html += e.kind === 'verify' || e.user === 'system' ? `<div class="msg sys"><span class="b">${esc(e.text)}</span></div>`
+            : `<div class="msg user"><span class="b">${esc(e.text)}</span></div>`;
+      turn = {steps: [], key: cur.id + ':' + i, live: false};
+      const rest = E.slice(i + 1); turn.live = cur.state === 'running' && !rest.some(x => x.type === 'user_msg') && !rest.some(x => x.type === 'result' || x.type === 'error');
+    } else if (['tool', 'tool_result', 'text'].includes(e.type)) { turn && turn.steps.push(e); }
+    else if (e.type === 'result') {
+      flush(); const t = e.turn || {}, u = t.usage || {};
+      const tok = Object.values(u).reduce((a, b) => a + (b || 0), 0);
+      html += `<div class="msg ai"><div class="b">${md(e.text)}<div class="usage">${Math.round((t.duration_ms || 0) / 1000)}초 · 도구 ${t.tools ?? '-'}번 · 토큰 ${(tok / 1000).toFixed(0)}k (출력 ${u.output_tokens ?? '-'})${t.limits ? ` · 5시간 한도 ${t.limits_start ? Math.round(t.limits_start.five_hour * 100) + '→' : ''}${Math.round(t.limits.five_hour * 100)}%` : ''}${t.model ? ' · ' + esc(t.model) : ''}</div></div></div>`;
+    } else if (e.type === 'error') { flush(); html += `<div class="msg err"><div class="b">${esc(e.text)}</div></div>`; }
+  });
+  flush();
+  const box = $('#chat'), atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 60;
+  box.innerHTML = html || '<div class="empty">대화 없음</div>';
+  if (atEnd || cur.state === 'running') box.scrollTop = box.scrollHeight;
+}
+async function ask() {
+  const t = $('#q').value.trim(); if (!t || !cur) return;
+  try { await api('/api/ask', {id: cur.id, text: t}); $('#q').value = ''; busyRun = cur.id; cur.state = 'running'; setBusy(); }
+  catch (e) { alert(e.message); }
+}
+$('#q').addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); ask(); } });
+async function stopRun() { try { await api('/api/stop', {id: cur.id}); } catch (e) { alert(e.message); } }
+async function replay() {
+  if (es) es.close();
+  const spd = +$('#spd').value, all = (await api('/api/run?id=' + cur.id)).events, keep = cur.state;
+  replaying = true; cur.events = []; cur.state = 'running'; render();
+  for (let i = 0; i < all.length && replaying; i++) {
+    const gap = i ? Math.min(2500, (all[i].t - all[i - 1].t) * 1000) / spd : 0;
+    await new Promise(r => setTimeout(r, Math.max(gap, 60)));
+    if (!replaying) return;
+    cur.events.push(all[i]); render();
+  }
+  replaying = false; cur.state = keep; render(); listen();
+}
+
+async function boot() {
+  try { me = await api('/api/me'); } catch (e) { return; }
+  $('#model').innerHTML = Object.entries(me.models).map(([k, v]) => `<option value="${k}">${v}</option>`).join('');
+  await loadRuns(); loadIncidents(); loadProblems(); loadUsage(); loadAuto(); loadHealth(); loadAudit(); loadSignals();
+  const m = location.hash.match(/run=(\d{8}-\d{6})/); if (m) openRun(m[1]);
+  const im = location.hash.match(/inc=(INC-\d{4}-\d{3})/);
+  if (im) { const j = await api('/api/incidents?days=7'); const i = j.incidents.find(x => x.id === im[1]); if (i && i.run) openRun(i.run); }
+  const ev = location.hash.match(/event=(\d+)/); if (ev) fromZabbix(ev[1]);
+}
+// Zabbix 장애 메뉴 "AI 캔버스에서 진단" → #event=<eventid>. 기록이 있으면 열고, 없으면 물어본 뒤 진단 (실수 클릭에 한도 안 쓰게)
+async function fromZabbix(eid) {
+  const r = runsList.find(x => x.eventid === eid);
+  if (r) return openRun(r.id);
+  const j = await api('/api/problems');
+  const p = j.problems.find(x => x.eventid === eid);
+  history.replaceState(null, '', location.pathname);
+  if (!p) return alert(`Zabbix 장애 ${eid} 는 이미 해결됐거나 없습니다`);
+  if (j.busy) return alert('다른 진단이 실행 중입니다. 끝난 뒤 왼쪽 목록에서 [진단]을 누르세요');
+  if (confirm(`AI 진단을 시작할까요?\n\n${p.host} — ${p.name}\n(${p.severity}, ${p.since})`)) diagnose(eid);
+}
+setInterval(() => { if (!document.hidden && me) { loadIncidents(); loadProblems(); } }, 20000);
+setInterval(() => { if (!document.hidden && me) { loadUsage(); loadAudit(); } }, 60000);
+setInterval(() => { if (!document.hidden && me) { loadHealth(); } }, 300000);
+setInterval(() => { if (!document.hidden && me) { loadSignals(); } }, 60000);
+boot();
+</script>
+</body>
+</html>

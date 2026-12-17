@@ -1,0 +1,48 @@
+{#- =====================================================================
+    Nexus 관리 기본 설정 (Day-1) — 모든 Nexus 공통, MFO가 넣음
+    전제 (Day-0, 사이트 구축 담당): hostname, mgmt0 관리 IP·management VRF·기본 경로,
+          admin 계정, SSH. → 이 템플릿은 접속 경로(mgmt0·기본 경로·admin)를 절대 건드리지 않는다.
+          단, SSH 접속 허용 주소는 제한한다 (12/01, TC-08-5 비인가 접근 차단): 사이트 서버·중앙 서버만.
+          MFO 는 사이트 서버에서 접속하므로 막히지 않음. 잘못되면 PNET 콘솔로 'no access-class' 복구
+          NX-API(443)도 같은 두 곳만 (12/03) — mgmt0 에는 ACL 한 줄만 붙이고 주소 · VRF 는 건드리지 않음
+    변수: device, m{site_server, central, ntp, community, password, accounts}
+    ===================================================================== -#}
+! ==== MFO 관리 기본 설정: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, NX-OS) ====
+clock timezone KST 9 0
+feature lldp
+feature nxapi
+nxapi use-vrf management
+! ---- 계정: MFO 쓰기 / Zabbix 읽기 전용 ----
+no password strength-check
+username {{ m.accounts.mfo }} password {{ m.password }} role network-admin
+username {{ m.accounts.zabbix }} password {{ m.password }} role network-operator
+! ---- SNMP: 사이트 서버·중앙 서버만 허용, 트랩은 사이트 서버(Zabbix proxy)로 ----
+ip access-list ACL-SNMP
+  10 permit udp {{ m.site_server }}/32 any eq snmp
+  20 permit udp {{ m.central }}/32 any eq snmp
+snmp-server community {{ m.community }} group network-operator
+snmp-server community {{ m.community }} use-ipv4acl ACL-SNMP
+snmp-server host {{ m.site_server }} traps version 2c {{ m.community }}
+snmp-server host {{ m.site_server }} use-vrf management
+! 링크 트랩(linkDown·linkUp)은 NX-OS 기본 켜짐 — 'snmp-server enable traps link' 는 장비가 풀어서 저장해 매번 "변경"으로 잡히므로 넣지 않음 (11/30)
+! ---- SSH 접속 허용: 사이트 서버(MFO·ZTP 확인)·중앙 서버(사람이 거쳐 들어오는 곳)만 (12/01) ----
+ip access-list ACL-MGMT-SSH
+  10 permit tcp {{ m.site_server }}/32 any eq 22
+  20 permit tcp {{ m.central }}/32 any eq 22
+line vty
+  access-class ACL-MGMT-SSH in
+! ---- NX-API(443) 접속 허용: 사이트 서버(MFO · Zabbix 스크립트)·중앙 서버만 (12/03) ----
+! NX-OS 10.3 에는 nxapi 전용 ACL 명령이 없어 mgmt0 들어오는 방향 ACL 로 443 만 거른다. 나머지(SSH · SNMP · NTP · ping)는 그대로 통과
+! 잘못되면 PNET 콘솔로 'interface mgmt0 / no ip access-group ACL-MGMT-API in' 복구
+ip access-list ACL-MGMT-API
+  10 permit tcp {{ m.site_server }}/32 any eq 443
+  20 permit tcp {{ m.central }}/32 any eq 443
+  30 deny tcp any any eq 443
+  100 permit ip any any
+interface mgmt0
+  ip access-group ACL-MGMT-API in
+! ---- syslog: 사이트 서버 + 중앙 서버 ----
+logging server {{ m.site_server }} 6 use-vrf management
+logging server {{ m.central }} 6 use-vrf management
+! ---- NTP: 자기 존 관리 라우터 ----
+ntp server {{ m.ntp }} use-vrf management

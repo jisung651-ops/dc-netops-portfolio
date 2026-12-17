@@ -1,0 +1,307 @@
+host,cat,start,lines,detected,first_line
+B-LF-1,SNMP끊김,1796024521,29,True,%LAG-5-MEMBER_ADDED: Interface Ethernet4 (MLAG-PEER-LINK) has joined Port-Channel10 (MLAG-PEER-LINK)
+B-LF-2,CPU,1796024602,34,True,%LAG-5-MEMBER_ADDED: Interface Ethernet3 (MLAG-PEER-LINK) has joined Port-Channel10 (MLAG-PEER-LINK)
+B-LF-2,CPU,1796025103,50,True,%LAG-5-MEMBER_ADDED: Interface Ethernet3 (MLAG-PEER-LINK) has joined Port-Channel10 (MLAG-PEER-LINK)
+B-BGW-1,CPU,1796030062,69,True,%LICMGR-6-LOG_LICAPP_SMART_ENF_MODE_CHANGE: An enforce mode change notification of type 3 is sent for individual entitel
+B-SP-1,CPU,1796033120,19,False,
+B-LF-1,응답없음,1796034038,50,True,%IPRIB-5-RIBREADY_IGP: IGP protocols in VRF TN-STRETCH have converged
+B-LF-1,SNMP끊김,1796034061,51,True,%IPRIB-5-RIBREADY_IGP: IGP protocols in VRF TN-STRETCH have converged
+B-LF-1,링크다운,1796034267,37,True,%AGENT-6-INITIALIZED: Agent 'EvpnrtrEncap' initialized; pid=3417
+B-LF-1,링크다운,1796034267,37,True,%AGENT-6-INITIALIZED: Agent 'EvpnrtrEncap' initialized; pid=3417
+B-LF-1,링크다운,1796034267,37,True,%AGENT-6-INITIALIZED: Agent 'EvpnrtrEncap' initialized; pid=3417
+B-LF-1,링크다운,1796034267,37,True,%AGENT-6-INITIALIZED: Agent 'EvpnrtrEncap' initialized; pid=3417
+B-BGW-1,CPU,1796034286,9,False,
+B-SP-2,CPU,1796034563,59,True,%BGP-5-MEMALERT:  bgp-65002 [7203]  BGP memory status changed from OK to Minor Alert
+B-BL-1,SNMP끊김,1796035035,45,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2981 (PPID=1644) -- execing '/usr/bin/EvpnrtrEncap'
+B-BL-1,CPU,1796035194,45,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2981 (PPID=1644) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-2,CPU,1796035458,8,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796035468,8,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796035468,8,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796035468,8,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796035468,8,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-BL-2,SNMP끊김,1796035682,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=3050 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-BL-1,SNMP끊김,1796037795,29,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to up"
+B-BGW-1,응답없음,1796037820,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BL-1,CPU,1796037859,29,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to up"
+B-BGW-1,링크다운,1796037938,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037938,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037938,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,CPU,1796037938,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037938,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037939,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037939,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BGW-1,링크다운,1796037939,50,True,%VDC_MGR-5-VDC_STATE_CHANGE: vdc 1 state changed to updating 
+B-BL-2,SNMP끊김,1796038382,47,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2945 (PPID=1650) -- execing '/usr/bin/EvpnrtrEncap'
+B-BL-1,SNMP끊김,1796042775,3,False,
+B-LF-1,CPU,1796043113,2,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-SP-1,CPU,1796044097,87,True,%LICMGR-6-LOG_LICAPP_SMART_ENF_MODE_CHANGE: An enforce mode change notification of type 3 is sent for individual entitel
+B-BL-2,응답없음,1796044123,45,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=3597 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-BL-2,SNMP끊김,1796044142,47,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=3597 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-BL-2,SNMP끊김,1796083982,11,True,%PROCMGR-6-PROCESS_STARTED: 'Bgp' starting with PID=11506 (PPID=1652) -- execing '/usr/bin/Bgp'
+B-BL-1,SNMP끊김,1796083995,12,True,%PROCMGR-6-PROCESS_STARTED: 'Bgp' starting with PID=17083 (PPID=1643) -- execing '/usr/bin/Bgp'
+B-SP-1,CPU,1796084016,39,False,
+B-LF-1,CPU,1796084038,11,False,
+B-BL-2,CPU,1796084101,20,True,%PROCMGR-6-PROCESS_STARTED: 'Bgp' starting with PID=11506 (PPID=1652) -- execing '/usr/bin/Bgp'
+B-BL-1,CPU,1796084102,14,True,%PROCMGR-6-PROCESS_STARTED: 'Bgp' starting with PID=17083 (PPID=1643) -- execing '/usr/bin/Bgp'
+DCI-R1,응답없음,1796084456,19,False,
+DCI-R1,응답없음,1796084576,32,False,
+B-LF-2,SNMP끊김,1796086108,56,True,%PROCMGR-6-PROCESS_STARTED: 'Bgp' starting with PID=3773 (PPID=1653) -- execing '/usr/bin/Bgp'
+B-BGW-1,링크다운,1796088691,10,False,
+B-SP-1,BGP,1796089777,9,True,%KERN-3-SYSTEM_MSG: [  489.391555] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-1,BGP,1796089777,9,True,%KERN-3-SYSTEM_MSG: [  489.391555] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-1,BGP,1796089777,9,True,%KERN-3-SYSTEM_MSG: [  489.391555] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-1,BGP,1796089777,9,True,%KERN-3-SYSTEM_MSG: [  489.391555] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-1,BGP,1796089777,9,True,%KERN-3-SYSTEM_MSG: [  489.391555] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-2,BGP,1796089900,51,True,%BGP-5-MEMALERT:  bgp-65002 [6148]  BGP memory status changed from OK to Minor Alert
+B-SP-2,BGP,1796089900,51,True,%BGP-5-MEMALERT:  bgp-65002 [6148]  BGP memory status changed from OK to Minor Alert
+B-SP-2,BGP,1796089900,51,True,%BGP-5-MEMALERT:  bgp-65002 [6148]  BGP memory status changed from OK to Minor Alert
+B-SP-2,BGP,1796089900,51,True,%BGP-5-MEMALERT:  bgp-65002 [6148]  BGP memory status changed from OK to Minor Alert
+B-SP-2,BGP,1796089900,51,True,%BGP-5-MEMALERT:  bgp-65002 [6148]  BGP memory status changed from OK to Minor Alert
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,링크다운,1796089929,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,BGP,1796089958,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-1,BGP,1796089958,65,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090067,57,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090118,58,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090119,58,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090122,58,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090123,58,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-LF-2,링크다운,1796090125,58,True,%VRF-6-CREATED: VRF TN-STRETCH has been created with network namespace ns-TN-STRETCH
+B-SP-1,SNMP끊김,1796090173,2,True,%BGP-5-MEMALERT:  bgp-65002 [5982]  BGP memory status changed from OK to Critical Alert
+B-SP-2,BGP,1796090620,1,False,
+DCI-R1,BGP,1796091116,2,False,
+DCI-R1,BGP,1796091116,2,False,
+B-BGW-1,링크다운,1796091444,19,True,%KERN-3-SYSTEM_MSG: [  833.065006] EXT4-fs (loop10): unable to read superblock - kernel
+B-BGW-1,CPU,1796091445,19,True,%KERN-3-SYSTEM_MSG: [  833.065006] EXT4-fs (loop10): unable to read superblock - kernel
+B-BGW-1,BGP,1796091702,43,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 9T1HEZLAVDM) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+B-BGW-1,BGP,1796091702,43,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 9T1HEZLAVDM) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+B-BGW-1,응답없음,1796091880,4,False,
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796091989,65,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-BGW-1,CPU,1796093218,45,True,%KERN-3-SYSTEM_MSG: [  872.513794] EXT4-fs (loop10): unable to read superblock - kernel
+B-SP-1,BGP,1796093377,4,False,
+B-SP-2,BGP,1796093380,4,False,
+B-BGW-1,링크다운,1796093488,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-BGW-1,링크다운,1796093489,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-BGW-1,링크다운,1796093490,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-BGW-1,링크다운,1796093491,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-BGW-1,링크다운,1796093492,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-BGW-1,링크다운,1796093493,52,True,%CARDCLIENT-5-MOD_BOOT_GOLDEN: Module 1 IOFPGA booted from Golden
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-LF-2,링크다운,1796094088,32,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet3 (MLAG-PEER-LINK), changed state to up"
+B-BGW-1,링크다운,1796094330,18,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+B-BGW-1,링크다운,1796094331,18,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+EXT-B-RT-2,BGP,1796096045,4,True,%BGP-5-ADJCHANGE: neighbor 172.20.2.0 Down BGP Notification sent
+B-SP-1,BGP,1796096077,1,False,
+B-SP-2,BGP,1796096080,1,False,
+B-LF-1,응답없음,1796097698,25,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-BGW-1,링크다운,1796097750,26,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+B-BGW-1,링크다운,1796097751,26,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+B-SP-1,BGP,1796097757,2,False,
+B-SP-2,BGP,1796097760,2,False,
+B-BGW-1,링크다운,1796097787,26,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-LF-1,링크다운,1796097794,37,True,%PROCMGR-6-PROCESS_STARTED: 'EvpnrtrEncap' starting with PID=2845 (PPID=1652) -- execing '/usr/bin/EvpnrtrEncap'
+B-SP-1,링크다운,1796099983,16,True,"%ETHPORT-5-SPEED: Interface Ethernet1/1, operational speed changed to 1 Gbps"
+B-LF-2,링크다운,1796100978,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,링크다운,1796100979,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,링크다운,1796100982,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,링크다운,1796100983,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,링크다운,1796100984,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,링크다운,1796100985,47,True,%VRF-6-CREATED: VRF TN-WEB has been created with network namespace ns-TN-WEB
+B-LF-2,응답없음,1796101961,314,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-SP-1,BGP,1796102017,2,False,
+B-SP-2,BGP,1796102020,2,False,
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102149,47,True,%LAUNCHER-6-PROCESS_START: Configuring process 'EvpnrtrEncap' to start in role 'ActiveSupervisor'
+B-LF-2,링크다운,1796102538,13,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-2,링크다운,1796102539,13,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,링크다운,1796103666,15,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,링크다운,1796103667,15,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+DCI-R1,BGP,1796105396,21,False,
+EXT-B-RT-1,링크다운,1796107216,10,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet0/2, changed state to down"
+A-BGW-1,링크다운,1796117213,1,False,
+A-BGW-1,링크다운,1796117213,1,False,
+DCI-R1,BGP,1796124596,14,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.8 Down BGP Notification sent
+DCI-R2,BGP,1796124597,12,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.10 Down BGP Notification sent
+DCI-R1,BGP,1796124776,4,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.4 Down BGP Notification sent
+DCI-R2,BGP,1796124777,4,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.6 Down BGP Notification sent
+B-SP-1,BGP,1796124817,1,False,
+B-SP-2,BGP,1796124820,1,False,
+A-BGW-1,CPU,1796125834,16,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-BGW-1,CPU,1796129050,19,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-BGW-1,링크다운,1796129400,49,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 97XJUIYVEI4) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-BGW-1,링크다운,1796129402,49,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 97XJUIYVEI4) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+EXT-B-SW-4,링크다운,1796131372,11,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1/0, changed state to down"
+B-BGW-1,BGP,1796135559,22,True,"%ETHPORT-5-SPEED: Interface Ethernet1/3, operational speed changed to 1 Gbps"
+B-SP-1,BGP,1796138917,1,False,
+B-SP-2,BGP,1796138920,1,False,
+DCI-R1,BGP,1796138936,10,False,
+DCI-R2,BGP,1796138937,8,False,
+DCI-R1,BGP,1796138996,6,False,
+DCI-R2,BGP,1796138997,4,False,
+A-EVPN-SP-1,BGP,1796139006,1,False,
+B-BGW-1,응답없음,1796140179,5,False,
+B-BGW-1,링크다운,1796140242,5,False,
+B-BGW-1,CPU,1796140244,5,False,
+B-BGW-1,BGP,1796140299,5,False,
+B-BGW-1,BGP,1796140299,5,False,
+B-SP-1,BGP,1796169397,1,False,
+B-SP-2,BGP,1796169400,1,False,
+A-BGW-1,BGP,1796169414,2,False,
+DCI-R1,BGP,1796169416,5,False,
+DCI-R2,BGP,1796169417,4,False,
+B-BGW-1,링크다운,1796170665,8,True,%BGP-5-MEMALERT:  bgp- [9819]  BGP memory status changed from Critical Alert to Severe Alert
+B-BGW-1,링크다운,1796170668,8,True,%BGP-5-MEMALERT:  bgp- [9819]  BGP memory status changed from Critical Alert to Severe Alert
+B-BGW-1,CPU,1796170669,8,True,%BGP-5-MEMALERT:  bgp- [9819]  BGP memory status changed from Critical Alert to Severe Alert
+B-BGW-1,BGP,1796170727,5,False,
+B-BGW-1,BGP,1796170727,5,False,
+B-BGW-1,BGP,1796170782,6,False,
+B-BGW-1,BGP,1796170782,6,False,
+B-BGW-1,BGP,1796170782,6,False,
+DCI-R2,링크다운,1796172853,7,False,
+DCI-R1,링크다운,1796172863,7,False,
+A-EVPN-LF-1,NVE,1796181930,5,False,
+B-LF-2,NVE,1796181948,11,False,
+B-SP-2,BGP,1796185300,9,True,%ETHPORT-5-IF_DOWN_CFG_CHANGE: Interface Ethernet1/6 is down(Config change)
+B-LF-3,NVE,1796186114,6,True,%SYS-5-SYSTEM_RESTARTED: System restarted
+B-SP-1,링크다운,1796188063,18,True,%ETHPORT-5-IF_DOWN_CFG_CHANGE: Interface Ethernet1/1 is down(Config change)
+A-EVPN-LF-1,링크다운,1796188975,3,True,%ETHPORT-5-IF_DOWN_CFG_CHANGE: Interface Ethernet1/6 is down(Config change)
+A-OLD-LF-1,NVE,1796189098,6,False,
+A-OLD-LF-1,NVE,1796191052,9,False,
+A-OLD-LF-2,NVE,1796191054,11,False,
+A-OLD-SP-1,응답없음,1796191366,4,False,
+A-OLD-LF-2,OSPF,1796191974,5,False,
+A-NEW-LF-1,OSPF,1796192682,8,False,
+A-OLD-LF-2,NVE,1796192685,18,False,
+A-OLD-LF-2,OSPF,1796192685,18,False,
+A-NEW-LF-2,NVE,1796192697,7,False,
+A-OLD-LF-2,NVE,1796192988,18,False,
+A-NEW-LF-2,NVE,1796192989,9,False,
+A-NEW-LF-1,NVE,1796193100,13,False,
+A-NEW-LF-1,OSPF,1796193100,13,False,
+A-OLD-LF-2,NVE,1796193104,18,False,
+A-OLD-LF-2,NVE,1796193345,15,False,
+A-OLD-LF-2,OSPF,1796193345,15,False,
+A-NEW-LF-2,NVE,1796193346,11,False,
+A-NEW-LF-1,OSPF,1796193346,9,False,
+A-SSP-1,OSPF,1796193351,13,False,
+A-SSP-2,OSPF,1796193639,4,False,
+A-OLD-LF-1,OSPF,1796193640,9,False,
+A-SSP-1,OSPF,1796193646,8,False,
+A-OLD-LF-2,NVE,1796193647,7,False,
+A-OLD-LF-2,OSPF,1796193647,7,False,
+A-NEW-LF-2,NVE,1796193651,1,False,
+A-NEW-LF-2,OSPF,1796194991,12,False,
+A-SSP-1,OSPF,1796194996,10,False,
+A-NEW-LF-1,OSPF,1796195001,7,False,
+A-SSP-2,OSPF,1796195003,10,False,
+A-OLD-LF-2,NVE,1796195010,7,False,
+A-OLD-LF-1,NVE,1796195011,9,False,
+A-NEW-LF-2,NVE,1796195018,12,False,
+A-OLD-LF-2,NVE,1796195981,12,False,
+A-OLD-LF-2,OSPF,1796195981,12,False,
+A-NEW-LF-2,NVE,1796195984,5,False,
+A-SSP-2,OSPF,1796195985,9,False,
+A-OLD-LF-2,OSPF,1796196646,16,False,
+A-SSP-2,OSPF,1796196647,20,False,
+A-NEW-LF-2,NVE,1796196655,15,False,
+A-OLD-LF-1,NVE,1796196785,7,False,
+A-OLD-LF-1,OSPF,1796196785,7,False,
+A-OLD-LF-2,OSPF,1796196785,9,False,
+A-NEW-SP-1,OSPF,1796218670,12,False,
+A-OLD-SP-1,OSPF,1796218707,9,False,
+A-SSP-2,OSPF,1796219381,50,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-SSP-2,CPU,1796219392,50,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-SSP-1,CPU,1796231358,10,False,
+A-OLD-SP-1,CPU,1796235367,34,False,
+A-OLD-LF-2,NVE,1796243122,23,False,
+A-OLD-SP-1,CPU,1796245354,18,False,
+A-SSP-2,SNMP끊김,1796250299,19,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-OLD-SP-1,CPU,1796257428,38,False,
+A-OLD-SP-1,CPU,1796259987,26,False,
+A-OLD-SP-1,CPU,1796263500,21,False,
+A-OLD-SP-1,CPU,1796265363,43,False,
+A-EVPN-LF-1,링크다운,1796272135,3,False,
+B-BGW-1,NVE,1796275337,6,False,
+A-EVPN-LF-1,링크다운,1796278846,14,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-1,링크다운,1796278849,14,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-1,링크다운,1796278852,14,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-1,링크다운,1796278853,14,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-1,NVE,1796278891,11,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-1,OSPF,1796278891,11,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-SP-1,OSPF,1796278928,1,False,
+A-EVPN-SP-1,BGP,1796278986,1,False,
+A-EVPN-LF-2,SNMP끊김,1796279114,107,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-EVPN-LF-2,링크다운,1796279297,109,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-EVPN-LF-2,링크다운,1796279298,109,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-EVPN-LF-2,링크다운,1796279298,109,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-EVPN-LF-2,BGP,1796279348,109,True,"%PLATFORM-2-MOD_INSERTED: Module 1 inserted (Nexus 9000v 64 port Ethernet Module), 7 VNICs mapped"
+A-EVPN-LF-2,NVE,1796279402,98,True,%BGP-5-MEMALERT:  bgp-65001 [5993]  BGP memory status changed from Severe Alert to Minor Alert
+A-EVPN-LF-2,OSPF,1796279402,98,True,%BGP-5-MEMALERT:  bgp-65001 [5993]  BGP memory status changed from Severe Alert to Minor Alert
+A-EVPN-LF-2,링크다운,1796280668,23,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-2,링크다운,1796280674,23,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-2,링크다운,1796280731,23,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-2,링크다운,1796280735,22,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-2,NVE,1796280774,17,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-LF-2,OSPF,1796280774,17,True,"%ETHPORT-5-IF_BANDWIDTH_CHANGE: Interface port-channel500,bandwidth changed to 1000000 Kbit"
+A-EVPN-SP-1,OSPF,1796280787,1,False,
+A-EVPN-SP-1,BGP,1796280846,1,False,
+A-EVPN-LF-1,SNMP끊김,1796280991,75,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-EVPN-LF-1,링크다운,1796281072,76,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-EVPN-LF-1,링크다운,1796281082,76,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-EVPN-LF-1,링크다운,1796281082,76,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-EVPN-LF-1,BGP,1796281147,77,True,%ETHPORT-5-IF_UP: Interface loopback0 is up 
+A-EVPN-LF-1,NVE,1796281247,70,True,%BGP-5-MEMALERT:  bgp-65001 [5957]  BGP memory status changed from Minor Alert to Severe Alert
+A-EVPN-LF-1,OSPF,1796281247,70,True,%BGP-5-MEMALERT:  bgp-65001 [5957]  BGP memory status changed from Minor Alert to Severe Alert
+A-EVPN-LF-1,링크다운,1796281250,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-EVPN-LF-1,링크다운,1796281251,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-EVPN-LF-1,링크다운,1796281252,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-EVPN-LF-1,링크다운,1796281253,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-EVPN-LF-1,링크다운,1796281254,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+A-EVPN-LF-1,링크다운,1796281256,69,True,%PLATFORM-2-MOD_DETECT: Module 1 detected (Serial number 99FYO0SJE56) Module-Type Nexus 9000v 64 port Ethernet Module Mo
+B-SP-1,링크다운,1796298463,19,True,"%ETHPORT-5-SPEED: Interface Ethernet1/1, operational speed changed to 1 Gbps"
+B-SP-1,OSPF,1796298580,15,True,"%ETHPORT-5-SPEED: Interface Ethernet1/1, operational speed changed to 1 Gbps"
+B-SP-1,링크다운,1796349643,17,True,%ETHPORT-5-IF_DOWN_CFG_CHANGE: Interface Ethernet1/1 is down(Config change)
+DCI-R1,링크다운,1796389163,22,False,
+DCI-R1,링크다운,1796389163,22,False,
+DCI-R1,BGP,1796389196,22,False,
+DCI-R1,BGP,1796389196,22,False,
+A-BGW-1,BGP,1796389314,2,False,
+B-LF-1,링크다운,1796433606,6,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,링크다운,1796433607,6,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,OSPF,1796433745,1,False,
+DCI-R2,링크다운,1796436493,16,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.2 Down Interface flap
+DCI-R2,링크다운,1796436493,16,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.2 Down Interface flap
+DCI-R2,BGP,1796436537,24,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.2 Down Interface flap
+DCI-R2,BGP,1796436537,24,True,%BGP-5-ADJCHANGE: neighbor 172.19.0.2 Down Interface flap
+A-BGW-1,BGP,1796436714,3,False,
+B-BGW-1,BGP,1796436759,1,False,
+B-LF-1,링크다운,1796525406,13,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,링크다운,1796525407,13,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-1,OSPF,1796525486,7,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to up"
+A-EVPN-LF-1,링크다운,1796607175,7,False,
+A-BGW-1,NVE,1796607780,8,False,
+B-LF-1,NVE,1796997505,4,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"
+B-LF-2,NVE,1796997528,1,True,%SPANTREE-6-STABLE_CHANGE: Stp state is now stable
+B-LF-1,링크다운,1796997786,17,True,"%LINEPROTO-5-UPDOWN: Line protocol on Interface Ethernet1 (TO-B-SP-1), changed state to down"

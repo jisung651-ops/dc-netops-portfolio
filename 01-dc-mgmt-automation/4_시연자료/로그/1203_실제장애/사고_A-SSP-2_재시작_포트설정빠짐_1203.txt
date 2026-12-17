@@ -1,0 +1,51 @@
+# A-SSP-2 (Site A 1세대 슈퍼 스파인) 밤사이 재시작 → 포트 설정 빠짐 (12/02 22:41 ~ 12/03 아침 확인)
+# 조사는 읽기만 (Zabbix API, MFO drift.json, 장비 NX-API admin). 장비는 바꾸지 않음.
+
+[Zabbix 시간순]
+12/02 22:37 A-NEW-SP-1 OSPF FULL 3개 (기준 4) / 22:38 A-OLD-SP-1 OSPF 3 · PIM 3
+12/02 22:41 A-SSP-2 No SNMP data collection   (장비 멈춤)
+12/02 22:49 A-SSP-2 restarted (uptime < 10m) · CPU 90% · 메모리 90% · SNMP 다시 응답
+12/02 22:49 A-SSP-2 OSPF FULL 0개 (기준 2) / 22:51 PIM 0개
+12/02 22:59 A-SSP-2 준수: 저장 안 한 설정 164줄 (30분 넘음)
+12/02 23:25 MFO drift detected  → A-SSP-2 언더레이 기준선 28줄 없음 (interface Ethernet1/1 … ip address 172.18.1.10/31 …)
+그 밖: 9000v CPU 90% 몇 차례(5~8분 뒤 해제), MFO 백업 실패 01:39 → 02:24 해제, A-OLD-LF-2 NVE 0개 05:25 → 05:26 해제
+
+[장비 로그 요약 (show logging last 60)]
+22:48:07 시스템 시작 (System start time)
+22:51:35 Module 1 (64포트) 감지 → 22:53:31 Service "module" heartbeat 실패 → SERVICE_CRASHED
+22:54:16 "Nexus 9000v receives reload signal" → 모듈 1 다시 시작
+22:58:49 Module 1 is online → 22:58:55 "System ready"
+→ 저장된 설정을 다시 넣을 때 포트 모듈이 아직 없어서 Ethernet 설정이 들어가지 못함 (9000v 에서 알려진 현상)
+
+[지금 상태 06:4x]
+show module          : Mod 1 ok, Mod 27 active
+show ip int brief    : Lo0 172.16.1.12, Lo250 172.16.1.250 만 (Ethernet 주소 0개)
+show ip ospf neighbors: 없음
+show running-config | count : 89줄
+show startup-config | count : 249줄 (저장 시각 Wed Dec 2 09:52:12)
+show startup-config interface Ethernet1/1 : description to A-OLD-SP-1 Eth1/2, ip address 172.18.1.10/31, ospf · pim … (그대로 있음)
+
+[영향]
+A-OLD-SP-1 · A-NEW-SP-1 은 A-SSP-1 로만 연결 (슈퍼 스파인 이중화 없음). 통신은 됨.
+주의: 이 상태에서 copy running-config startup-config 를 하면 저장된 포트 설정 160줄이 지워짐.
+
+[감지한 것]
+Zabbix: 장비 멈춤 · 재시작 · OSPF/PIM 감소 · 저장 안 한 설정 (메일)
+MFO 정책 기준선(관리-12): 언더레이 기준선 28줄 없음 → 고칠 곳을 줄 단위로 알려 줌
+
+[복구 12/03 — 사용자 지시]
+처음 안(A, 저장본의 Ethernet 설정만 다시 넣기)은 불가: show interface Ethernet1/1 → "Invalid range"
+  (포트 설정이 빠진 게 아니라 모듈 서비스가 22:53 heartbeat 실패로 다시 시작되며 64개 포트 자체가 만들어지지 않음. show module 은 ok 로 보임)
+B 안 = 저장하지 않고 재시작
+07:19 reload (y)  → 07:29 System start → 07:32 Eth1/1 up, OSPF FULL 2 (A-OLD-SP-1 · A-NEW-SP-1)
+show running-config | count 253 = show startup-config | count 253
+PIM 이웃 2, Eth1/1~4 주소 172.18.1.10/12/14/16 (Eth1/2 · 1/4 는 맞은편 없는 포트, docs/정리_1202_SiteA_맞은편없는포트.md)
+A-OLD-SP-1 · A-NEW-SP-1 OSPF FULL 4 · PIM 4 로 복귀
+Zabbix: OSPF · PIM · 저장 안 한 설정 경고 해제
+MFO: 07:24 정기 점검 · 07:34 재시도 때는 A-SSP-2 재시작 중이라 못 읽음 → 07:45 콘솔에서 설정 읽기(사유 "A-SSP-2 재시작 복구 뒤 설정 다시 읽기")
+     → 새 백업 e4665b6, 점검 07:46 드리프트 0건 (A-SSP-2 언더레이 기준선 일치)
+같은 작업에서 A-NEW-SP-1 은 NX-API Connection refused (07:34 엔 읽힘, 3번 중 1번 거부) — 9000v 8GB 메모리 75% 사용, 1세대 불안정과 같은 종류
+
+[다음]
+PNET .149 의 9000v 는 모두 RAM 8GB · vCPU 2 (서버 여유 RAM 75GB · 40코어)
+→ 팀 시험 뒤 스파인 · 슈퍼 스파인부터 12GB · vCPU 4 검토 (사용자와 합의: 이번 재시작이 실패했으면 A-SSP-2 하나로 먼저 시험할 예정이었음)

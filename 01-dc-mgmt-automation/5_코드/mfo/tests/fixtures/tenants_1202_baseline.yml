@@ -1,0 +1,336 @@
+# =====================================================================
+#  MFO 정책 파일 (tenants.yml) — 형식 v1
+#  12/01 밤 Site A 2세대 전환 — 테넌트 overlay 로 1세대 F&L(인트라)·2세대 EVPN(퍼블릭 DC = A 2세대 + B) 분리, 서로 통신 없음
+#  전환 전 정책은 tests/fixtures/tenants_1201_gen1.yml
+#  "우리 데이터센터에 있어야 할 테넌트 목록" = 단일 진실 공급원
+#  장비 설정이 이 파일과 다르면 장비가 틀린 것으로 본다 (점검 = 드리프트 감지)
+#
+#  테넌트 3개 (팀 합의 11/29): Site A 로컬 1, Site B 로컬 1, A+B 확장 1
+#  — 셋 다 Site A·B 구축 담당이 수동으로 만들고, MFO는 장비에서 읽어 와 이 파일과 맞춘다.
+#  — MFO 시연: 나중에 테넌트 1개를 MFO로 추가 배포해 수동 구축분과 비교.
+#  이름·번호는 제안값 [팀 확인]. 형식 설명·규칙: docs/MFO_정책파일_형식.md
+# =====================================================================
+
+version: 1
+
+# ---------------------------------------------------------------------
+# 공통 규칙 — 수동 설정하는 팀원과 MFO가 똑같이 따라야 하는 값
+# ---------------------------------------------------------------------
+defaults:
+  rt_asn: 65000                      # RT = "65000:<VNI>"  (L2·L3 모두)  [팀 확인]
+  rd: manual                         # RD 수동 (11/30 결정, 장비 값 그대로): VRF = Arista <Lo0>:<L3 VNI> 예 172.16.2.41:50201 / Nexus auto, L2 = auto
+  anycast_gw_mac: "0000.2222.3333"   # 모든 리프 공통 (Arista 표기 00:00:22:22:33:33)  [팀 확인]
+  gw_prefix_len: 24                  # 게이트웨이 서브넷 길이 기본값  [팀 확인]
+
+# ---------------------------------------------------------------------
+# 사이트
+# ---------------------------------------------------------------------
+sites:
+  A: { name: 서울, role: 본사 내부 }
+  B: { name: 부산, role: 웹 서비스 }
+
+# ---------------------------------------------------------------------
+# 테넌트 (VRF)
+#   l3vni          : 테넌트 L3 VNI  (Site A 501xx, Site B 502xx, 사이트 간 확장 503xx)
+#   l3vni_vlan     : Nexus 전용, L3 VNI용 VLAN (3000 + L3 VNI 끝 세 자리)
+#   l3_multisite   : true면 양 사이트 BGW에 이 VRF(L3 VNI)를 넣어 사이트 간 L3 허용
+#   external       : true면 그 사이트 보더 리프에 이 VRF를 넣음 (외부망과 L3 연결용, 서버 네트워크는 안 넣음)
+#                    보더 리프 ↔ EXT 라우터 링크·BGP는 구축·EXTERNAL 담당
+#   networks.sites : 이 네트워크를 만들 사이트
+#                    [A] 또는 [B]  → 로컬 (그 사이트 리프에만, BGW에는 L2를 넣지 않음)
+#                    [A, B]        → 확장 (양 사이트 리프 + 양 BGW에 L2 VNI)
+#   networks.gw    : Anycast 게이트웨이 주소 (CIDR). 팀원 구축 후 MFO가 장비에서 읽어 와 채움
+# ---------------------------------------------------------------------
+tenants:
+
+  - name: TN-INTRA                  # [팀 확인] 이름
+    description: Site A 본사 내부 인트라
+    overlay: flood-learn            # 1세대 F&L 패브릭에만 (12/01 밤 결정)
+    l3vni: 50101
+    l3vni_vlan: 3101
+    l3_multisite: false
+    external: false                 # 12/01: Site A 보더 리프·외부망 없음 (11/30 축소) → Site A 안에서만 씀. 생기면 true
+    networks:
+      - { name: INTRA-SVC, vlan: 110, vni: 10110, gw: 10.1.110.1/24, sites: [A] }        # gw: 구축 후 장비에서 읽어 옴
+
+  - name: TN-WEB                    # [팀 확인] 이름
+    description: Site B 웹 서비스
+    overlay: evpn                   # 퍼블릭 DC
+    l3vni: 50201
+    l3vni_vlan: 3201
+    l3_multisite: false
+    external: true                  # B 보더 리프 → 인터넷
+    networks:
+      - { name: WEB-SVC, vlan: 210, vni: 10210, gw: 10.2.210.1/24, sites: [B] }          # gw: 구축 후 장비에서 읽어 옴
+
+  - name: TN-INTERLINK              # 12/01 Site B 구축 이름에 맞춤 (임시 이름 TN-STRETCH)
+    description: 사이트 간 확장 (A+B)
+    l3vni: 50301
+    l3vni_vlan: 3301
+    overlay: evpn                   # 퍼블릭 DC = Site A 2세대 + Site B. 1세대 F&L 장비에는 안 들어감 (12/01 밤)
+    l3_multisite: true              # 양 BGW에 VRF + L3 VNI → BGW 간 EVPN Multi-Site 로 사이트 간 L3
+    external: false                 # 지금은 외부 접속 없음 (나중에 필요하면 true로만 바꾸면 됨)
+    networks:
+      # 사이트별 서브넷 (A 10.3.1.0/24 = 2세대 리프 애니캐스트로 바뀜, B 10.3.2.0/24 리프 애니캐스트) → L2 는 사이트 안, 사이트 간은 BGW·DCI 를 거치는 L3 (12/01 팀 확인)
+      #   bgw_l2: true = BGW 에도 이 L2 VNI 를 둠(사이트 간 확장은 안 함). 12/02 9000v 확인: BGW 는 패브릭 쪽으로도 PIP 출발지로 보내는데,
+      #   리프는 BGW 의 L2 VNI 광고로만 그 PIP 를 피어로 앎 → 없으면 사이트 간 호스트 통신이 끊김 (11:50 지웠다가 되돌림)
+      - { name: INTERLINK-SVC, vlan: 310, vni: 10310, gw: {A: 10.3.1.1/24, B: 10.3.2.1/24}, sites: [A, B], bgw_l2: true }
+      # [시연 12/02] 선택적 L2 확장 — 아래 한 줄을 넣고 커밋 → 배포 (양쪽 리프 같은 게이트웨이 + 양 BGW multisite 복제 + vPC peer-link VLAN)
+      #   번호 규칙: 연동 VLAN 3x0, VNI = 10000 + VLAN, L2 확장 서브넷 = 10.3.<VLAN 끝 두 자리>.0/24 (사이트별 L3 는 +1 = A, +2 = B)
+      - { name: INTERLINK-L2EXT, vlan: 320, vni: 10320, gw: 10.3.20.1/24, sites: [A, B] }
+
+# ---------------------------------------------------------------------
+# 리프 ACL (선택) — 패브릭 리프에 들어가는 접근 규칙만
+#   외부망 보안 정책은 EXTERNAL 방화벽이 통제 → 이 파일 대상 아님
+#   테넌트끼리 통신이 없어 Route Leaking 없음
+# ---------------------------------------------------------------------
+acls: []
+#  예시:
+#  - name: ACL-INTRA-IN
+#    tenant: TN-INTRA
+#    apply_to: INTRA-SVC        # 이 네트워크의 게이트웨이(SVI)에 적용
+#    direction: out             # out = 이 네트워크 쪽으로 나가는 트래픽
+#    rules:
+#      - { action: permit, proto: tcp, src: 10.1.0.0/16, dst: 10.1.110.0/24, port: 443 }
+#      - { action: deny,   proto: ip,  src: any,         dst: 10.1.110.0/24 }
+
+# #####################################################################
+#  정책 기준선 (12/02) — 테넌트 밖 영역도 이 파일에 적는다
+#    mode: manage = MFO 가 넣고 점검이 감시 / watch = 감시만 (장비에 넣지 않음, 다르면 드리프트 · 메일)
+#    점검(1시간마다 · 콘솔 "점검")이 장비 백업에 아래 값이 다 있는지 영역별로 본다
+# #####################################################################
+
+# =====================================================================
+#  1. 관리 기본 설정 — manage (Day-1 01_mgmt_baseline 이 이 값으로 넣음, 템플릿 mgmt_nxos · mgmt_eos)
+#     접속 경로(관리 IP · 기본 경로 · admin · SSH)는 Day-0 몫이라 여기 없음 → 자동화가 스스로 접속을 끊지 않음
+#     암호 · SNMP 커뮤니티는 정책에 안 씀 (실행 때 MFO_DEVICE_PASSWORD · MFO_SNMP_COMMUNITY, 기본 CHANGE_ME · CHANGE_ME_SNMP)
+# =====================================================================
+mgmt:
+  mode: manage
+  central: 10.255.0.10                  # 중앙 서버 — SNMP · SSH 허용, syslog 받는 곳
+  sites:
+    A: { server: 10.255.1.10, ntp: 10.255.1.1 }   # server = 사이트 서버(Zabbix proxy · MFO 컨트롤러): SNMP · SSH 허용, 트랩 · syslog / ntp = 존 관리 라우터
+    B: { server: 10.255.2.10, ntp: 10.255.2.1 }
+  accounts: { admin: admin, mfo: mfo, zabbix: zabbix }   # mfo = 쓰기(network-admin), zabbix = 읽기 전용(network-operator)
+
+# =====================================================================
+#  2. 사이트 간 (EVPN Multi-Site BGW) 기준선 — 감시 전용 (DCI 담당 동의 12/02)
+#     장비에 넣지 않는다. 장비가 이 값과 다르면 드리프트 → 메일. 고치는 건 담당자
+#     12/02 백업에서 가져옴 (mfo/run baseline-import). 값을 바꾸면 = 기준선을 바꾸는 것
+# =====================================================================
+multisite:
+  mode: watch
+  bgws:
+    A-BGW-1:
+      site_id: 1               # evpn multisite border-gateway <id>
+      options: [dci-advertise-pip, delay-restore time 300]
+      vip: 172.17.1.200                # loopback100 = 사이트 공용 VIP (nve1 multisite border-gateway interface)
+      vip_if: loopback100
+      fabric_ifs: [Ethernet1/1]         # evpn multisite fabric-tracking (스파인 쪽)
+      dci_ifs: {Ethernet1/3: 172.19.0.0/31, Ethernet1/4: 172.19.0.2/31}   # dci-tracking (DCI 라우터 쪽)
+      peers:                        # 상대 BGW (fabric-external) + DCI 라우터 eBGP
+        172.16.2.61: {as: 65002, fabric_external: true, multihop: 5}
+        172.19.0.1: {as: 65100}
+        172.19.0.3: {as: 65100}
+    B-BGW-1:
+      site_id: 2               # evpn multisite border-gateway <id>
+      options: [dci-advertise-pip, delay-restore time 300]
+      vip: 172.17.2.200                # loopback100 = 사이트 공용 VIP (nve1 multisite border-gateway interface)
+      vip_if: loopback100
+      fabric_ifs: [Ethernet1/1, Ethernet1/2]         # evpn multisite fabric-tracking (스파인 쪽)
+      dci_ifs: {Ethernet1/3: 172.19.0.4/31, Ethernet1/4: 172.19.0.6/31}   # dci-tracking (DCI 라우터 쪽)
+      peers:                        # 상대 BGW (fabric-external) + DCI 라우터 eBGP
+        172.16.1.61: {as: 65001, fabric_external: true, multihop: 5}
+        172.19.0.5: {as: 65100}
+        172.19.0.7: {as: 65100}
+
+# =====================================================================
+#  3. 언더레이 핵심 기준선 — 감시 전용 (사이트 담당 동의 12/02)
+#     loopback0 = BGP·OSPF ID, loopback1 = VTEP(두 번째 값 = vPC·MLAG 공용 VTEP)
+#     links = 스파인-리프 P2P(172.18) · 쌍 사이 예비 SVI(172.21) 주소. 'area N' = 장비 기본 area 와 다를 때만
+#     evpn_peers = 오버레이 BGP 이웃 (루프백 주소 + 장비), pim = F&L 멀티캐스트
+#     12/02 백업에서 가져옴. 정책에 없는 링크 · BGP 이웃이 생겨도 드리프트로 알림
+# =====================================================================
+underlay:
+  mode: watch
+  devices:
+    A-SSP-1:
+      loopback0: 172.16.1.11
+      area: 0
+      pim: true
+      ospf: UNDERLAY id 172.16.1.11
+      links: {Ethernet1/1: 172.18.1.0/31, Ethernet1/2: 172.18.1.2/31, Ethernet1/3: 172.18.1.4/31, Ethernet1/4: 172.18.1.6/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+        - ip pim ssm range 232.0.0.0/8
+        - ip pim anycast-rp 172.16.1.250 172.16.1.11
+        - ip pim anycast-rp 172.16.1.250 172.16.1.12
+    A-SSP-2:
+      loopback0: 172.16.1.12
+      area: 0
+      pim: true
+      ospf: UNDERLAY id 172.16.1.12
+      links: {Ethernet1/1: 172.18.1.10/31, Ethernet1/2: 172.18.1.12/31, Ethernet1/3: 172.18.1.14/31, Ethernet1/4: 172.18.1.16/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+        - ip pim ssm range 232.0.0.0/8
+        - ip pim anycast-rp 172.16.1.250 172.16.1.11
+        - ip pim anycast-rp 172.16.1.250 172.16.1.12
+    A-OLD-SP-1:
+      loopback0: 172.16.1.21
+      pim: true
+      ospf: UNDERLAY id 172.16.1.21
+      links: {Ethernet1/1: 172.18.1.1/31 area 0, Ethernet1/2: 172.18.1.11/31 area 0, Ethernet1/3: 172.18.1.32/31 area 1, Ethernet1/4: 172.18.1.34/31 area 1, Ethernet1/5: 172.18.1.36/31 area 1, Ethernet1/6: 172.18.1.38/31 area 1}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+        - ip pim ssm range 232.0.0.0/8
+    A-NEW-SP-1:
+      loopback0: 172.16.1.23
+      pim: true
+      ospf: UNDERLAY id 172.16.1.23
+      links: {Ethernet1/1: 172.18.1.5/31 area 0, Ethernet1/2: 172.18.1.15/31 area 0, Ethernet1/3: 172.18.1.64/31 area 2, Ethernet1/4: 172.18.1.66/31 area 2, Ethernet1/5: 172.18.1.68/31 area 2, Ethernet1/6: 172.18.1.70/31 area 2}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+        - ip pim ssm range 232.0.0.0/8
+    A-NEW-LF-1:
+      loopback0: 172.16.1.45
+      loopback1: 172.17.1.45 172.17.1.102
+      area: 2
+      pim: true
+      ospf: UNDERLAY id 172.16.1.45
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.65/31, Ethernet1/2: 172.18.1.73/31, Vlan3901: 172.21.1.34/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+    A-NEW-LF-2:
+      loopback0: 172.16.1.46
+      loopback1: 172.17.1.46 172.17.1.102
+      area: 2
+      pim: true
+      ospf: UNDERLAY id 172.16.1.46
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.67/31, Ethernet1/2: 172.18.1.75/31, Vlan3901: 172.21.1.35/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+    A-OLD-LF-1:
+      loopback0: 172.16.1.51
+      loopback1: 172.17.1.51 172.17.1.104
+      area: 1
+      pim: true
+      ospf: UNDERLAY id 172.16.1.51
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.33/31, Ethernet1/2: 172.18.1.41/31, Vlan3901: 172.21.1.38/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+    A-OLD-LF-2:
+      loopback0: 172.16.1.52
+      loopback1: 172.17.1.52 172.17.1.104
+      area: 1
+      pim: true
+      ospf: UNDERLAY id 172.16.1.52
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.35/31, Ethernet1/2: 172.18.1.43/31, Vlan3901: 172.21.1.39/31}
+      pim_global:
+        - ip pim rp-address 172.16.1.250 group-list 239.1.0.0/16
+    A-BGW-1:
+      loopback0: 172.16.1.61
+      loopback1: 172.17.1.61
+      area: 0
+      ospf: UNDERLAY id 172.16.1.61
+      bgp: 65001 id 172.16.1.61
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.101/31}
+      evpn_peers: [172.16.1.25 A-EVPN-SP-1]
+    A-EVPN-SP-1:
+      loopback0: 172.16.1.25
+      area: 0
+      ospf: UNDERLAY id 172.16.1.25
+      bgp: 65001 id 172.16.1.25
+      links: {Ethernet1/1: 172.18.1.96/31, Ethernet1/2: 172.18.1.98/31, Ethernet1/3: 172.18.1.100/31}
+      evpn_peers: [172.16.1.41 A-EVPN-LF-1, 172.16.1.42 A-EVPN-LF-2, 172.16.1.61 A-BGW-1]
+    A-EVPN-LF-1:
+      loopback0: 172.16.1.41
+      loopback1: 172.17.1.41 172.17.1.106
+      area: 0
+      ospf: UNDERLAY id 172.16.1.41
+      bgp: 65001 id 172.16.1.41
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.97/31, Vlan3901: 172.21.1.42/31}
+      evpn_peers: [172.16.1.25 A-EVPN-SP-1]
+    A-EVPN-LF-2:
+      loopback0: 172.16.1.42
+      loopback1: 172.17.1.42 172.17.1.106
+      area: 0
+      ospf: UNDERLAY id 172.16.1.42
+      bgp: 65001 id 172.16.1.42
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.1.99/31, Vlan3901: 172.21.1.43/31}
+      evpn_peers: [172.16.1.25 A-EVPN-SP-1]
+    B-BGW-1:
+      loopback0: 172.16.2.61
+      loopback1: 172.17.2.61
+      area: 0
+      ospf: UNDERLAY id 172.16.2.61
+      bgp: 65002 id 172.16.2.61
+      vtep_src: loopback1
+      links: {Ethernet1/1: 172.18.2.9/31, Ethernet1/2: 172.18.2.19/31}
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]
+    B-SP-1:
+      loopback0: 172.16.2.21
+      area: 0
+      ospf: UNDERLAY id 172.16.2.21
+      bgp: 65002 id 172.16.2.21
+      links: {Ethernet1/1: 172.18.2.0/31, Ethernet1/2: 172.18.2.2/31, Ethernet1/3: 172.18.2.4/31, Ethernet1/4: 172.18.2.6/31, Ethernet1/5: 172.18.2.8/31, Ethernet1/6: 172.18.2.20/31}
+      evpn_peers: [172.16.2.41 B-LF-1, 172.16.2.42 B-LF-2, 172.16.2.43 B-LF-3, 172.16.2.51 B-BL-1, 172.16.2.52 B-BL-2, 172.16.2.61 B-BGW-1]
+    B-SP-2:
+      loopback0: 172.16.2.22
+      area: 0
+      ospf: UNDERLAY id 172.16.2.22
+      bgp: 65002 id 172.16.2.22
+      links: {Ethernet1/1: 172.18.2.10/31, Ethernet1/2: 172.18.2.12/31, Ethernet1/3: 172.18.2.14/31, Ethernet1/4: 172.18.2.16/31, Ethernet1/5: 172.18.2.18/31, Ethernet1/6: 172.18.2.22/31}
+      evpn_peers: [172.16.2.41 B-LF-1, 172.16.2.42 B-LF-2, 172.16.2.43 B-LF-3, 172.16.2.51 B-BL-1, 172.16.2.52 B-BL-2, 172.16.2.61 B-BGW-1]
+    B-LF-1:
+      loopback0: 172.16.2.41
+      loopback1: 172.17.2.101
+      ospf: 1 id 172.16.2.41
+      bgp: 65002 id 172.16.2.41
+      vtep_src: loopback1
+      links: {Ethernet1: 172.18.2.1/31, Ethernet2: 172.18.2.11/31, Vlan4093: 172.21.2.2/31, Vlan4094: 172.21.2.0/31}
+      ospf_networks: [172.16.2.41/32 area 0, 172.17.2.101/32 area 0, 172.18.2.0/24 area 0, 172.21.2.2/31 area 0]
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]
+    B-LF-2:
+      loopback0: 172.16.2.42
+      loopback1: 172.17.2.101
+      ospf: 1 id 172.16.2.42
+      bgp: 65002 id 172.16.2.42
+      vtep_src: loopback1
+      links: {Ethernet1: 172.18.2.3/31, Ethernet2: 172.18.2.13/31, Vlan4093: 172.21.2.3/31, Vlan4094: 172.21.2.1/31}
+      ospf_networks: [172.16.2.42/32 area 0, 172.17.2.101/32 area 0, 172.18.2.0/24 area 0, 172.21.2.2/31 area 0]
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]
+    B-BL-1:
+      loopback0: 172.16.2.51
+      loopback1: 172.17.2.51
+      ospf: 1 id 172.16.2.51
+      bgp: 65002 id 172.16.2.51
+      vtep_src: loopback1
+      links: {Ethernet1: 172.18.2.5/31, Ethernet2: 172.18.2.15/31}
+      ospf_networks: [172.16.2.51/32 area 0, 172.17.2.51/32 area 0, 172.18.2.0/24 area 0]
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]
+    B-BL-2:
+      loopback0: 172.16.2.52
+      loopback1: 172.17.2.52
+      ospf: 1 id 172.16.2.52
+      bgp: 65002 id 172.16.2.52
+      vtep_src: loopback1
+      links: {Ethernet1: 172.18.2.7/31, Ethernet2: 172.18.2.17/31}
+      ospf_networks: [172.16.2.52/32 area 0, 172.17.2.52/32 area 0, 172.18.2.0/24 area 0]
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]
+    B-LF-3:
+      loopback0: 172.16.2.43
+      loopback1: 172.17.2.43
+      ospf: 1 id 172.16.2.43
+      bgp: 65002 id 172.16.2.43
+      vtep_src: loopback1
+      links: {Ethernet1: 172.18.2.21/31, Ethernet2: 172.18.2.23/31}
+      ospf_networks: [172.16.2.43/32 area 0, 172.17.2.43/32 area 0, 172.18.2.20/31 area 0, 172.18.2.22/31 area 0]
+      evpn_peers: [172.16.2.21 B-SP-1, 172.16.2.22 B-SP-2]

@@ -1,0 +1,106 @@
+{#- =====================================================================
+    Nexus 테넌트 설정 (leaf / bgw 공용) — MFO 정책 파일에서 생성
+    전제: feature·언더레이·BGP EVPN 이웃·nve1 기본(source-interface, host-reachability bgp)·
+          BGW multisite 기본 설정은 사이트별 구축(A·B)/DCI 담당이 이미 넣어 둠. 이 파일은 테넌트 부분만.
+    role: leaf(게이트웨이 포함 전부) / border(VRF만, 외부 연결은 구축·EXTERNAL) / bgw(사이트 간 대상만)
+    변수: device{name,site,role,platform,vpc_peer_link?,infra_vlans?}, asn, defaults, vrfs[], networks[], lo0, peer_vlans
+    peer_vlans: 장비 목록에 vpc_peer_link 가 있는 2세대 vPC 리프만 — peer-link 허용 VLAN 전체 한 줄 (12/02)
+    BGW multisite ingress-replication 은 L2 를 실제로 늘리는 네트워크만 (사이트별 gw 면 L3 연결이라 안 넣음, 12/01)
+    RD: defaults.rd = manual 이면 VRF RD = <Lo0>:<L3 VNI>, L2 RD = auto (12/01 Site B 재구축 B-BGW-1 값과 같음)
+    L3VNI SVI 설명·MTU, VRF maximum-paths 는 12/01 Site B 구축 값에 맞춤 (IP 없는 SVI 라 ip redirects 줄 안 넣음)
+    RT: 'both' 는 장비가 import/export 로 나눠 보여 주므로 처음부터 나눠 씀 (줄 비교·멱등, 11/30)
+    suppress-arp: 리프 L2 VNI 전부 (12/03, TCAM arp-ether 256 double-wide 선행·재부팅). BGW 는 안 넣음
+    filters: BGW 사이트 간 경로 필터(prefix-list)의 L3 확장 대역 줄 seq <L2 VNI> (12/03). route-map 틀·기본 경로는 BGW/DCI 담당
+    ===================================================================== -#}
+{%- set rt = defaults.rt_asn %}
+! ==== MFO 생성: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, NX-OS) ====
+{% if device.role == 'leaf' %}
+fabric forwarding anycast-gateway-mac {{ defaults.anycast_gw_mac }}
+{% endif %}
+{% if peer_vlans %}
+interface {{ device.vpc_peer_link }}
+  switchport trunk allowed vlan {{ peer_vlans }}
+{% endif %}
+{% if device.role in ('leaf', 'border') %}
+route-map RM-CONNECTED permit 10
+{% endif %}
+{% for t in vrfs %}
+! ---- 테넌트 {{ t.name }} (L3 VNI {{ t.l3vni }}) ----
+vlan {{ t.l3vni_vlan }}
+  name {{ t.name }}-L3VNI
+  vn-segment {{ t.l3vni }}
+vrf context {{ t.name }}
+  vni {{ t.l3vni }}
+  rd {{ (lo0 ~ ':' ~ t.l3vni) if defaults.rd == 'manual' else defaults.rd }}
+  address-family ipv4 unicast
+    route-target import {{ rt }}:{{ t.l3vni }}
+    route-target import {{ rt }}:{{ t.l3vni }} evpn
+    route-target export {{ rt }}:{{ t.l3vni }}
+    route-target export {{ rt }}:{{ t.l3vni }} evpn
+interface Vlan{{ t.l3vni_vlan }}
+  description {{ t.name }}-L3VNI
+  no shutdown
+  mtu 9214
+  vrf member {{ t.name }}
+  ip forward
+{% endfor %}
+{% for n in networks %}
+! ---- 네트워크 {{ n.name }} ({{ n.tenant }}, VLAN {{ n.vlan }} / VNI {{ n.vni }}{{ ', 사이트 간 확장' if n.stretched }}) ----
+vlan {{ n.vlan }}
+  name {{ n.name }}
+  vn-segment {{ n.vni }}
+{% if device.role == 'leaf' and n.gw %}
+interface Vlan{{ n.vlan }}
+  description {{ n.name }} anycast GW
+  no shutdown
+  mtu 9216
+  vrf member {{ n.tenant }}
+  no ip redirects
+  ip address {{ n.gw }}
+  fabric forwarding mode anycast-gateway
+{% endif %}
+{% endfor %}
+{% if vrfs or networks %}
+interface nve1
+{% for n in networks %}
+  member vni {{ n.vni }}
+{% if device.role == 'leaf' %}
+    suppress-arp
+{% endif %}
+{% if device.role == 'bgw' and n.stretched %}
+    multisite ingress-replication
+{% endif %}
+    ingress-replication protocol bgp
+{% endfor %}
+{% for t in vrfs %}
+  member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+{% endif %}
+{% if networks %}
+evpn
+{% for n in networks %}
+  vni {{ n.vni }} l2
+    rd {{ 'auto' if defaults.rd == 'manual' else defaults.rd }}
+    route-target import {{ rt }}:{{ n.vni }}
+    route-target export {{ rt }}:{{ n.vni }}
+{% endfor %}
+{% endif %}
+{% for f in filters %}
+ip prefix-list {{ f.list }} seq {{ f.seq }} permit {{ f.prefix }}
+{% endfor %}
+{% if vrfs %}
+router bgp {{ asn }}
+{% for t in vrfs %}
+  vrf {{ t.name }}
+    address-family ipv4 unicast
+{% if device.role in ('leaf', 'border') %}
+      redistribute direct route-map RM-CONNECTED
+{% endif %}
+{% if device.role == 'bgw' %}
+      advertise l2vpn evpn
+      maximum-paths 2
+{% else %}
+      maximum-paths ibgp 2
+{% endif %}
+{% endfor %}
+{% endif %}

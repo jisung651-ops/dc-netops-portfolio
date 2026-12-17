@@ -1,0 +1,31 @@
+2026-12-02 14:37:11 L2 확장 시험
+## A 10.3.20.11 → B 10.3.20.12
+ping 10.3.20.12 -c 5
+host (10.3.20.12) not reachable
+ping 10.3.20.1 -c 2
+84 bytes from 10.3.20.1 icmp_seq=1 ttl=255 time=5.395 ms
+84 bytes from 10.3.20.1 icmp_seq=2 ttl=255 time=3.688 ms
+arp
+00:00:22:22:33:33  10.3.20.1 expires in 108 seconds 
+## B 10.3.20.12 → A 10.3.20.11
+ping 10.3.20.11 -c 5
+10.3.20.11 icmp_seq=1 timeout
+10.3.20.11 icmp_seq=2 timeout
+10.3.20.11 icmp_seq=3 timeout
+10.3.20.11 icmp_seq=4 timeout
+10.3.20.11 icmp_seq=5 timeout
+arp
+00:50:79:66:68:10  10.3.20.11 expires in 108 seconds 
+[vunl16_0] 
+[vunl4_4] 05:39:23.148251 IP 172.17.2.200.62191 > 172.17.1.61.4789: VXLAN, flags [I] (0x08), vni 10320
+[vunl4_4] IP 10.3.20.12 > 10.3.20.11: ICMP echo request, id 2991, seq 2, length 64
+[vunl4_4] 
+[vunl4_2] 
+[vunl4_1] 
+[vunl4_3] 05:39:21.150710 IP 172.17.2.200.50377 > 172.17.1.61.4789: VXLAN, flags [I] (0x08), vni 10320
+[vunl4_3] IP 10.3.20.12 > 10.3.20.11: ICMP echo request, id 2479, seq 1, length 64
+[vunl4_3] 05:39:25.146807 IP 172.17.2.200.59835 > 172.17.1.61.4789: VXLAN, flags [I] (0x08), vni 10320
+[vunl4_3] IP 10.3.20.12 > 10.3.20.11: ICMP echo request, id 3503, seq 3, length 64
+[vunl4_3] 05:39:27.149447 IP 172.17.2.200.50534 > 172.17.1.61.4789: VXLAN, flags [I] (0x08), vni 10320
+[vunl4_3] IP 10.3.20.12 > 10.3.20.11: ICMP echo request, id 4015, seq 4, length 64
+[vunl4_3] 

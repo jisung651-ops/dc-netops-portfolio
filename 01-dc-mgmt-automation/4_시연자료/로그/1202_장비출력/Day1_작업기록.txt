@@ -1,0 +1,47 @@
+# Day-1(01_mgmt_baseline) 작업 기록 — 중앙 /opt/mfo/logs/central_jobs.tsv 에서 추림
+# 시각 | 실행자 | 플레이북 | 미리보기/적용 | 사이트 | 작업 ID | 상태 | 정책 | 장비 | 결과
+2026-11-30 14:51:11	operator	01_mgmt_baseline	미리보기	B	20261130-145029-B	failed	ed6ab8f	-	실패: Command '['git', 'clone', '-q', 'mfo-central:/srv/mfo/backups.git', '/opt/mfo-backups']' returned non-zero exit status 128.
+2026-11-30 14:52:41	operator	01_mgmt_baseline	미리보기	B	20261130-145220-B	done	6c8ca73	-	-
+2026-11-30 14:53:46	operator	01_mgmt_baseline	미리보기	B	20261130-145327-B	done	ae45eb2	-	변경 없음 (1대 확인)
+2026-11-30 15:01:31	operator	01_mgmt_baseline	미리보기	B	20261130-150055-B	done	2b37349	-	새 백업 499b658, 중앙 전송 1건
+2026-11-30 15:04:22	operator	01_mgmt_baseline	미리보기	B	20261130-150401-B	done	2b37349	-	변경 없음 (1대 확인)
+2026-11-30 15:05:38	operator	01_mgmt_baseline	미리보기	B	20261130-150505-B	done	2b37349	-	변경 없음 (2대 확인)
+2026-11-30 15:09:12	operator	01_mgmt_baseline	미리보기	B	20261130-150836-B	done	8051f59	-	변경 없음 (1대 확인), 중앙 전송 1건
+2026-11-30 15:55:10	operator	01_mgmt_baseline	미리보기	B	20261130-155339-B	done	1c98470	B-BL-1,B-BL-2,B-LF-2,B-SP-2	새 백업 f706473, 중앙 전송 1건
+2026-11-30 15:59:09	operator	01_mgmt_baseline	적용	B	20261130-155741-B	done	1c98470	B-BL-1,B-BL-2,B-LF-2,B-SP-2	새 백업 c020146, 중앙 전송 1건
+2026-11-30 16:00:01	operator	01_mgmt_baseline	미리보기	B	20261130-155916-B	done	1c98470	-	새 백업 2cabcc5, 중앙 전송 1건
+2026-11-30 16:04:34	operator	01_mgmt_baseline	미리보기	B	20261130-160404-B	done	1c98470	B-BGW-1	새 백업 400ee27, 중앙 전송 1건
+2026-11-30 16:05:42	operator	01_mgmt_baseline	적용	B	20261130-160447-B	done	1c98470	B-BGW-1	새 백업 63328ed, 중앙 전송 1건
+2026-11-30 17:42:55	operator	01_mgmt_baseline	미리보기	A	20261130-174103-A	failed	21e5aa4	A-OLD-LF-1,A-OLD-LF-2,A-OLD-SP-1	새 백업 b811875, 중앙 전송 1건
+2026-11-30 17:57:16	ubuntu	01_mgmt_baseline	미리보기	A	20261130-175600-A	done	21e5aa4	A-NEW-LF-2	새 백업 76b55b8, 중앙 전송 1건
+2026-12-01 13:27:48	ubuntu	01_mgmt_baseline	미리보기	B	20261201-132639-B	done	87a8875	B-BGW-1,B-BL-1,B-BL-2,B-LF-1,B-LF-2,B-SP-1,B-SP-2	변경 없음 (7대 확인)
+2026-12-01 13:28:54	ubuntu	01_mgmt_baseline	적용	B	20261201-132803-B	done	87a8875	B-LF-1,B-SP-1	변경 없음 (2대 확인)
+2026-12-01 13:30:46	ubuntu	01_mgmt_baseline	적용	B	20261201-132946-B	done	87a8875	B-BGW-1,B-BL-1,B-BL-2,B-LF-2,B-SP-2	변경 없음 (5대 확인)
+2026-12-01 15:51:56	ubuntu	01_mgmt_baseline	미리보기	A	20261201-155034-A	done	e3e42fd	A-BVTEP-2,A-NEW-LF-1,A-NEW-LF-2,A-NEW-SP-1,A-OLD-LF-1,A-OLD-LF-2,A-OLD-SP-1,A-SSP-1,A-SSP-2	새 백업 3b69a03, 중앙 전송 1건
+2026-12-01 15:56:04	ubuntu	01_mgmt_baseline	적용	A	20261201-155215-A	done	e3e42fd	A-BVTEP-2,A-NEW-LF-1,A-NEW-LF-2,A-NEW-SP-1,A-OLD-LF-1,A-OLD-LF-2,A-OLD-SP-1,A-SSP-1,A-SSP-2	새 백업 a91eb1b, 중앙 전송 1건
+2026-12-01 15:58:14	ubuntu	01_mgmt_baseline	미리보기	A	20261201-155610-A	done	e3e42fd	-	새 백업 64ae5c4, 중앙 전송 1건
+2026-12-01 17:08:34	ubuntu	01_mgmt_baseline	미리보기	A	20261201-170758-A	failed	cff2731	A-BVTEP-1	새 백업 9263d92, 중앙 전송 1건
+2026-12-01 17:12:00	ubuntu	01_mgmt_baseline	적용	A	20261201-170954-A	done	cff2731	A-BVTEP-1	새 백업 c5f39a0, 중앙 전송 1건
+2026-12-01 17:12:46	ubuntu	01_mgmt_baseline	미리보기	A	20261201-171201-A	done	cff2731	-	새 백업 b0c2554, 중앙 전송 1건
+2026-12-01 17:58:32	ubuntu	01_mgmt_baseline	미리보기	A	20261201-175759-A	done	d8f7481	A-BGW-1	새 백업 1ddd6f9, 중앙 전송 1건
+2026-12-01 18:00:13	ubuntu	01_mgmt_baseline	적용	A	20261201-175842-A	done	d8f7481	A-BGW-1	새 백업 4d7f5c2, 중앙 전송 1건
+2026-12-01 18:00:53	ubuntu	01_mgmt_baseline	미리보기	A	20261201-180013-A	done	d8f7481	-	새 백업 f9f5282, 중앙 전송 1건
+2026-12-01 19:14:12	ubuntu	01_mgmt_baseline	미리보기	A	20261201-191245-A	failed	ae06f01	-	변경 없음 (0대 확인)
+2026-12-01 19:15:21	ubuntu	01_mgmt_baseline	미리보기	A	20261201-191421-A	done	ae06f01	A-BGW-2	새 백업 9a98b53, 중앙 전송 1건
+2026-12-01 19:16:03	ubuntu	01_mgmt_baseline	미리보기	A	20261201-191533-A	done	ae06f01	A-BGW-2	변경 없음 (1대 확인)
+2026-12-01 19:17:46	ubuntu	01_mgmt_baseline	적용	A	20261201-191613-A	done	ae06f01	A-BGW-2	새 백업 552b32f, 중앙 전송 1건
+2026-12-01 19:18:32	ubuntu	01_mgmt_baseline	미리보기	A	20261201-191747-A	done	ae06f01	-	새 백업 5c393b6, 중앙 전송 1건
+2026-12-01 23:16:13	ubuntu	01_mgmt_baseline	미리보기	A	20261201-231534-A	done	d707167	A-BGW-1,A-EVPN-LF-1,A-EVPN-LF-2,A-EVPN-SP-1	새 백업 88e8781, 중앙 전송 1건
+2026-12-01 23:17:31	ubuntu	01_mgmt_baseline	적용	A	20261201-231628-A	done	d707167	A-BGW-1,A-EVPN-LF-1,A-EVPN-LF-2,A-EVPN-SP-1	새 백업 ca6990b, 중앙 전송 1건
+2026-12-01 23:18:14	ubuntu	01_mgmt_baseline	미리보기	A	20261201-231738-A	done	d707167	-	새 백업 2972a6b, 중앙 전송 1건
+2026-12-02 08:38:33	ubuntu	01_mgmt_baseline	미리보기	A	20261202-083803-A	done	908149e	A-BGW-1	새 백업 8d6bce2, 중앙 전송 1건
+2026-12-02 08:39:40	ubuntu	01_mgmt_baseline	적용	A	20261202-083845-A	done	908149e	A-BGW-1	새 백업 8e15e55, 중앙 전송 1건
+2026-12-02 08:40:16	ubuntu	01_mgmt_baseline	미리보기	A	20261202-083940-A	done	908149e	-	새 백업 bcd7bb9, 중앙 전송 1건
+2026-12-02 08:41:00	ubuntu	01_mgmt_baseline	미리보기	B	20261202-084024-B	done	908149e	B-BGW-1	변경 없음 (1대 확인)
+2026-12-02 08:42:40	ubuntu	01_mgmt_baseline	적용	B	20261202-084128-B	done	908149e	B-BGW-1	변경 없음 (1대 확인)
+2026-12-02 08:43:26	ubuntu	01_mgmt_baseline	미리보기	B	20261202-084241-B	done	908149e	-	새 백업 d25ed78, 중앙 전송 1건
+2026-12-02 08:46:18	ubuntu	01_mgmt_baseline	미리보기	B	20261202-084527-B	done	908149e	-	변경 없음 (1대 확인)
+2026-12-02 10:28:30	ubuntu	01_mgmt_baseline	미리보기	B	20261202-102800-B	done	908149e	B-BGW-1	새 백업 3653f40, 중앙 전송 1건
+2026-12-02 10:29:37	ubuntu	01_mgmt_baseline	적용	B	20261202-102843-B	done	908149e	B-BGW-1	새 백업 0675ff9, 중앙 전송 1건
+2026-12-02 10:30:11	ubuntu	01_mgmt_baseline	미리보기	B	20261202-102937-B	done	908149e	-	새 백업 9a734e3, 중앙 전송 1건
+2026-12-02 13:34:04	ZTP	01_mgmt_baseline	적용	B	20261202-133333-B	done	d05030f	B-LF-3	새 백업 102b9f0, 중앙 전송 1건

@@ -1,0 +1,28 @@
+#!/bin/sh
+# MFO 도구 실행기 — Ansible에 들어 있는 Python(yaml·jinja2 포함)으로 실행한다.
+#   mfo/run validate [--strict] [정책파일]
+#   mfo/run render   [--device 장비] [--old 이전정책]
+#   mfo/run test
+#   mfo/run inventory                      장비 목록 → ansible/inventory.yml
+#   mfo/run baseline-import <백업 폴더>     지금 장비 설정 → 정책 기준선(multisite · underlay) 문단 (12/02)
+#   mfo/run baseline-check  <백업 폴더>     정책 기준선(관리 · 사이트 간 · 언더레이)과 백업 비교
+#   mfo/run docs [출력 md]                  정책 → 배선표 · 루프백 · 오버레이 · 사이트 간 문서 자동 생성 (12/02)
+#   mfo/run play <플레이북> [ansible 옵션]  예: mfo/run play 02_tenants_deploy --check --diff
+DIR=$(cd "$(dirname "$0")" && pwd)
+PY=${MFO_PYTHON:-/opt/homebrew/opt/ansible/libexec/bin/python}
+[ -x "$PY" ] || PY=python3
+cmd=$1; [ $# -gt 0 ] && shift
+case "$cmd" in
+  validate) exec "$PY" "$DIR/tools/validate_policy.py" "$@" ;;
+  render)   exec "$PY" "$DIR/tools/render.py" "$@" ;;
+  test)     exec "$PY" -m unittest discover -s "$DIR/tests" "$@" ;;
+  inventory) exec "$PY" "$DIR/tools/gen_inventory.py" "$@" ;;
+  baseline-import) exec "$PY" "$DIR/tools/baseline_import.py" import "$@" ;;
+  baseline-check)  exec "$PY" "$DIR/tools/baseline_import.py" check "$@" ;;
+  baseline-import-os) exec "$PY" "$DIR/tools/baseline_import.py" import-os "$@" ;;
+  docs)     exec "$PY" "$DIR/tools/policy_docs.py" "$@" ;;
+  play)     pb=$1; [ $# -gt 0 ] && shift
+            [ -n "$pb" ] || { ls "$DIR/ansible/playbooks"; exit 1; }
+            cd "$DIR/ansible" && ANSIBLE_CONFIG="$DIR/ansible/ansible.cfg" exec ansible-playbook "playbooks/${pb%.yml}.yml" "$@" ;;
+  *) echo "사용: mfo/run validate|render|test|inventory|play [옵션]"; exit 1 ;;
+esac

@@ -1,0 +1,140 @@
+{#- =====================================================================
+    Nexus 테넌트 설정 — 1세대 VXLAN (Flood & Learn) 사이트 (Site A, 12/01)
+    역할
+      leaf : L2 만 — VLAN·VNI·BUM 멀티캐스트 그룹, vPC 피어링크·STP 에 VLAN
+      vtep : leaf 와 같은 L2 + 테넌트 VRF + 중앙 게이트웨이(SVI·HSRP, VIP .1 / BVTEP-1 .2·우선순위 110 / BVTEP-2 .3)
+             사이트 간 연동 테넌트는 BGW 방향 L3 핸드오프(dot1q 서브인터페이스 + VRF eBGP 65010 ↔ 65001)
+      bgw  : 사이트 간 연동 테넌트의 VRF + L3 VNI (BGW 간 EVPN Multi-Site 쪽, Type-5) + BVTEP 방향 핸드오프
+             L2 VNI 는 넣지 않음 (L2 는 사이트 안 — 팀 결정)
+    전제 (구축 담당): feature·언더레이(OSPF·PIM)·nve1 기본(source-interface)·vPC·BGW multisite 기본·BGW 간 EVPN 이웃·DCI 언더레이
+    줄 모양은 실제 A-BVTEP-2·A-NEW-LF-1 running-config 에 맞춤 (12/01). 피어링크·STP 는 전체 VLAN 한 줄 (add 를 쓰면 매번 '바뀜')
+    handoff: manual 테넌트(TN-INTERLINK)는 손으로 만든 핸드오프라 서브인터페이스·BGP 를 만들지 않음
+    ===================================================================== -#}
+{%- set rt = defaults.rt_asn %}
+! ==== MFO 생성: {{ device.name }} (Site {{ device.site }} F&L, {{ device.role }}, NX-OS) ====
+{% if device.role in ('leaf', 'vtep') %}
+{% for n in networks %}
+! ---- 네트워크 {{ n.name }} ({{ n.tenant }}, VLAN {{ n.vlan }} / VNI {{ n.vni }}, BUM {{ n.mcast }}) ----
+vlan {{ n.vlan }}
+  name {{ n.name }}
+  vn-segment {{ n.vni }}
+{% endfor %}
+{% if peer_vlans %}
+spanning-tree vlan {{ peer_vlans }} priority {{ site.stp_priority }}
+interface {{ site.vpc_peer_link }}
+  switchport trunk allowed vlan {{ peer_vlans }}
+{% endif %}
+{% if networks %}
+interface nve1
+{% for n in networks %}
+  member vni {{ n.vni }}
+    mcast-group {{ n.mcast }}
+{% endfor %}
+{% endif %}
+{% endif %}
+{% if device.role == 'vtep' %}
+{% for t in vrfs %}
+! ---- 테넌트 {{ t.name }} (중앙 게이트웨이) ----
+vrf context {{ t.name }}
+{% endfor %}
+{% for n in networks if n.gw %}
+{% set gi = n.gw | ipif %}
+interface Vlan{{ n.vlan }}
+  description {{ n.name }} gateway
+  no shutdown
+  vrf member {{ n.tenant }}
+  no ip redirects
+  ip address {{ gi.network.network_address + 1 + vtep_idx }}/{{ gi.network.prefixlen }}
+  hsrp version 2
+  hsrp {{ n.vlan }}
+    preempt
+{% if vtep_idx == 1 %}
+    priority 110
+{% endif %}
+    ip {{ gi.ip }}
+{% endfor %}
+{% endif %}
+{% if device.role == 'bgw' %}
+{% for t in vrfs %}
+! ---- 테넌트 {{ t.name }} (L3 VNI {{ t.l3vni }}, BGW 간 EVPN Multi-Site) ----
+vlan {{ t.l3vni_vlan }}
+  name {{ t.name }}-L3VNI
+  vn-segment {{ t.l3vni }}
+vrf context {{ t.name }}
+  vni {{ t.l3vni }}
+  rd {{ (lo0 ~ ':' ~ t.l3vni) if defaults.rd == 'manual' else defaults.rd }}
+  address-family ipv4 unicast
+    route-target import {{ rt }}:{{ t.l3vni }}
+    route-target import {{ rt }}:{{ t.l3vni }} evpn
+    route-target export {{ rt }}:{{ t.l3vni }}
+    route-target export {{ rt }}:{{ t.l3vni }} evpn
+interface Vlan{{ t.l3vni_vlan }}
+  description {{ t.name }}-L3VNI
+  no shutdown
+  mtu 9214
+  vrf member {{ t.name }}
+  ip forward
+{% endfor %}
+{% if vrfs %}
+interface nve1
+{% for t in vrfs %}
+  member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+{% endif %}
+{% endif %}
+{#- ---- BVTEP ↔ BGW 핸드오프 (사이트 간 연동 테넌트, handoff: manual 아님) ---- #}
+{% for t in vrfs if handoffs[t.name] %}
+{% set me = 'BVTEP' if device.role == 'vtep' else 'BGW' %}
+{% set peer = 'BGW' if device.role == 'vtep' else 'BVTEP' %}
+! ---- {{ t.name }} L3 핸드오프 ({{ device.role }} → {{ peer }}) ----
+{% for h in handoffs[t.name] %}
+{% if not h.known %}
+! 확인 필요: {{ h.port }} 는 장비에서 아직 확인 못 한 포트 번호
+{% endif %}
+interface {{ h.port }}.{{ h.tag }}
+  description {{ t.name }} to {{ h.peer }}
+  mtu 9000
+  encapsulation dot1q {{ h.tag }}
+  vrf member {{ t.name }}
+  ip address {{ h.ip }}
+  no shutdown
+{% endfor %}
+{% set out_nets = own_subnets[t.name] if device.role == 'vtep' else remote_subnets[t.name] %}
+{% set in_nets = remote_subnets[t.name] if device.role == 'vtep' else own_subnets[t.name] %}
+{% for x in out_nets %}
+ip prefix-list PL-{{ t.name }}-TO-{{ peer }} seq {{ loop.index * 10 }} permit {{ x }}
+{% endfor %}
+{% for x in in_nets %}
+ip prefix-list PL-{{ t.name }}-FROM-{{ peer }} seq {{ loop.index * 10 }} permit {{ x }}
+{% endfor %}
+route-map RM-{{ t.name }}-TO-{{ peer }} permit 10
+  match ip address prefix-list PL-{{ t.name }}-TO-{{ peer }}
+route-map RM-{{ t.name }}-FROM-{{ peer }} permit 10
+  match ip address prefix-list PL-{{ t.name }}-FROM-{{ peer }}
+{% endfor %}
+{% set bgp_vrfs = vrfs if device.role == 'bgw' else vrfs | selectattr('name', 'in', ho_names) | list %}
+{% if bgp_vrfs %}
+router bgp {{ site.vtep_asn if device.role == 'vtep' else asn }}
+{% for t in bgp_vrfs %}
+{% set peer = 'BGW' if device.role == 'vtep' else 'BVTEP' %}
+  vrf {{ t.name }}
+    router-id {{ lo0 }}
+    address-family ipv4 unicast
+{% if device.role == 'vtep' %}
+{% for x in own_subnets[t.name] %}
+      network {{ x }}
+{% endfor %}
+{% else %}
+      advertise l2vpn evpn
+{% endif %}
+      maximum-paths 2
+{% for h in handoffs[t.name] %}
+    neighbor {{ h.peer_ip }}
+      remote-as {{ h.peer_as }}
+      description {{ h.peer }}
+      address-family ipv4 unicast
+        route-map RM-{{ t.name }}-FROM-{{ peer }} in
+        route-map RM-{{ t.name }}-TO-{{ peer }} out
+{% endfor %}
+{% endfor %}
+{% endif %}

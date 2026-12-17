@@ -1,0 +1,2 @@
+{"mcpServers": {"netmcp": {"command": "/opt/agentops/venv/bin/python", "args": ["/opt/agentops/netmcp/netmcp.py"],
+ "env": {"AGENTOPS_HOME": "/opt/agentops", "PYTHONPATH": "/opt/agentops/netmcp"}}}}

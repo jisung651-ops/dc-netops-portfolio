@@ -1,0 +1,54 @@
+[
+ {
+  "id": "F1",
+  "device": "B-LF-2",
+  "what": "업링크 Ethernet1 shutdown",
+  "start": 1797079831,
+  "do_out": "['', '', '', '']",
+  "end": 1797080131,
+  "undo_out": "['', '', '', '']",
+  "same_as_before": true
+ },
+ {
+  "id": "F2",
+  "device": "B-LF-3",
+  "what": "BGP 이웃 172.16.2.21(B-SP-1) shutdown",
+  "start": 1797080632,
+  "do_out": "['', '', '', '']",
+  "end": 1797080932,
+  "undo_out": "['', '', '', '']",
+  "same_as_before": false,
+  "diff": "--- \n+++ \n@@ -223,0 +224 @@\n+   no neighbor 172.16.2.21 shutdown"
+ },
+ {
+  "id": "F3",
+  "device": "B-BL-2",
+  "what": "B-SP-2(172.18.2.16)로 대량 ping 5분",
+  "start": 1797081433,
+  "do_out": "['46668 packets transmitted, 46667 received, 0% packet loss, time 299996ms\\nrtt min/avg/max/mdev = 2.992/6.274/78.416/1.687 ms, pipe 6, ipg/ewma 6.428/7.354 ms\\n']",
+  "end": 1797081733,
+  "undo_out": "['']",
+  "same_as_before": true
+ },
+ {
+  "id": "F4",
+  "device": "A-EVPN-LF-1",
+  "what": "업링크 Ethernet1/1 shutdown",
+  "start": 1797082242,
+  "do_out": "{}",
+  "end": 1797082542,
+  "undo_out": "{}",
+  "same_as_before": false,
+  "diff": "--- \n+++ \n@@ -1 +0,0 @@\n-!No configuration change since last restart"
+ },
+ {
+  "id": "F5",
+  "device": "B-BL-1",
+  "what": "interface Vxlan1 shutdown",
+  "start": 1797083050,
+  "do_out": "['', '', '', '']",
+  "end": 1797083350,
+  "undo_out": "['', '', '', '']",
+  "same_as_before": true
+ }
+]

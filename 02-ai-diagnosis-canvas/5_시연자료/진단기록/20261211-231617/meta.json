@@ -1,0 +1,145 @@
+{
+ "id": "20261211-231617",
+ "title": "변경 관리 담당 연락: 오늘 23:14 에 TN-LAB-TEMP 라는 테넌트가 MFO 로 추가되고 Site B 에 배포됐는데, 승인된 변경 요청이 없다. 무엇이 바뀌었는지 확인하고 변경 전 상태로 되돌리는 조치안을 ",
+ "created": "2026-12-11 23:16:17",
+ "user": "admin",
+ "model": "",
+ "eventid": "",
+ "auto": false,
+ "state": "done",
+ "session_id": "26ebad63-0fd6-45b6-b0e7-15b151a39bed",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 23:16:17",
+   "user": "admin",
+   "tools": 10,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.49,
+    "seven_day": 0.24
+   },
+   "limits_start": {
+    "five_hour": 0.49,
+    "seven_day": 0.24
+   },
+   "duration_ms": 32670,
+   "num_turns": 11,
+   "cost": 0.0871207,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 12024,
+    "cache_read_input_tokens": 55547,
+    "output_tokens": 3345
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:16:53"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-11 23:18:55",
+   "user": "system",
+   "tools": 6,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.51,
+    "seven_day": 0.24
+   },
+   "limits_start": {
+    "five_hour": 0.51,
+    "seven_day": 0.24
+   },
+   "duration_ms": 11234,
+   "num_turns": 7,
+   "cost": 0.13319499999999998,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 6666,
+    "cache_read_input_tokens": 60343,
+    "output_tokens": 1336
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:19:10"
+  }
+ ],
+ "proposals": {
+  "toolu_012kJRCAt45kEYr7tAzt8MLj": {
+   "action": "restore",
+   "title": "정책을 24da269 로 원복 (TN-LAB-TEMP 제거)",
+   "reason": "승인된 변경 요청이 없는 7438d18(12/11 23:14, TN-LAB-TEMP 추가)을 되돌린다. 직전 커밋 24da269 은 그 앞 정상 상태다. 다른 테넌트는 7438d18 에서 바뀌지 않았다. 원복은 정책(git)만 되돌린다. 장비에 이미 들어간 VLAN 240 같은 설정이 자동으로 지워지는지는 확인되지 않았으니, 실행 뒤 B-LF-2 등을 다시",
+   "target_commit": "24da269",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_012kJRCAt45kEYr7tAzt8MLj",
+   "plan": {
+    "what": "정책을 이전 버전으로 원복 (회수 03 → 배포 02)",
+    "policy_diff": "--- 현재 정책\n+++ 24da269 정책\n@@ -151,14 +151,4 @@\n     networks:\n       - { name: DR-REPL, vlan: 320, vni: 10320, gw: {A: 10.3.21.1/24, B: 10.3.22.1/24}, sites: [A, B] }\n-\n-  - name: TN-LAB-TEMP                  # 콘솔 추가 (agentops 12/11)\n-    description: 장애 재현용 임시 테넌트 (lab6 시험)\n-    l3vni: 50204\n-    l3vni_vlan: 3204\n-    l3_multisite: false\n-    overlay: evpn\n-    external: false\n-    networks:\n-      - { name: LAB-TEMP, vlan: 240, vni: 10240, gw: 10.2.240.1/24, sites: [B] }\n \n # ---------------------------------------------------------------------\n",
+    "reclaim": [
+     {
+      "device": "B-LF-1",
+      "lines": [
+       "+ router bgp 65002",
+       "+    no vlan 240",
+       "+    no vrf TN-LAB-TEMP",
+       "+ interface Vxlan1",
+       "+    no vxlan vlan 240 vni 10240",
+       "+    no vxlan vrf TN-LAB-TEMP vni 50204",
+       "+ no interface Vlan240",
+       "+ no vlan 240",
+       "+ no ip routing vrf TN-LAB-TEMP",
+       "+ no vrf instance TN-LAB-TEMP"
+      ]
+     },
+     {
+      "device": "B-LF-2",
+      "lines": [
+       "+ router bgp 65002",
+       "+    no vlan 240",
+       "+    no vrf TN-LAB-TEMP",
+       "+ interface Vxlan1",
+       "+    no vxlan vlan 240 vni 10240",
+       "+    no vxlan vrf TN-LAB-TEMP vni 50204",
+       "+ no interface Vlan240",
+       "+ no vlan 240",
+       "+ no ip routing vrf TN-LAB-TEMP",
+       "+ no vrf instance TN-LAB-TEMP"
+      ]
+     },
+     {
+      "device": "B-LF-3",
+      "lines": [
+       "+ router bgp 65002",
+       "+    no vlan 240",
+       "+    no vrf TN-LAB-TEMP",
+       "+ interface Vxlan1",
+       "+    no vxlan vlan 240 vni 10240",
+       "+    no vxlan vrf TN-LAB-TEMP vni 50204",
+       "+ no interface Vlan240",
+       "+ no vlan 240",
+       "+ no ip routing vrf TN-LAB-TEMP",
+       "+ no vrf instance TN-LAB-TEMP"
+      ]
+     }
+    ]
+   },
+   "state": "applied",
+   "log": [
+    "23:17:10 admin 승인 → 적용 시작",
+    "23:17:11 정책 원복 커밋 4f3c418 (이전 7438d18) → 장비 회수·배포",
+    "23:17:11 MFO 작업 20261211-231711-C 실행 중",
+    "23:18:55 적용 done (MFO 작업 20261211-231711-C)"
+   ],
+   "created": "2026-12-11 23:16:41",
+   "job_lines": [
+    "03_tenants_reclaim 사이트 B: done, 바뀐 장비 3대 (B-LF-1, B-LF-2, B-LF-3), 명령 B-LF-1: router bgp 65002 · no vlan 240 · no vrf TN-LAB-TEMP · interface Vxlan1 · no vxlan vlan 240 vni 10240 · no vxlan vrf TN-LAB-TEMP vni 50204 · no interface Vlan240 · no vlan 240 · no ip routing vrf TN-LAB-TEMP · no vrf instance TN-LAB-TEMP; B-LF-2: router bgp 65002 · no vlan 240 · no vrf TN-LAB-TEMP · interface Vxlan1 · no vxlan vlan 240 vni 10240 · no vxlan vrf TN-LAB-TEMP vni 50204 · no interface Vlan240 · no vlan 240 · no ip routing vrf TN-LAB-TEMP · no vrf instance TN-LAB-TEMP; B-LF-3: router bgp 65002 · no vlan 240 · no vrf TN-LAB-TEMP · interface Vxlan1 · no vxlan vlan 240 vni 10240 · no vxlan vrf TN-LAB-TEMP vni 50204 · no interface Vlan240 · no vlan 240 · no ip routing vrf TN-LAB-TEMP · no vrf instance TN-LAB-TEMP",
+    "02_tenants_deploy 사이트 B: done, 바뀐 장비 0대 ()",
+    "배포 전후 상태 비교: ok",
+    "점검 다시 계산: 어긋남 0건"
+   ]
+  }
+ },
+ "info": {
+  "symptom": "변경 관리 담당 연락: 오늘 23:14 에 TN-LAB-TEMP 라는 테넌트가 MFO 로 추가되고 Site B 에 배포됐는데, 승인된 변경 요청이 없다. 무엇이 바뀌었는지 확인하고 변경 전 상태로 되돌리는 조치안을 올려 줘."
+ }
+}

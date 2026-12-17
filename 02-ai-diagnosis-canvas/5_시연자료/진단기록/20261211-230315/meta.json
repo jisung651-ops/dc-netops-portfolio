@@ -1,0 +1,52 @@
+{
+ "id": "20261211-230315",
+ "title": "[보통] B-LF-1 — Arista: Interface Ethernet1(TO-B-SP-1): Link down",
+ "created": "2026-12-11 23:03:15",
+ "user": "auto",
+ "model": "",
+ "eventid": "129768",
+ "auto": true,
+ "state": "done",
+ "session_id": "b97c930f-103e-47a3-9b67-ad357a392b46",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 23:03:15",
+   "user": "auto",
+   "tools": 13,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.41,
+    "seven_day": 0.23
+   },
+   "limits_start": {
+    "five_hour": 0.4,
+    "seven_day": 0.23
+   },
+   "duration_ms": 30389,
+   "num_turns": 14,
+   "cost": 0.105321,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 16952,
+    "cache_read_input_tokens": 74090,
+    "output_tokens": 3008
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:03:49"
+  }
+ ],
+ "proposals": {},
+ "info": {
+  "problem": {
+   "eventid": "129768",
+   "host": "B-LF-1",
+   "name": "Arista: Interface Ethernet1(TO-B-SP-1): Link down",
+   "severity": "보통",
+   "sev": 3,
+   "clock": 1796997786,
+   "since": "12-11 23:03",
+   "ack": false
+  }
+ }
+}

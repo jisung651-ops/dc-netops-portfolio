@@ -1,0 +1,45 @@
+# 관리-12 정책 기준선 — 백업 비교 (mfo/run baseline-check, 12/02 20:4x 중앙 backups.git 최신)
+  A-SSP-1      mgmt 22줄 일치 | underlay 38줄 일치
+  A-SSP-2      mgmt 22줄 일치 | underlay 38줄 일치
+  A-OLD-SP-1   mgmt 22줄 일치 | underlay 49줄 일치
+  A-NEW-SP-1   mgmt 22줄 일치 | underlay 49줄 일치
+  A-NEW-LF-1   mgmt 22줄 일치 | underlay 32줄 일치
+  A-NEW-LF-2   mgmt 22줄 일치 | underlay 32줄 일치
+  A-OLD-LF-1   mgmt 22줄 일치 | underlay 32줄 일치
+  A-OLD-LF-2   mgmt 22줄 일치 | underlay 32줄 일치
+  A-BGW-1      mgmt 22줄 일치 | multisite 24줄 일치 | underlay 19줄 일치
+  A-EVPN-SP-1  mgmt 22줄 일치 | underlay 28줄 일치
+  A-EVPN-LF-1  mgmt 22줄 일치 | underlay 23줄 일치
+  A-EVPN-LF-2  mgmt 22줄 일치 | underlay 23줄 일치
+  B-BGW-1      mgmt 22줄 일치 | protect 13줄 일치 | multisite 26줄 일치 | underlay 26줄 일치
+  B-SP-1       mgmt 22줄 일치 | protect 3줄 일치 | underlay 49줄 일치
+  B-SP-2       mgmt 22줄 일치 | protect 3줄 일치 | underlay 49줄 일치
+  B-LF-1       mgmt 22줄 일치 | edge 2줄 일치 | protect 2줄 일치 | underlay 30줄 일치
+  B-LF-2       mgmt 22줄 일치 | edge 2줄 일치 | protect 2줄 일치 | underlay 30줄 일치
+  B-BL-1       mgmt 22줄 일치 | protect 2줄 일치 | underlay 25줄 일치
+  B-BL-2       mgmt 22줄 일치 | protect 2줄 일치 | underlay 25줄 일치
+  B-LF-3       mgmt 22줄 일치 | protect 2줄 일치 | underlay 26줄 일치
+다른 항목 0개
+
+# 12/02 사고 시점 백업을 같은 기준선(관리 · 사이트 간 · 언더레이)으로 비교 — 사고 뒤 추가한 edge · protect 절은 뺌
+== A-BGW-1 (12/02 08:38 관리 설정 빠졌을 때)
+   관리 기본 설정       missing  ['20줄 없음', 'clock timezone KST 9 0', 'feature lldp', 'feature nxapi', 'nxapi use-vrf management', 'ip access-list ACL-SNMP', '10 permit udp 10.255.1.10/32 any eq snmp']
+   사이트 간 (BGW)    missing  ['1줄 없음', 'dci-advertise-pip']
+   언더레이           missing  ['1줄 없음', 'mtu 9000']
+== A-BGW-1 (12/02 10:27 dci-advertise-pip 넣기 전)
+   관리 기본 설정       ok       []
+   사이트 간 (BGW)    missing  ['1줄 없음', 'dci-advertise-pip']
+   언더레이           ok       []
+== B-BGW-1 (12/02 10:30 dci-advertise-pip 넣기 전)
+   관리 기본 설정       ok       []
+   사이트 간 (BGW)    missing  ['1줄 없음', 'dci-advertise-pip']
+   언더레이           ok       []
+
+# 고의로 바꾼 설정 감지 (tests/test_baseline.py 와 같은 내용, edge · protect 뺌)
+BGW dci-advertise-pip 삭제                 → [('base:multisite', 'missing', ['1줄 없음', 'dci-advertise-pip'])]
+BGW dci-tracking 1줄 삭제                   → [('base:multisite', 'missing', ['1줄 없음', 'evpn multisite dci-tracking'])]
+Arista 링크 IP 변경                          → [('base:underlay', 'missing', ['1줄 없음', 'ip address 172.18.2.11/31'])]
+F&L 리프 예비 SVI area 변경                    → [('base:underlay', 'missing', ['1줄 없음', 'ip router ospf UNDERLAY area 0.0.0.1'])]
+F&L 리프 링크 area 변경                        → [('base:underlay', 'missing', ['1줄 없음', 'ip router ospf UNDERLAY area 0.0.0.1'])]
+스파인 BGP 이웃 추가                            → [('base:underlay', 'extra', ['정책에 없는 BGP 이웃 172.16.2.99'])]
+anycast-RP 1줄 삭제                         → [('base:underlay', 'missing', ['1줄 없음', 'ip pim anycast-rp 172.16.1.250 172.16.1.12'])]

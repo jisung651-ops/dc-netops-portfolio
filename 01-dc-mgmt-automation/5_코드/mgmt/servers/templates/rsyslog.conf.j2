@@ -1,0 +1,18 @@
+# {{ s.name }} — 장비 syslog 수신 (UDP 514, 관리망). 장비별 파일로 저장 (자동 생성)
+# 파일 이름: 보낸 주소 → 장비 이름 표(mfo-hosts.json, 장비 목록에서 생성). 표에 없으면 메시지의 호스트 이름
+#   Nexus·IOS 는 메시지에 호스트 이름을 안 넣어 주소로 파일이 갈라지고, 관리 라우터는 링크 주소로 오기도 함 (11/30 확인)
+# /var/log/remote 는 syslog 계정 소유여야 함 (rsyslog 가 syslog 계정으로 돎 — root 소유면 Permission denied, 11/30 실제 발생)
+module(load="imudp")
+input(type="imudp" port="514" address="{{ s.mgmt_ip }}" ruleset="remote")
+lookup_table(name="devname" file="/etc/rsyslog.d/mfo-hosts.json" reloadOnHUP="on")
+template(name="RemoteFile" type="list") {
+  constant(value="/var/log/remote/")
+  property(name="$.dev")
+  constant(value=".log")
+}
+ruleset(name="remote") {
+  set $.dev = lookup("devname", $fromhost-ip);
+  if $.dev == "" then set $.dev = $hostname;
+  action(type="omfile" dynaFile="RemoteFile" createDirs="on")
+  stop
+}

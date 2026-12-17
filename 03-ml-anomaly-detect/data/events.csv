@@ -1,0 +1,861 @@
+eventid,start,end,name,sev,host
+69,1796004136,1796007136.0,Zabbix server: Proxy [MGMT-SRV-B]: Zabbix proxy never seen,2,Zabbix server
+70,1796004136,1796007136.0,Zabbix server: Proxy [MGMT-SRV-A]: Zabbix proxy never seen,2,Zabbix server
+189,1796008662,1796012022.0,Cisco IOS: Interface Et0/1(MGMT-LINK-2 to MGMT-R-NOC e0/2): In half-duplex mode,2,MGMT-R-B
+190,1796008662,1796012022.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-B
+191,1796008662,1796012022.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-A e0/2): In half-duplex mode,2,MGMT-R-B
+192,1796008662,1796012022.0,Cisco IOS: Interface Et0/0(Site-B mgmt zone LAN (MGMT-SW-B)): In half-duplex mode,2,MGMT-R-B
+202,1796008671,1796011972.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-NOC e0/1): In half-duplex mode,2,MGMT-R-A
+203,1796008671,1796011972.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-A
+204,1796008671,1796011972.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-B e0/2): In half-duplex mode,2,MGMT-R-A
+205,1796008671,1796011972.0,Cisco IOS: Interface Et0/0(Site-A mgmt zone LAN (MGMT-SW-A)): In half-duplex mode,2,MGMT-R-A
+217,1796008682,1796012042.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): In half-duplex mode,2,MGMT-R-NOC
+218,1796008682,1796012042.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-NOC
+219,1796008682,1796012042.0,Cisco IOS: Interface Et0/2(MGMT-LINK-2 to MGMT-R-B e0/1): In half-duplex mode,2,MGMT-R-NOC
+220,1796008682,1796012042.0,Cisco IOS: Interface Et0/0(NOC mgmt zone LAN (MGMT-SW-NOC)): In half-duplex mode,2,MGMT-R-NOC
+331,1796013243,1796013663.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,3,MGMT-R-NOC
+352,1796013584,1796013881.0,Cisco IOS: Interface Et0/1(MGMT-LINK-2 to MGMT-R-NOC e0/2): In half-duplex mode,2,MGMT-R-B
+353,1796013584,1796013881.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-B
+354,1796013584,1796013881.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-A e0/2): In half-duplex mode,2,MGMT-R-B
+355,1796013584,1796013881.0,Cisco IOS: Interface Et0/0(Site-B mgmt zone LAN (MGMT-SW-B)): In half-duplex mode,2,MGMT-R-B
+356,1796013591,1796013831.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-NOC e0/1): In half-duplex mode,2,MGMT-R-A
+357,1796013591,1796013831.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-A
+358,1796013591,1796013831.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-B e0/2): In half-duplex mode,2,MGMT-R-A
+359,1796013591,1796013831.0,Cisco IOS: Interface Et0/0(Site-A mgmt zone LAN (MGMT-SW-A)): In half-duplex mode,2,MGMT-R-A
+364,1796013602,1796013842.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-NOC
+366,1796013602,1796013842.0,Cisco IOS: Interface Et0/2(MGMT-LINK-2 to MGMT-R-B e0/1): In half-duplex mode,2,MGMT-R-NOC
+368,1796013602,1796013782.0,Cisco IOS: Interface Et0/0(NOC mgmt zone LAN (MGMT-SW-NOC)): In half-duplex mode,2,MGMT-R-NOC
+371,1796013662,1796014022.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): In half-duplex mode,2,MGMT-R-NOC
+373,1796013723,1796014023.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,3,MGMT-R-NOC
+392,1796014203,1796014263.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): Link down,3,MGMT-R-NOC
+394,1796015101,1796015281.0,Arista: No SNMP data collection,2,B-LF-1
+395,1796015120,1796015240.0,Cisco Nexus 9000: No SNMP data collection,2,
+409,1796015360,1796023815.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-B
+411,1796015978,1796016038.0,Arista: High ICMP ping response time,2,B-LF-1
+413,1796016125,1796019725.0,Linux: /etc/passwd has been changed,1,MGMT-SRV-CENTRAL
+414,1796016338,1796016518.0,Arista: High ICMP ping response time,2,B-LF-1
+416,1796016542,1796020142.0,Linux: /etc/passwd has been changed,1,Zabbix server
+417,1796017777,1796017957.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+654,1796018507,,Arista: RAM: High memory utilization (>90% for 5m),3,
+656,1796018507,,Cisco Nexus 9000: Interface Ethernet1/3(): High inbound bandwidth usage ( > 90% ),2,
+662,1796018508,,Cisco Nexus 9000: Interface Ethernet1/4(): High inbound bandwidth usage ( > 90% ),2,
+666,1796018509,,Cisco Nexus 9000: Interface Ethernet1/5(): High inbound bandwidth usage ( > 90% ),2,
+694,1796018520,,Cisco Nexus 9000: Interface Ethernet1/1(): High outbound bandwidth usage ( > 90% ),2,
+698,1796018521,,Cisco Nexus 9000: Interface Ethernet1/2(): High outbound bandwidth usage ( > 90% ),2,
+702,1796018522,,Cisco Nexus 9000: Interface Ethernet1/3(): High outbound bandwidth usage ( > 90% ),2,
+706,1796018523,,Cisco Nexus 9000: Interface Ethernet1/4(): High outbound bandwidth usage ( > 90% ),2,
+710,1796018524,,Cisco Nexus 9000: Interface Ethernet1/5(): High outbound bandwidth usage ( > 90% ),2,
+713,1796018525,,Cisco Nexus 9000: Interface Ethernet1/6(): High outbound bandwidth usage ( > 90% ),2,
+716,1796018526,,Cisco Nexus 9000: Interface Ethernet1/7(): High outbound bandwidth usage ( > 90% ),2,
+811,1796018565,,Cisco Nexus 9000: Interface Ethernet1/1(): High inbound bandwidth usage ( > 90% ),2,
+816,1796018566,,Cisco Nexus 9000: Interface Ethernet1/2(): High inbound bandwidth usage ( > 90% ),2,
+830,1796018703,1796018763.0,Cisco IOS: Interface Et0/2(MGMT-LINK-2 to MGMT-R-B e0/1): Link down,3,MGMT-R-NOC
+832,1796018770,1796018830.0,Cisco Nexus 9000: Interface Ethernet1/1(): Link down,3,
+836,1796018889,1796023815.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-A
+1185,1796021946,1796022366.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+1186,1796021955,1796022015.0,Arista: No SNMP data collection,2,B-BL-1
+1191,1796021968,1796022028.0,Arista: No SNMP data collection,2,B-LF-2
+2078,1796023241,1796023601.0,Arista: High ICMP ping response time,2,B-LF-2
+2105,1796023358,1796023838.0,Arista: High ICMP ping response time,2,B-LF-1
+2109,1796023422,1796023979.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-1
+2133,1796023433,1796023977.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-2
+2247,1796023544,1796023843.0,Arista: High ICMP ping response time,2,B-BL-2
+2277,1796023721,1796023841.0,Arista: High ICMP ping response time,2,B-LF-2
+3053,1796024521,1796024641.0,Arista: No SNMP data collection,2,B-LF-1
+3269,1796024602,1796024621.0,Arista: High CPU utilization (over 90% for 5m),2,B-LF-2
+3663,1796025103,1796025335.0,Arista: High CPU utilization (over 90% for 5m),2,B-LF-2
+3849,1796025637,1796030137.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-1
+3892,1796025760,1796034580.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-2
+3903,1796025853,1796030113.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-1
+3915,1796025947,1796034587.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-2
+3924,1796026118,1796034038.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+3926,1796026301,1796034641.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+3931,1796026483,1796035003.0,Arista: Unavailable by ICMP ping,4,B-BL-1
+3936,1796026603,1796035663.0,Arista: Unavailable by ICMP ping,4,B-BL-2
+3945,1796026784,1796093684.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-SSP-1
+3946,1796026785,1796094645.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-SSP-2
+3947,1796026787,1796092847.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-NEW-SP-1
+3948,1796026788,1796026848.0,Cisco Nexus 9000: High ICMP ping loss,2,A-NEW-LF-1
+3949,1796026790,1796028170.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-NEW-LF-2
+3950,1796026791,1796026851.0,Cisco Nexus 9000: High ICMP ping loss,2,A-OLD-LF-2
+3951,1796026793,1796098252.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+3952,1796026793,1796103533.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+3953,1796026794,1796033695.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+3954,1796026796,1796116615.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+3976,1796027080,1796108020.0,Cisco Nexus 9000: No SNMP data collection,2,A-OLD-SP-1
+3979,1796027108,1796115608.0,Cisco Nexus 9000: No SNMP data collection,2,A-BGW-1
+3981,1796027118,1796108058.0,Cisco Nexus 9000: No SNMP data collection,2,A-SSP-1
+3982,1796027121,1796108001.0,Cisco Nexus 9000: No SNMP data collection,2,A-NEW-SP-1
+3983,1796027124,1796108064.0,Cisco Nexus 9000: No SNMP data collection,2,A-OLD-LF-1
+3984,1796027127,1796108127.0,Cisco Nexus 9000: No SNMP data collection,2,
+3986,1796027143,1796108083.0,Cisco Nexus 9000: No SNMP data collection,2,A-NEW-LF-2
+3987,1796027146,1796112706.0,Cisco Nexus 9000: No SNMP data collection,2,
+3988,1796027149,1796120269.0,Cisco Nexus 9000: No SNMP data collection,2,
+3989,1796027159,1796107979.0,Cisco Nexus 9000: No SNMP data collection,2,A-SSP-2
+3991,1796027162,1796107982.0,Cisco Nexus 9000: No SNMP data collection,2,A-NEW-LF-1
+3993,1796027165,1796108105.0,Cisco Nexus 9000: No SNMP data collection,2,A-OLD-LF-2
+4028,1796027680,1796030080.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+4043,1796027886,1796030106.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+4063,1796028170,1796028290.0,Cisco Nexus 9000: High ICMP ping loss,2,A-NEW-LF-2
+4097,1796028656,1796046461.0,Cisco IOS: Unavailable by ICMP ping,4,DCI-R1
+4134,1796029187,1796029247.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-SP-1
+4631,1796030062,1796030318.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+4628,1796030063,1796030379.0,Cisco Nexus 9000: B-BGW-1 has been restarted or reinitialized (uptime < 10m),2,B-BGW-1
+5295,1796030106,1796030561.0,Cisco Nexus 9000: B-SP-1 has been restarted or reinitialized (uptime < 10m),2,B-SP-1
+6987,1796030243,1796093483.0,Cisco Nexus 9000: Interface Ethernet1/1(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+8230,1796033120,1796033562.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-SP-1
+8261,1796033563,1796038123.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+8271,1796033695,1796033755.0,Cisco Nexus 9000: High ICMP ping loss,2,A-BGW-1
+8298,1796034038,1796034098.0,Arista: High ICMP ping loss,2,B-LF-1
+8299,1796034061,1796034121.0,Arista: No SNMP data collection,2,B-LF-1
+8357,1796034235,1796111274.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+8384,1796034267,1796034306.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+8385,1796034267,1796034308.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+8386,1796034267,1796034313.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-1
+8387,1796034267,1796034313.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-1
+8389,1796034286,1796034818.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+8434,1796034457,1796044117.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-1
+8704,1796034563,1796090146.0,Cisco Nexus 9000: B-SP-2 has been restarted or reinitialized (uptime < 10m),2,B-SP-2
+8706,1796034563,1796087940.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-SP-2
+9365,1796034578,1796041838.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+9529,1796034673,1796044093.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-1
+9696,1796034688,1796035468.0,Arista: No SNMP data collection,2,B-LF-2
+10213,1796034821,1796035301.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+10217,1796034880,1796087920.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-2
+10227,1796035035,1796035215.0,Arista: No SNMP data collection,2,B-BL-1
+10228,1796035067,1796087987.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-2
+10231,1796035105,1796035313.0,MFO drift detected,4,MFO
+10235,1796035194,1796035242.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-1
+10261,1796035240,1796037859.0,Arista: B-BL-1 has been restarted (uptime < 10m),2,B-BL-1
+10278,1796035458,1796086361.0,Arista: High CPU utilization (over 90% for 5m),2,B-LF-2
+10279,1796035468,1796086458.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+10287,1796035468,1796086459.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+10288,1796035468,1796086343.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+10289,1796035468,1796086344.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+10319,1796035483,1796037763.0,Arista: Unavailable by ICMP ping,4,B-BL-1
+10327,1796035661,1796086061.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+10330,1796035682,1796035742.0,Arista: No SNMP data collection,2,B-BL-2
+10337,1796035843,1796038363.0,Arista: Unavailable by ICMP ping,4,B-BL-2
+10412,1796036800,1796037400.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+10427,1796037006,1796037426.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+11018,1796037401,1796037938.0,Cisco Nexus 9000: B-BGW-1 has been restarted or reinitialized (uptime < 10m),2,B-BGW-1
+11470,1796037644,1796038004.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,B-BGW-1
+11482,1796037795,1796037855.0,Arista: No SNMP data collection,2,B-BL-1
+11484,1796037820,1796037940.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+11506,1796037859,1796037942.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-1
+11544,1796037938,1796037988.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-SP-1): Link down,3,B-BGW-1
+11546,1796037938,1796037989.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Link down,3,B-BGW-1
+11548,1796037938,1796037992.0,Cisco Nexus 9000: Interface Ethernet1/5(): Link down,3,B-BGW-1
+11630,1796037938,1796038118.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+11670,1796037938,1796037991.0,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,3,B-BGW-1
+11620,1796037939,1796037990.0,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,3,B-BGW-1
+11729,1796037939,1796037993.0,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,3,B-BGW-1
+11731,1796037939,1796037994.0,Cisco Nexus 9000: Interface Ethernet1/7(): Link down,3,B-BGW-1
+12171,1796037989,1796093485.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12179,1796037990,1796093485.0,Cisco Nexus 9000: Interface Ethernet1/3(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12187,1796037991,1796093486.0,Cisco Nexus 9000: Interface Ethernet1/4(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12195,1796037992,1796093487.0,Cisco Nexus 9000: Interface Ethernet1/5(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12204,1796037993,1796093488.0,Cisco Nexus 9000: Interface Ethernet1/6(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12212,1796037994,1796093489.0,Cisco Nexus 9000: Interface Ethernet1/7(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+12603,1796038264,1796047144.0,Cisco IOS: Interface Et0/3(MGMT): In half-duplex mode,2,EXT-B-RT-2
+12615,1796038274,1796047154.0,Cisco IOS: Interface Et0/3(MGMT): In half-duplex mode,2,EXT-B-RT-1
+12700,1796038382,1796038442.0,Arista: No SNMP data collection,2,B-BL-2
+12742,1796038467,1796038737.0,Arista: B-BL-2 has been restarted (uptime < 10m),2,B-BL-2
+12896,1796041861,1796043121.0,Arista: No SNMP data collection,2,B-LF-1
+12932,1796042018,1796042138.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+12947,1796042318,1796043098.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+12955,1796042775,1796042955.0,Arista: No SNMP data collection,2,B-BL-1
+12975,1796042930,1796042990.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-LF-1
+12982,1796043113,1796043998.0,Arista: High CPU utilization (over 90% for 5m),2,B-LF-1
+12995,1796043338,1796043578.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+12999,1796043463,1796044123.0,Arista: Unavailable by ICMP ping,4,B-BL-2
+13005,1796043601,1796043961.0,Arista: No SNMP data collection,2,B-LF-1
+13979,1796044097,1796044606.0,Cisco Nexus 9000: B-SP-1 has been restarted or reinitialized (uptime < 10m),2,B-SP-1
+13980,1796044097,1796044362.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-SP-1
+14049,1796044123,1796044183.0,Arista: High ICMP ping loss,2,B-BL-2
+14050,1796044142,1796044202.0,Arista: No SNMP data collection,2,B-BL-2
+15037,1796044347,1796044454.0,Arista: B-BL-2 has been restarted (uptime < 10m),2,B-BL-2
+15534,1796046447,1796046682.0,Cisco IOS: DCI-R2 has been restarted (uptime < 10m),2,DCI-R2
+15606,1796076489,1796080089.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-A
+15624,1796076560,1796172345.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-B
+16085,1796082235,1796172345.0,Linux: Number of installed packages has been changed,2,Zabbix server
+16271,1796083767,1796087367.0,Linux: /etc/passwd has been changed,1,MGMT-SRV-B
+16314,1796083982,1796084102.0,Arista: No SNMP data collection,2,B-BL-2
+16315,1796083995,1796084115.0,Arista: No SNMP data collection,2,B-BL-1
+16317,1796084016,1796084319.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-SP-1
+16318,1796084038,1796084078.0,Arista: High CPU utilization (over 90% for 5m),2,B-LF-1
+16344,1796084101,1796084146.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-2
+16356,1796084102,1796084146.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-1
+16573,1796084456,1796084576.0,Cisco IOS: Unavailable by ICMP ping,4,DCI-R1
+16630,1796084576,1796084636.0,Cisco IOS: High ICMP ping loss,2,DCI-R1
+17189,1796085950,1796089730.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-LF-1
+17222,1796086011,1796089731.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-LF-2
+17225,1796086067,1796090627.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+17227,1796086108,1796086348.0,Arista: No SNMP data collection,2,B-LF-2
+17437,1796086439,1796086463.0,Arista: B-LF-2 has been restarted (uptime < 10m),2,B-LF-2
+17716,1796087148,1796090328.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-NEW-LF-1
+17717,1796087150,1796091110.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-NEW-LF-2
+17718,1796087207,1796092067.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-SP-1
+17720,1796087824,1796087845.0,MFO drift detected,4,MFO
+19266,1796088092,1796089833.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Ethernet has changed to lower speed than it was before,1,B-SP-2
+19267,1796088093,1796089837.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-LF-2): Ethernet has changed to lower speed than it was before,1,B-SP-2
+19273,1796088094,1796089837.0,Cisco Nexus 9000: Interface Ethernet1/3(TO-B-BL-1): Ethernet has changed to lower speed than it was before,1,B-SP-2
+19591,1796088397,1796089657.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-1
+19592,1796088398,1796089898.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+19593,1796088400,1796089661.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-2
+19594,1796088401,1796090081.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+19595,1796088403,1796092542.0,Arista: Unavailable by ICMP ping,4,B-BL-1
+19596,1796088403,1796092723.0,Arista: Unavailable by ICMP ping,4,B-BL-2
+19603,1796088647,1796089667.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-2
+19614,1796088673,1796089693.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-1
+19624,1796088691,1796091441.0,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,3,B-BGW-1
+19647,1796088940,1796091339.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+19662,1796089146,1796091426.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+21420,1796089711,1796090952.0,Cisco Nexus 9000: B-SP-1 has been restarted or reinitialized (uptime < 10m),2,B-SP-1
+21654,1796089730,1796089790.0,Cisco Nexus 9000: High ICMP ping loss,2,A-OLD-LF-1
+21655,1796089731,1796089791.0,Cisco Nexus 9000: High ICMP ping loss,2,A-OLD-LF-2
+21662,1796089777,1796090617.0,BGP peer 172.16.2.41 (AS 65002) is not established,4,B-SP-1
+21663,1796089777,1796092057.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-1
+21664,1796089777,1796092537.0,BGP peer 172.16.2.51 (AS 65002) is not established,4,B-SP-1
+21665,1796089777,1796092777.0,BGP peer 172.16.2.52 (AS 65002) is not established,4,B-SP-1
+21666,1796089777,1796093617.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-1
+21671,1796089804,1796092744.0,BGP peer 172.20.2.2 (AS 65002) is not established,4,EXT-B-RT-1
+21672,1796089805,1796092565.0,BGP peer 172.20.2.0 (AS 65002) is not established,4,EXT-B-RT-2
+22393,1796089892,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Ethernet has changed to lower speed than it was before,1,B-SP-2
+22394,1796089893,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-LF-2): Ethernet has changed to lower speed than it was before,1,B-SP-2
+22399,1796089894,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/3(TO-B-BL-1): Ethernet has changed to lower speed than it was before,1,B-SP-2
+22416,1796089900,1796090200.0,BGP peer 172.16.2.41 (AS 65002) is not established,4,B-SP-2
+22417,1796089900,1796090200.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-2
+22418,1796089900,1796092540.0,BGP peer 172.16.2.51 (AS 65002) is not established,4,B-SP-2
+22419,1796089900,1796092780.0,BGP peer 172.16.2.52 (AS 65002) is not established,4,B-SP-2
+22420,1796089900,1796093560.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-2
+22501,1796089929,1796090171.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-1
+22536,1796089929,1796090166.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+22537,1796089929,1796090167.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+22538,1796089929,1796090170.0,Arista: Interface Ethernet5(): Link down,3,B-LF-1
+22539,1796089929,1796090172.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-1
+22540,1796089929,1796090173.0,Arista: Interface Ethernet8(): Link down,3,B-LF-1
+22559,1796089929,1796090366.0,Arista: B-LF-1 has been restarted (uptime < 10m),2,B-LF-1
+22658,1796089957,1796090437.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-SP-1
+22656,1796089958,1796090618.0,BGP peer 172.16.2.21 (AS 65002) is not established,4,B-LF-1
+22657,1796089958,1796090198.0,BGP peer 172.16.2.22 (AS 65002) is not established,4,B-LF-1
+22664,1796089996,1796090896.0,Linux: /etc/passwd has been changed,1,MGMT-SRV-A
+22671,1796090028,1796090508.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,B-SP-1
+22743,1796090067,1796090364.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+22744,1796090067,1796090967.0,Linux: /etc/passwd has been changed,1,MGMT-SRV-B
+22761,1796090093,1796092493.0,Arista: B-LF-2 has been restarted (uptime < 10m),2,B-LF-2
+22789,1796090118,1796090358.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+22790,1796090119,1796090359.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+22791,1796090122,1796090362.0,Arista: Interface Ethernet5(): Link down,3,B-LF-2
+22792,1796090123,1796090363.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+22794,1796090125,1796090365.0,Arista: Interface Ethernet8(): Link down,3,B-LF-2
+22819,1796090173,1796090473.0,Cisco Nexus 9000: No SNMP data collection,2,B-SP-1
+23011,1796090485,1796174465.0,Cisco ASAv: High memory utilization (>90% for 5m),3,EXT-B-FW-1
+23051,1796090524,1796174465.0,Cisco ASAv: High memory utilization (>90% for 5m),3,EXT-B-FW-2
+23058,1796090561,1796092001.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+23612,1796090620,1796092060.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-2
+24096,1796090818,1796172345.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-CENTRAL
+24103,1796090889,1796172345.0,Linux: Number of installed packages has been changed,2,MGMT-SRV-A
+24119,1796091116,1796117876.0,BGP peer 172.19.0.0 (AS 65001) is not established,4,DCI-R1
+24120,1796091116,1796094416.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+24121,1796091116,1796118536.0,BGP peer 172.19.0.8 (AS 65001) is not established,4,
+24123,1796091125,1796118177.0,BGP peer 172.19.0.2 (AS 65001) is not established,4,DCI-R2
+24124,1796091125,1796094417.0,BGP peer 172.19.0.6 (AS 65002) is not established,4,DCI-R2
+24125,1796091125,1796118657.0,BGP peer 172.19.0.10 (AS 65001) is not established,4,
+24875,1796091444,1796093566.0,Cisco Nexus 9000: Interface nve1(): Link down,3,B-BGW-1
+25006,1796091444,1796091665.0,Cisco Nexus 9000: B-BGW-1 has been restarted or reinitialized (uptime < 10m),2,B-BGW-1
+25015,1796091445,1796092118.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+25160,1796091702,1796093619.0,BGP peer 172.16.2.21 (AS 65002) is not established,4,B-BGW-1
+25161,1796091702,1796093619.0,BGP peer 172.16.2.22 (AS 65002) is not established,4,B-BGW-1
+25171,1796091880,1796091939.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+25179,1796091989,1796092279.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+25180,1796091989,1796092282.0,Arista: Interface Ethernet5(): Link down,3,B-LF-2
+25181,1796091989,1796092278.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+25182,1796091989,1796092283.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+25183,1796091989,1796092284.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+25184,1796091989,1796092285.0,Arista: Interface Ethernet8(): Link down,3,B-LF-2
+25252,1796092299,1796093139.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+25299,1796092566,1796093226.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+25303,1796092570,1796092990.0,Arista: B-BL-1 has been restarted (uptime < 10m),2,B-BL-1
+25553,1796092737,1796093187.0,Arista: B-BL-2 has been restarted (uptime < 10m),2,B-BL-2
+25626,1796092847,1796092907.0,Cisco Nexus 9000: High ICMP ping loss,2,A-NEW-SP-1
+25694,1796093218,1796093918.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+25695,1796093218,1796093574.0,Cisco Nexus 9000: B-BGW-1 has been restarted or reinitialized (uptime < 10m),2,B-BGW-1
+25697,1796093321,1796094041.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+25698,1796093377,1796094097.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-1
+25699,1796093380,1796094040.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-2
+25870,1796093488,1796093574.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-SP-1): Link down,3,B-BGW-1
+25881,1796093489,1796093573.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Link down,3,B-BGW-1
+25890,1796093490,1796093567.0,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,3,B-BGW-1
+25898,1796093491,1796093570.0,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,3,B-BGW-1
+25904,1796093492,1796093570.0,Cisco Nexus 9000: Interface Ethernet1/5(): Link down,3,B-BGW-1
+25912,1796093493,1796093572.0,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,3,B-BGW-1
+26234,1796093574,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-SP-1): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26297,1796093577,1796097746.0,Cisco Nexus 9000: Interface Ethernet1/4(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26299,1796093577,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/6(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26393,1796093577,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-B-SP-2): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26395,1796093577,1796097745.0,Cisco Nexus 9000: Interface Ethernet1/3(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26399,1796093577,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/7(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26397,1796093578,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/5(): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+26708,1796093684,1796093744.0,Cisco Nexus 9000: High ICMP ping loss,2,A-SSP-1
+26745,1796094088,1796094322.0,Arista: Interface Ethernet5(): Link down,3,B-LF-2
+26746,1796094088,1796094323.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+26774,1796094088,1796094318.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+26775,1796094088,1796094319.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+26776,1796094088,1796094324.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+26777,1796094088,1796094325.0,Arista: Interface Ethernet8(): Link down,3,B-LF-2
+26795,1796094088,1796094533.0,Arista: B-LF-2 has been restarted (uptime < 10m),2,B-LF-2
+26866,1796094330,1796094390.0,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,3,B-BGW-1
+26868,1796094331,1796094391.0,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,3,B-BGW-1
+26884,1796094645,1796094705.0,Cisco Nexus 9000: High ICMP ping loss,2,A-SSP-2
+26926,1796095962,1796096442.0,Arista: Unavailable by ICMP ping,4,B-BL-1
+26927,1796096045,1796096465.0,BGP peer 172.20.2.0 (AS 65002) is not established,4,EXT-B-RT-2
+26928,1796096077,1796096437.0,BGP peer 172.16.2.51 (AS 65002) is not established,4,B-SP-1
+26929,1796096080,1796096440.0,BGP peer 172.16.2.51 (AS 65002) is not established,4,B-SP-2
+26969,1796096470,1796096920.0,Arista: B-BL-1 has been restarted (uptime < 10m),2,B-BL-1
+26974,1796097698,1796097818.0,Arista: Unavailable by ICMP ping,4,B-LF-1
+26977,1796097750,1796097870.0,Cisco Nexus 9000: Interface Ethernet1/3(TO-DCI-R1): Link down,3,B-BGW-1
+26978,1796097751,1796097871.0,Cisco Nexus 9000: Interface Ethernet1/4(TO-DCI-R2): Link down,3,B-BGW-1
+26979,1796097757,1796097817.0,BGP peer 172.16.2.41 (AS 65002) is not established,4,B-SP-1
+26980,1796097760,1796097820.0,BGP peer 172.16.2.41 (AS 65002) is not established,4,B-SP-2
+26981,1796097787,1796097847.0,Cisco Nexus 9000: Interface Vlan3301(TN-STRETCH-L3VNI): Link down,3,B-BGW-1
+26982,1796097794,1796098087.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+26983,1796097794,1796098092.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-1
+26984,1796097794,1796098093.0,Arista: Interface Ethernet8(): Link down,3,B-LF-1
+26999,1796097794,1796098086.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+27000,1796097794,1796098090.0,Arista: Interface Ethernet5(): Link down,3,B-LF-1
+27001,1796097794,1796098091.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-1
+27022,1796097836,1796098286.0,Arista: B-LF-1 has been restarted (uptime < 10m),2,B-LF-1
+27025,1796097870,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/3(TO-DCI-R1): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+27027,1796097871,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/4(TO-DCI-R2): Ethernet has changed to lower speed than it was before,1,B-BGW-1
+27047,1796098849,1796098899.0,MFO drift detected,4,MFO
+27049,1796099692,1796099752.0,Cisco Nexus 9000: High ICMP ping loss,2,
+27051,1796099983,1796100103.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,3,B-SP-1
+27053,1796100103,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Ethernet has changed to lower speed than it was before,1,B-SP-1
+27072,1796100959,1796101463.0,Arista: B-LF-2 has been restarted (uptime < 10m),2,B-LF-2
+27096,1796100978,1796101278.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+27097,1796100979,1796101279.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+27098,1796100982,1796101282.0,Arista: Interface Ethernet5(): Link down,3,B-LF-2
+27099,1796100983,1796101283.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+27100,1796100984,1796101284.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+27101,1796100985,1796101285.0,Arista: Interface Ethernet8(): Link down,3,B-LF-2
+27102,1796101009,1796101069.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-NEW-LF-2
+27107,1796101072,1796101252.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+27108,1796101130,1796101189.0,Cisco Nexus 9000: High ICMP ping loss,2,A-NEW-LF-2
+27121,1796101432,1796108752.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+27127,1796101961,1796102141.0,Arista: Unavailable by ICMP ping,4,B-LF-2
+27128,1796102017,1796102137.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-1
+27129,1796102020,1796102140.0,BGP peer 172.16.2.42 (AS 65002) is not established,4,B-SP-2
+27133,1796102149,1796102418.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+27134,1796102149,1796102419.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+27135,1796102149,1796102422.0,Arista: Interface Ethernet5(): Link down,3,B-LF-2
+27136,1796102149,1796102423.0,Arista: Interface Ethernet6(TEST-WEB-HOST): Link down,3,B-LF-2
+27137,1796102149,1796102424.0,Arista: Interface Ethernet7(TEST-STRETCH-HOST): Link down,3,B-LF-2
+27138,1796102149,1796102425.0,Arista: Interface Ethernet8(): Link down,3,B-LF-2
+27173,1796102149,1796102603.0,Arista: B-LF-2 has been restarted (uptime < 10m),2,B-LF-2
+27204,1796102538,1796102718.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-2
+27205,1796102539,1796102719.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-2
+27210,1796103533,1796103593.0,Cisco Nexus 9000: High ICMP ping loss,2,
+27212,1796103666,1796103906.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+27213,1796103667,1796103907.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+27216,1796105396,1796105456.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+27218,1796106291,1796106411.0,ASA failover: active unit changed,4,EXT-B-FW-1
+27219,1796106351,1796106353.0,ASA failover: no standby unit,4,EXT-B-FW-1
+27222,1796107216,1796107276.0,Cisco IOS: Interface Et0/2(TO-EXT-B-SW-INSIDE (VLAN 3920)): Link down,3,EXT-B-RT-1
+27243,1796108030,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27251,1796108042,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27295,1796108058,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27436,1796108096,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27443,1796108097,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27458,1796108103,1796110443.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-NEW-LF-2): High outbound bandwidth usage ( > 90% ),2,A-NEW-LF-1
+27467,1796108108,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27481,1796108112,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27531,1796108124,1796110524.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-NEW-LF-2): High inbound bandwidth usage ( > 90% ),2,A-NEW-LF-1
+27541,1796108128,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27592,1796108147,1796110487.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-OLD-LF-1): High inbound bandwidth usage ( > 90% ),2,A-OLD-LF-2
+27612,1796108157,1796110557.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-NEW-LF-1): High inbound bandwidth usage ( > 90% ),2,A-NEW-LF-2
+27622,1796108163,1796110443.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-OLD-LF-2): High outbound bandwidth usage ( > 90% ),2,A-OLD-LF-1
+27643,1796108185,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27649,1796108213,1796110536.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-NEW-LF-1): High outbound bandwidth usage ( > 90% ),2,A-NEW-LF-2
+27656,1796108227,1796110526.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-OLD-LF-1): High outbound bandwidth usage ( > 90% ),2,A-OLD-LF-2
+27652,1796108228,1796110464.0,Cisco Nexus 9000: Interface port-channel500(vPC peer-link to A-OLD-LF-2): High inbound bandwidth usage ( > 90% ),2,A-OLD-LF-1
+27693,1796108752,1796108812.0,Cisco Nexus 9000: High ICMP ping loss,2,
+27704,1796111274,1796111394.0,Cisco Nexus 9000: High ICMP ping loss,2,A-BGW-1
+27769,1796112750,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27836,1796115627,,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+27883,1796117213,1796117824.0,Cisco Nexus 9000: Interface Ethernet1/3(): Link down,3,A-BGW-1
+27884,1796117213,1796118125.0,Cisco Nexus 9000: Interface Ethernet1/4(): Link down,3,A-BGW-1
+27885,1796117743,1796118043.0,Arista: High CPU utilization (over 90% for 5m),2,B-BL-2
+28045,1796124596,1796132636.0,BGP peer 172.19.0.0 (AS 65001) is not established,4,DCI-R1
+28046,1796124596,,BGP peer 172.19.0.8 (AS 65001) is not established,4,
+28047,1796124597,1796132637.0,BGP peer 172.19.0.2 (AS 65001) is not established,4,DCI-R2
+28048,1796124597,,BGP peer 172.19.0.10 (AS 65001) is not established,4,
+28049,1796124654,1796125734.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+28050,1796124699,1796133759.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+28051,1796124728,1796125868.0,Cisco Nexus 9000: No SNMP data collection,2,A-BGW-1
+28052,1796124776,1796135636.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+28054,1796124776,1796125915.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+28053,1796124777,1796135637.0,BGP peer 172.19.0.6 (AS 65002) is not established,4,DCI-R2
+28055,1796124817,1796135978.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-1
+28056,1796124820,1796135980.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-2
+28057,1796124906,1796133786.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+28058,1796125009,1796126029.0,Cisco Nexus 9000: No SNMP data collection,2,
+28133,1796125832,1796125987.0,Cisco Nexus 9000: A-BGW-1 has been restarted or reinitialized (uptime < 10m),2,A-BGW-1
+28227,1796125834,1796126320.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-BGW-1
+28257,1796125998,,BGP peer 172.19.0.11 (AS 65100) is not established,4,
+28265,1796126010,1796126585.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,
+28404,1796126018,1796126104.0,Cisco Nexus 9000: A-BGW-2 has been restarted or reinitialized (uptime < 10m),2,
+28407,1796126035,,BGP peer 172.19.0.9 (AS 65100) is not established,4,
+28409,1796126050,1796126170.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,
+28414,1796126283,1796179517.0,MFO drift detected,4,MFO
+28417,1796127474,1796128974.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+28418,1796127668,1796129048.0,Cisco Nexus 9000: No SNMP data collection,2,A-BGW-1
+28420,1796127715,,BGP peer 172.16.2.61 (AS 65002) is not established,4,
+28424,1796129050,1796129227.0,Cisco Nexus 9000: A-BGW-1 has been restarted or reinitialized (uptime < 10m),2,A-BGW-1
+28425,1796129050,1796134659.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-BGW-1
+28435,1796129400,1796134659.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-BVTEP-1-Eth1/5): Link down,3,A-BGW-1
+28438,1796129402,1796134658.0,Cisco Nexus 9000: Interface Ethernet1/2(TO-A-BVTEP-2-Eth1/5): Link down,3,A-BGW-1
+28440,1796129692,,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+28441,1796129693,,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+28442,1796129695,1796132575.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+28443,1796129695,,Cisco Nexus 9000: Unavailable by ICMP ping,4,
+28444,1796129828,1796134688.0,Cisco Nexus 9000: No SNMP data collection,2,A-BGW-1
+28445,1796129967,,Cisco Nexus 9000: No SNMP data collection,2,
+28446,1796129986,,Cisco Nexus 9000: No SNMP data collection,2,
+28447,1796129989,,Cisco Nexus 9000: No SNMP data collection,2,
+28448,1796130743,1796172345.0,Cisco IOS: Interface Gi2(TO-A-BGW-2): Link down,3,
+28453,1796130793,1796172345.0,Cisco IOS: Interface Gi2(TO-A-BGW-2): Link down,3,
+28454,1796131325,1796134925.0,Linux: /etc/passwd has been changed,1,MGMT-SRV-CENTRAL
+28455,1796131372,1796131432.0,Cisco IOS: Interface Po1(TO-EXT-B-SW-3): Link down,3,EXT-B-SW-4
+28457,1796131486,1796132086.0,Cisco IOS: MGMT-R-NOC has been restarted (uptime < 10m),2,MGMT-R-NOC
+28458,1796131501,1796132401.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-A e0/1): In half-duplex mode,2,MGMT-R-NOC
+28459,1796131501,1796132401.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-NOC
+28460,1796131501,1796132401.0,Cisco IOS: Interface Et0/2(MGMT-LINK-2 to MGMT-R-B e0/1): In half-duplex mode,2,MGMT-R-NOC
+28461,1796131501,1796132401.0,Cisco IOS: Interface Et0/0(NOC mgmt zone LAN (MGMT-SW-NOC)): In half-duplex mode,2,MGMT-R-NOC
+28462,1796131742,1796135342.0,Linux: /etc/passwd has been changed,1,Zabbix server
+28463,1796131992,1796132586.0,Cisco IOS: MGMT-R-A has been restarted (uptime < 10m),2,MGMT-R-A
+28464,1796132031,1796132392.0,Cisco IOS: Interface Et0/1(MGMT-LINK-1 to MGMT-R-NOC e0/1): In half-duplex mode,2,MGMT-R-A
+28465,1796132031,1796132452.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-A
+28466,1796132031,1796132452.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-B e0/2): In half-duplex mode,2,MGMT-R-A
+28467,1796132031,1796132392.0,Cisco IOS: Interface Et0/0(Site-A mgmt zone LAN (MGMT-SW-A)): In half-duplex mode,2,MGMT-R-A
+28468,1796132036,1796132636.0,Cisco IOS: MGMT-R-B has been restarted (uptime < 10m),2,MGMT-R-B
+28469,1796132082,1796132442.0,Cisco IOS: Interface Et0/1(MGMT-LINK-2 to MGMT-R-NOC e0/2): In half-duplex mode,2,MGMT-R-B
+28470,1796132082,1796132442.0,Cisco IOS: Interface Et0/3(): In half-duplex mode,2,MGMT-R-B
+28471,1796132082,1796132442.0,Cisco IOS: Interface Et0/2(MGMT-LINK-3 to MGMT-R-A e0/2): In half-duplex mode,2,MGMT-R-B
+28472,1796132082,1796132442.0,Cisco IOS: Interface Et0/0(Site-B mgmt zone LAN (MGMT-SW-B)): In half-duplex mode,2,MGMT-R-B
+28549,1796133780,1796133844.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+28550,1796133781,1796172345.0,Cisco Nexus 9000: Module-1 Nexus 9000v 64 port Ethernet Module: Device has been replaced (new serial number received),1,B-BGW-1
+28602,1796133783,1796172345.0,Cisco Nexus 9000: Module-27 Supervisor Module: Device has been replaced (new serial number received),1,B-BGW-1
+28627,1796133787,1796172345.0,Cisco Nexus 9000: Fabric Stack Root: Device has been replaced (new serial number received),1,B-BGW-1
+28650,1796133788,1796172345.0,Cisco Nexus 9000: Device has been replaced (new serial number received),1,B-BGW-1
+28707,1796133846,1796135911.0,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,3,B-BGW-1
+28762,1796134359,1796135979.0,BGP peer 172.16.2.21 (AS 65002) is not established,4,B-BGW-1
+28763,1796134359,1796135979.0,BGP peer 172.16.2.22 (AS 65002) is not established,4,B-BGW-1
+28840,1796134658,1796172345.0,Cisco Nexus 9000: Device has been replaced (new serial number received),1,A-BGW-1
+28854,1796134658,1796172345.0,Cisco Nexus 9000: Operating system description has changed,1,A-BGW-1
+28849,1796134659,1796172345.0,Cisco Nexus 9000: Module-27 Supervisor Module: Device has been replaced (new serial number received),1,A-BGW-1
+28864,1796134659,1796172345.0,Cisco Nexus 9000: Fabric Stack Root: Device has been replaced (new serial number received),1,A-BGW-1
+28898,1796134701,1796172345.0,Cisco Nexus 9000: Module-1 Nexus 9000v 64 port Ethernet Module: Device has been replaced (new serial number received),1,A-BGW-1
+28931,1796134734,1796135634.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,A-BGW-1
+29112,1796135559,1796135619.0,BGP peer 172.16.1.61 (AS 65001) is not established,4,B-BGW-1
+29127,1796137339,1796172345.0,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29128,1796137340,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-EVPN-SP-1): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29129,1796137341,1796145021.0,Cisco Nexus 9000: Interface Ethernet1/2(): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29130,1796137342,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29131,1796137343,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29132,1796137345,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/6(): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29133,1796137346,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/7(VPC-KEEPALIVE TO-A-EVPN-LF-2): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29134,1796137439,1796168399.0,Cisco Nexus 9000: Interface Ethernet1/4(TO-DCI-R2-Gi1 (Cloud6)): High input error rate ( > 2 for 5m),2,A-BGW-1
+29135,1796137621,1796168401.0,Cisco Nexus 9000: Interface Ethernet1/6(): High input error rate ( > 2 for 5m),2,A-BGW-1
+29136,1796137678,1796168398.0,Cisco Nexus 9000: Interface Ethernet1/3(TO-DCI-R1-Gi1 (Cloud5)): High input error rate ( > 2 for 5m),2,A-BGW-1
+29137,1796137916,1796168396.0,Cisco Nexus 9000: Interface Ethernet1/2(): High input error rate ( > 2 for 5m),2,A-BGW-1
+29138,1796137980,1796168400.0,Cisco Nexus 9000: Interface Ethernet1/5(): High input error rate ( > 2 for 5m),2,A-BGW-1
+29139,1796137982,1796168402.0,Cisco Nexus 9000: Interface Ethernet1/7(): High input error rate ( > 2 for 5m),2,A-BGW-1
+29140,1796138094,1796168394.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-EVPN-SP-1): High input error rate ( > 2 for 5m),2,A-BGW-1
+29141,1796138244,1796149944.0,Cisco Nexus 9000: Interface Ethernet1/5(TEST-INTERLINK-HOST): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29142,1796138799,1796140179.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+29143,1796138917,1796140897.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-1
+29144,1796138920,1796140900.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-2
+29147,1796138934,1796139834.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-BGW-1
+29145,1796138936,1796140856.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+29146,1796138937,1796140857.0,BGP peer 172.19.0.6 (AS 65002) is not established,4,DCI-R2
+29148,1796138996,1796139896.0,BGP peer 172.19.0.0 (AS 65001) is not established,4,DCI-R1
+29149,1796138997,1796139897.0,BGP peer 172.19.0.2 (AS 65001) is not established,4,DCI-R2
+29150,1796139006,1796139906.0,BGP peer 172.16.1.61 (AS 65001) is not established,4,A-EVPN-SP-1
+29151,1796139066,1796140266.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+29152,1796139068,1796168408.0,Cisco Nexus 9000: No SNMP data collection,2,A-BGW-1
+29154,1796139834,1796139894.0,Cisco Nexus 9000: High ICMP ping loss,2,A-BGW-1
+29160,1796140179,1796140239.0,Cisco Nexus 9000: High ICMP ping loss,2,B-BGW-1
+29167,1796140242,1796141132.0,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,3,B-BGW-1
+29169,1796140244,1796140718.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+29170,1796140245,1796172345.0,Cisco Nexus 9000: Operating system description has changed,1,B-BGW-1
+29172,1796140299,1796140899.0,BGP peer 172.16.2.21 (AS 65002) is not established,4,B-BGW-1
+29173,1796140299,1796140899.0,BGP peer 172.16.2.22 (AS 65002) is not established,4,B-BGW-1
+29192,1796145681,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/2(): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29194,1796150304,1796172345.0,Cisco Nexus 9000: Interface Ethernet1/5(TEST-INTERLINK-HOST): High input error rate ( > 2 for 5m),2,A-EVPN-LF-1
+29248,1796169397,1796174977.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-1
+29249,1796169400,1796174980.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,B-SP-2
+29250,1796169414,1796175054.0,BGP peer 172.16.2.61 (AS 65002) is not established,4,A-BGW-1
+29251,1796169416,1796174996.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+29252,1796169417,1796174997.0,BGP peer 172.19.0.6 (AS 65002) is not established,4,DCI-R2
+29253,1796169459,1796170419.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+29254,1796169546,1796170686.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+29442,1796170665,1796175012.0,Cisco Nexus 9000: Interface nve1(): Link down,3,B-BGW-1
+29766,1796170668,1796176891.0,Cisco Nexus 9000: Interface loopback100(MULTISITE-VIP): Link down,3,B-BGW-1
+29905,1796170669,1796171318.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,B-BGW-1
+30177,1796170727,1796175002.0,BGP peer 172.19.0.5 (AS 65100) is not established,4,B-BGW-1
+30178,1796170727,1796175002.0,BGP peer 172.19.0.7 (AS 65100) is not established,4,B-BGW-1
+30195,1796170782,1796175002.0,BGP peer 172.16.2.21 (AS 65002) is not established,4,B-BGW-1
+30196,1796170782,1796175002.0,BGP peer 172.16.2.22 (AS 65002) is not established,4,B-BGW-1
+30197,1796170782,1796175002.0,BGP peer 172.16.1.61 (AS 65001) is not established,4,B-BGW-1
+30198,1796170885,,서비스 경로 끊김: TN-INTERLINK A→B (10.3.2.11),4,
+30202,1796170887,,서비스 경로 끊김: TN-INTERLINK B→A (10.3.1.11),4,
+30211,1796170894,1796179114.0,준수: 저장 안 한 설정 6줄 (30분 넘음),2,DCI-R1
+30219,1796170897,1796179117.0,준수: 저장 안 한 설정 6줄 (30분 넘음),2,DCI-R2
+30255,1796170928,1796171876.0,준수: 다음 재부팅 때 부팅 실패 위험 (boot 변수 없음 (재부팅하면 loader> 에서 멈춤)),4,A-EVPN-LF-2
+30273,1796170943,1796172131.0,준수: 다음 재부팅 때 부팅 실패 위험 (boot 변수 없음 (재부팅하면 loader> 에서 멈춤)),4,A-EVPN-SP-1
+30275,1796170955,1796174969.0,Multi-Site: DCI 링크 down 2개,4,B-BGW-1
+30276,1796170955,1796174969.0,Multi-Site: 패브릭 링크 down 2개,4,B-BGW-1
+30278,1796170955,1796174969.0,"Overlay: VNI down 2개 (10310(Down), 50301(Down))",3,B-BGW-1
+30282,1796170960,1796175205.0,준수: 저장 안 한 설정 163줄 (30분 넘음),2,B-BGW-1
+30283,1796170960,1796175205.0,준수: 다음 재부팅 때 부팅 실패 위험 (boot 변수 없음 (재부팅하면 loader> 에서 멈춤)),4,B-BGW-1
+30290,1796171139,1796171440.0,변경: Dec 1 19:51:58 admin@console0: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+30291,1796171163,1796171463.0,변경: Dec 1 19:47:59 admin@console0: 저장 (copy running-config startup-config),1,A-OLD-LF-1
+30292,1796171185,1796171485.0,변경: Dec 1 19:48:24 admin@console0: 저장 (copy running-config startup-config),1,A-OLD-LF-2
+30294,1796171233,1796171530.0,변경: Dec 1 23:16:53 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-EVPN-SP-1
+30295,1796171255,1796171554.0,변경: Dec 1 23:16:50 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-EVPN-LF-1
+30296,1796171276,1796171577.0,변경: Dec 1 23:16:51 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-EVPN-LF-2
+30298,1796171328,1796171629.0,변경: Dec 1 13:48:50 admin@console0: 저장 (copy running-config startup-config),1,B-SP-1
+30299,1796171337,1796171642.0,변경: Dec 1 15:50:35 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-SSP-1
+30300,1796171347,1796171653.0,변경: Dec 1 15:50:56 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-SSP-2
+30301,1796171351,1796171650.0,변경: Dec 1 13:48:57 admin@console0: 저장 (copy running-config startup-config),1,B-SP-2
+30302,1796171370,1796171670.0,변경: Dec 1 15:50:48 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-OLD-SP-1
+30303,1796171391,1796171712.0,변경: Dec 1 15:50:58 admin@10.255.1.10@pts/3: 저장 (copy running-config startup-config),1,A-NEW-SP-1
+30304,1796171416,1796172337.0,변경: Dec 1 19:48:39 admin@console0: 저장 (copy running-config startup-config),1,A-NEW-LF-1
+30355,1796171732,,Cisco Nexus 9000: Interface Ethernet1/6(TEST-HOST TN-INTERLINK (VLAN 310)): Link down,3,
+30356,1796171735,,Cisco Nexus 9000: Interface Ethernet1/6(TEST-HOST TN-INTERLINK (VLAN 310)): Link down,3,
+30357,1796171735,,Cisco Nexus 9000: Interface Ethernet1/6(TEST-HOST TN-INTERLINK (VLAN 310)): Link down,3,
+30358,1796171739,1796172339.0,변경: Dec 2 09:35:22 mfo@nginx: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+30359,1796171758,,Cisco Nexus 9000: Interface Ethernet1/6(TEST-HOST TN-INTERLINK (VLAN 310)): Link down,3,
+30360,1796171763,1796172362.0,변경: Dec 2 09:35:27 mfo@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-1
+30361,1796171785,1796172405.0,변경: Dec 2 09:35:24 mfo@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-2
+30362,1796171836,1796172431.0,변경: Dec 2 09:37:08 admin@console0: boot nxos bootflash:/nxos64-cs-lite.10.3.8.M.bin,1,A-EVPN-SP-1
+30364,1796171876,1796172777.0,변경: Dec 2 09:36:17 admin@console0: 저장 (copy running-config startup-config),1,A-EVPN-LF-2
+30365,1796171898,1796172498.0,변경: Dec 2 09:38:18 admin@console0: interface Vlan3301,1,B-BGW-1
+30367,1796172154,1796172454.0,변경: Dec 2 09:41:39 admin@console0: 저장 (copy running-config startup-config),1,A-EVPN-LF-1
+30448,1796172709,1796173010.0,변경: Dec 2 09:48:59 admin@console0: 저장 (copy running-config startup-config),1,A-BGW-1
+30449,1796172741,,Cisco Nexus 9000: Interface Ethernet1/5(to A-BVTEP-1 Eth1/2): Link down,3,
+30450,1796172742,,Cisco Nexus 9000: Interface Ethernet1/6(to A-BVTEP-2 Eth1/2): Link down,3,
+30451,1796172752,,서비스 경로 끊김: TN-INTERLINK B 안 (10.3.2.11),4,
+30452,1796172754,,Cisco Nexus 9000: Interface Ethernet1/5(to A-BVTEP-1 Eth1/1): Link down,3,
+30453,1796172755,1796173055.0,변경: Dec 2 09:48:23 admin@console0: 저장 (copy running-config startup-config),1,A-EVPN-LF-1
+30454,1796172755,,Cisco Nexus 9000: Interface Ethernet1/6(to A-BVTEP-2 Eth1/1): Link down,3,
+30488,1796172808,,서비스 경로 끊김: TN-INTERLINK A 안 (10.3.1.11),4,
+30489,1796172853,1796173213.0,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,3,DCI-R2
+30490,1796172863,1796173223.0,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,3,DCI-R1
+30491,1796172879,1796174199.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,B-BGW-1
+30494,1796173086,1796175006.0,Cisco Nexus 9000: No SNMP data collection,2,B-BGW-1
+30755,1796175205,1796175505.0,변경: Dec 2 10:29:56 admin@console0: 저장 (copy running-config startup-config),1,B-BGW-1
+30764,1796176705,1796177304.0,변경: Dec 2 10:55:20 admin@console0: interface nve1,1,B-BGW-1
+30768,1796176920,1796177222.0,변경: Dec 2 10:59:10 admin@console0: 저장 (copy running-config startup-config),1,A-BGW-1
+30771,1796177515,1796177816.0,변경: Dec 2 11:07:16 admin@console0: 저장 (copy running-config startup-config),1,A-BGW-1
+30773,1796177626,1796178815.0,Cisco Nexus 9000: Module-1 Nexus 9000v 64 port Ethernet Module: Device has been replaced (new serial number received),1,B-BGW-1
+30843,1796179374,1796179674.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,A-EVPN-LF-2
+30844,1796179406,1796179705.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-LF-1
+30845,1796179410,1796179711.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,A-EVPN-LF-1
+30846,1796179428,1796179728.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-LF-2
+30854,1796180354,1796180379.0,MFO drift detected,4,MFO
+30912,1796181930,1796181991.0,Overlay: NVE 피어 1개 (기준 3개보다 적음),3,A-EVPN-LF-1
+30913,1796181948,1796182008.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-LF-2
+30914,1796181962,1796182023.0,MFO drift detected,4,MFO
+30915,1796181971,1796182032.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,B-BL-1
+30916,1796181976,1796182036.0,Overlay: NVE 피어 1개 (기준 2개보다 적음),3,B-BGW-1
+30925,1796182538,1796183344.0,MFO drift detected,4,MFO
+30926,1796182765,1796183065.0,변경: Dec 2 12:35:07 admin@command-api: 설정 (console),1,B-LF-1
+31013,1796185297,1796186077.0,BGP peer 172.16.2.43 (AS 65002) is not established,4,B-SP-1
+31014,1796185300,1796186080.0,BGP peer 172.16.2.43 (AS 65002) is not established,4,B-SP-2
+31015,1796186076,1796186496.0,Arista: B-LF-3 has been restarted (uptime < 10m),2,B-LF-3
+31020,1796186114,1796186713.0,Overlay: NVE 피어 0개 (기준 4개보다 적음),3,B-LF-3
+31083,1796186660,1796186927.0,MFO drift detected,4,MFO
+31092,1796188063,1796188303.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,3,B-SP-1
+31235,1796188733,1796189036.0,변경: Dec 2 14:15:04 admin@nginx: 저장 (copy running-config startup-config),1,B-SP-1
+31236,1796188791,1796188911.0,ASA failover: active unit changed,4,EXT-B-FW-1
+31263,1796188851,1796188853.0,ASA failover: no standby unit,4,EXT-B-FW-1
+31305,1796188929,1796188989.0,Arista: Unavailable by ICMP ping,4,B-LF-3
+31306,1796188975,1796189635.0,Cisco Nexus 9000: Interface Ethernet1/6(): Link down,3,A-EVPN-LF-1
+31335,1796189098,1796189169.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-1
+31504,1796189630,1796190382.0,MFO drift detected,4,MFO
+32016,1796191052,1796191079.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-1
+32017,1796191054,1796191102.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+32120,1796191366,1796191426.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-OLD-SP-1
+32477,1796191974,1796192001.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-2
+32655,1796192682,1796192714.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-NEW-LF-1
+32656,1796192685,1796192722.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+32657,1796192685,1796192722.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-2
+32658,1796192697,1796192736.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+32872,1796192988,1796193021.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+32877,1796192989,1796193156.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+33092,1796193100,1796193135.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-1
+33093,1796193100,1796193135.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-NEW-LF-1
+33132,1796193104,1796193142.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+33389,1796193345,1796193382.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+33390,1796193345,1796193382.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-OLD-LF-2
+33411,1796193346,1796193395.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+33413,1796193346,1796193373.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-NEW-LF-1
+33440,1796193351,1796193401.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-SSP-1
+33626,1796193639,1796193668.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-SSP-2
+33627,1796193640,1796193662.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-1
+33649,1796193646,1796193705.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-SSP-1
+33654,1796193647,1796193685.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+33655,1796193647,1796193685.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-2
+33676,1796193651,1796193696.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+33889,1796194991,1796195018.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-NEW-LF-2
+33893,1796194996,1796195028.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-SSP-1
+33915,1796195001,1796195053.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-NEW-LF-1
+33920,1796195003,1796195043.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-SSP-2
+33941,1796195010,1796195061.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+33947,1796195011,1796195039.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-1
+33948,1796195018,1796195076.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+34183,1796195981,1796196021.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+34184,1796195981,1796196021.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-2
+34205,1796195984,1796196037.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+34211,1796195985,1796196006.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-SSP-2
+34507,1796196646,1796196686.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-OLD-LF-2
+34508,1796196647,1796196673.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-SSP-2
+34554,1796196655,1796196698.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-NEW-LF-2
+34835,1796196785,1796196839.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-1
+34838,1796196785,1796196839.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-OLD-LF-1
+34840,1796196785,1796196804.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-OLD-LF-2
+39670,1796202110,1796202860.0,MFO 백업 실패 장비 3대 (10분 뒤 재시도도 실패),2,MFO
+45643,1796209788,1796210089.0,변경: Dec 2 20:09:28 admin@vty4: 설정 세션 커밋,1,B-LF-2
+45782,1796210065,1796210365.0,변경: Dec 2 20:10:41 admin@vty6: 설정 세션 커밋,1,B-LF-1
+46789,1796210965,1796211099.0,변경: Dec 2 20:29:06 admin@vty6: 설정 세션 커밋,1,B-LF-1
+46824,1796210989,1796211103.0,변경: Dec 2 20:29:07 admin@vty4: 설정 세션 커밋,1,B-LF-2
+46967,1796211011,1796211103.0,변경: Dec 2 20:29:06 admin@vty4: 설정 세션 커밋,1,B-BL-1
+47006,1796211034,1796211336.0,변경: Dec 2 20:29:21 admin@vty4: 설정 세션 커밋,1,B-BL-2
+47022,1796211063,1796212203.0,MFO 백업 실패 장비 1대 (10분 뒤 재시도도 실패),2,MFO
+47023,1796211073,1796211104.0,변경: Dec 2 20:29:22 admin@vty3: 설정 세션 커밋,1,B-LF-3
+49432,1796213832,1796247921.0,"보호 동작: BPDU guard 로 서버 포트 차단 (2026-12-02T21:16:54.648585+09:00 MGMT-SRV-B MFO-TEST %STP-2-BLOCK_BPDUGUARD: [MFO 시험] Received BPDU on port Ethernet6 with BPDU Guard enabled. Disabling port. (B-LF-1 가정, 실제 장비 아님))",3,MGMT-SRV-CENTRAL
+54723,1796218670,1796250770.0,Underlay: OSPF FULL 이웃 3개 (기준 4개보다 적음),3,A-NEW-SP-1
+54749,1796218707,1796250746.0,Underlay: OSPF FULL 이웃 3개 (기준 4개보다 적음),3,A-OLD-SP-1
+54750,1796218707,1796250746.0,Underlay: PIM 이웃 3개 (기준 4개보다 적음),3,A-OLD-SP-1
+54761,1796218730,1796250770.0,Underlay: PIM 이웃 3개 (기준 4개보다 적음),3,A-NEW-SP-1
+54767,1796218756,1796219095.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-SSP-1
+54858,1796218919,1796219399.0,Cisco Nexus 9000: No SNMP data collection,2,A-SSP-2
+55248,1796219381,1796250790.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-SSP-2
+55335,1796219391,1796219818.0,Cisco Nexus 9000: A-SSP-2 has been restarted or reinitialized (uptime < 10m),2,A-SSP-2
+55346,1796219392,1796220243.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-SSP-2
+55398,1796219403,1796219463.0,Cisco Nexus 9000: Processor: High memory utilization ( >90% for 5m),3,A-SSP-2
+55441,1796219464,1796250729.0,Underlay: PIM 이웃 0개 (기준 2개보다 적음),3,A-SSP-2
+56239,1796219984,1796250864.0,준수: 저장 안 한 설정 164줄 (30분 넘음),2,A-SSP-2
+57473,1796221523,1796251557.0,MFO drift detected,4,MFO
+66066,1796229572,1796232296.0,MFO 백업 실패 장비 2대 (10분 뒤 재시도도 실패),2,MFO
+67992,1796231358,1796231656.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-SSP-1
+71135,1796235367,1796235622.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+78932,1796243122,1796243182.0,Overlay: NVE 피어 0개 (기준 1개보다 적음),3,A-OLD-LF-2
+81174,1796245354,1796245822.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+86265,1796250299,1796250599.0,Cisco Nexus 9000: No SNMP data collection,2,A-SSP-2
+86347,1796250599,1796251078.0,Cisco Nexus 9000: A-SSP-2 has been restarted or reinitialized (uptime < 10m),2,A-SSP-2
+86813,1796251007,1796253899.0,MFO 백업 실패 장비 1대 (10분 뒤 재시도도 실패),2,MFO
+92875,1796257428,1796257728.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+93332,1796257777,1796258055.0,변경: Dec 3 09:26:13 admin@console0: 저장 (copy running-config startup-config),1,A-SSP-2
+93442,1796258031,1796258331.0,변경: Dec 3 09:25:13 admin@console0: 저장 (copy running-config startup-config),1,A-SSP-1
+94056,1796258666,1796258966.0,변경: Dec 3 09:41:23 admin@vty4: 설정 (console),1,B-LF-1
+94513,1796258989,1796259889.0,변경: Dec 3 09:49:19 admin@vty4: 설정 세션 커밋,1,B-LF-2
+94554,1796259046,1796260547.0,변경: Dec 3 09:50:44 admin@console0: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+94580,1796259070,1796259998.0,변경: Dec 3 09:50:49 admin@console0: 저장 (copy running-config startup-config),1,A-OLD-LF-1
+94871,1796259231,1796259826.0,MFO drift detected,4,MFO
+94872,1796259277,1796259577.0,변경: Dec 3 09:51:08 admin@console0: 저장 (copy running-config startup-config),1,A-OLD-SP-1
+95184,1796259566,1796259867.0,변경: Dec 3 09:59:15 admin@vty4: 설정 세션 커밋,1,B-LF-1
+95194,1796259598,1796260498.0,변경: Dec 3 09:51:10 admin@console0: 저장 (copy running-config startup-config),1,A-NEW-SP-1
+95202,1796259612,1796259912.0,변경: Dec 3 09:59:33 admin@vty4: 설정 세션 커밋,1,B-BL-1
+95203,1796259635,1796259935.0,변경: Dec 3 09:59:33 admin@vty4: 설정 세션 커밋,1,B-BL-2
+95254,1796259674,1796259975.0,변경: Dec 3 09:59:33 admin@vty3: 설정 세션 커밋,1,B-LF-3
+95821,1796259987,1796260128.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+98927,1796263500,1796263728.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+100412,1796265363,1796265528.0,Cisco Nexus 9000: #48: High CPU utilization (over 90% for 5m),2,A-OLD-SP-1
+101304,1796266628,1796266766.0,MFO drift detected,4,MFO
+101356,1796267931,1796268234.0,변경: Dec 3 12:17:54 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-1
+101357,1796267953,1796268255.0,변경: Dec 3 12:18:26 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-2
+101383,1796267999,1796268275.0,변경: Dec 3 12:18:49 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-SP-1
+101384,1796268001,1796268297.0,변경: Dec 3 12:19:09 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-SP-1
+101410,1796268070,1796268369.0,변경: Dec 3 12:19:52 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-1
+101411,1796268093,1796268392.0,변경: Dec 3 12:20:11 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-2
+101416,1796268323,1796268622.0,변경: Dec 3 12:20:36 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-LF-1
+101417,1796268346,1796268653.0,변경: Dec 3 12:20:57 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+101662,1796272067,1796272793.0,MFO drift detected,4,MFO
+101670,1796272135,1796281255.0,Cisco Nexus 9000: Interface Ethernet1/6(TEST-L2EXT-HOST): Link down,3,A-EVPN-LF-1
+101746,1796273412,1796273712.0,변경: Dec 3 13:47:30 admin@con0: 설정 (console),1,B-BL-1
+101778,1796274374,1796274674.0,변경: Dec 3 14:02:26 admin@con0: 설정 (console),1,B-LF-3
+101779,1796274462,1796274766.0,변경: Dec 3 14:04:58 admin@console0: interface Ethernet1/2 ; no shutdown,1,A-EVPN-LF-1
+101782,1796274912,1796275212.0,변경: Dec 3 14:14:22 admin@con0: 설정 (console),1,B-BL-1
+101783,1796274912,1796278812.0,준수: 저장 안 한 설정 2줄 (30분 넘음),2,B-BL-1
+101784,1796275107,1796275706.0,변경: Dec 3 14:16:28 admin@10.255.0.10@ssh.7250: route-map RM-EVPN-OUT permit 40 ; match evpn route-type 1,1,B-BGW-1
+101786,1796275285,1796275826.0,Overlay: NVE 피어 4개 (기준 5개보다 적음),3,B-LF-1
+101787,1796275294,1796275775.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-2
+101788,1796275308,1796275789.0,Overlay: NVE 피어 4개 (기준 5개보다 적음),3,B-LF-2
+101789,1796275331,1796275812.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-1
+101790,1796275333,1796275814.0,Overlay: NVE 피어 4개 (기준 5개보다 적음),3,B-LF-3
+101791,1796275337,1796275816.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,B-BGW-1
+101799,1796275875,1796283675.0,준수: 저장 안 한 설정 1줄 (30분 넘음),2,B-LF-3
+101800,1796276007,1796276307.0,변경: Dec 3 14:30:10 admin@10.255.0.10@ssh.17855: route-map RM-EVPN-OUT permit 40 ; match evpn route-type 1,1,B-BGW-1
+101801,1796276264,1796281364.0,준수: 저장 안 한 설정 1줄 (30분 넘음),2,A-EVPN-LF-1
+101803,1796277117,1796277415.0,변경: Dec 3 14:48:15 admin@10.255.0.10@ssh.15446: evpn multisite border-gateway 1 ; no dci-advertise-pip,1,A-BGW-1
+101804,1796277224,1796277507.0,변경: Dec 3 14:51:17 admin@10.255.0.10@ssh.31709: evpn multisite border-gateway 2 ; no dci-advertise-pip,1,B-BGW-1
+101805,1796277226,1796282774.0,MFO drift detected,4,MFO
+101808,1796277507,1796282008.0,준수: 저장 안 한 설정 5줄 (30분 넘음),2,B-BGW-1
+101809,1796278062,1796278362.0,변경: Dec 3 15:05:13 admin@10.255.0.10@ssh.8683: interface nve1 ; member vni 10330,1,A-EVPN-LF-1
+101810,1796278085,1796278385.0,변경: Dec 3 15:05:06 admin@10.255.0.10@ssh.31921: interface nve1 ; member vni 10330,1,A-EVPN-LF-2
+101811,1796278153,1796278693.0,Overlay: NVE 피어 3개 (기준 5개보다 적음),3,B-LF-3
+101812,1796278166,1796278706.0,Overlay: NVE 피어 3개 (기준 5개보다 적음),3,B-LF-1
+101813,1796278174,1796278714.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-2
+101814,1796278205,1796278728.0,Overlay: NVE 피어 3개 (기준 5개보다 적음),3,B-LF-2
+101830,1796278213,1796278692.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-1
+101850,1796278683,1796279587.0,변경: Dec 3 15:17:17 admin@10.255.0.10@ssh.2442: 저장 (copy running-config startup-config),1,A-EVPN-LF-2
+101931,1796278812,1796279112.0,변경: Dec 3 15:19:17 admin@con0: 설정 (console),1,B-BL-1
+101933,1796278835,1796279135.0,변경: Dec 3 15:19:24 admin@con0: 설정 (console),1,B-BL-2
+101934,1796278846,1796279446.0,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,3,A-EVPN-LF-1
+101935,1796278849,1796279449.0,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+101936,1796278852,1796279452.0,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+101937,1796278853,1796279453.0,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+101938,1796278868,1796279228.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-EVPN-LF-2
+101939,1796278891,1796279611.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,A-EVPN-LF-1
+101940,1796278891,1796279431.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-EVPN-LF-1
+101941,1796278915,1796281914.0,준수: 저장 안 한 설정 1줄 (30분 넘음),2,A-BGW-1
+101942,1796278928,1796279408.0,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),3,A-EVPN-SP-1
+101958,1796278986,1796279406.0,BGP peer 172.16.1.42 (AS 65001) is not established,4,A-EVPN-SP-1
+101960,1796279114,1796279294.0,Cisco Nexus 9000: No SNMP data collection,2,A-EVPN-LF-2
+102056,1796279297,1796279468.0,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,3,A-EVPN-LF-2
+102049,1796279298,1796279773.0,Cisco Nexus 9000: A-EVPN-LF-2 has been restarted or reinitialized (uptime < 10m),2,A-EVPN-LF-2
+102057,1796279298,1796279590.0,Cisco Nexus 9000: Interface loopback1(VTEP-VPC-SHARED): Link down,3,A-EVPN-LF-2
+102058,1796279298,1796279411.0,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,3,A-EVPN-LF-2
+102116,1796279348,1796279408.0,BGP peer 172.16.1.25 (AS 65001) is not established,4,A-EVPN-LF-2
+102156,1796279402,1796279454.0,Overlay: NVE 피어 0개 (기준 3개보다 적음),3,A-EVPN-LF-2
+102157,1796279402,1796279454.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-EVPN-LF-2
+102242,1796280465,1796281965.0,변경: Dec 3 15:46:24 admin@10.255.0.10@ssh.17849: hardware access-list tcam region arp-ether 256 double-wide,1,A-EVPN-LF-1
+102318,1796280668,1796281328.0,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,3,A-EVPN-LF-2
+102319,1796280674,1796281274.0,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,3,A-EVPN-LF-2
+102320,1796280727,1796281087.0,Cisco Nexus 9000: Unavailable by ICMP ping,4,A-EVPN-LF-1
+102321,1796280731,1796281331.0,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,3,A-EVPN-LF-2
+102322,1796280735,1796281275.0,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,3,A-EVPN-LF-2
+102338,1796280774,1796281493.0,Overlay: NVE 피어 2개 (기준 3개보다 적음),3,A-EVPN-LF-2
+102339,1796280774,1796281313.0,Underlay: OSPF FULL 이웃 1개 (기준 2개보다 적음),3,A-EVPN-LF-2
+102340,1796280787,1796281328.0,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),3,A-EVPN-SP-1
+102341,1796280846,1796281326.0,BGP peer 172.16.1.41 (AS 65001) is not established,4,A-EVPN-SP-1
+102342,1796280991,1796281111.0,Cisco Nexus 9000: No SNMP data collection,2,A-EVPN-LF-1
+102343,1796281072,1796281309.0,Cisco Nexus 9000: Interface port-channel500(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+102358,1796281082,1796281306.0,Cisco Nexus 9000: Interface Vlan3901(VPC-BACKUP-UNDERLAY): Link down,3,A-EVPN-LF-1
+102359,1796281082,1796281488.0,Cisco Nexus 9000: Interface loopback1(VTEP-VPC-SHARED): Link down,3,A-EVPN-LF-1
+102412,1796281083,1796281650.0,Cisco Nexus 9000: A-EVPN-LF-1 has been restarted or reinitialized (uptime < 10m),2,A-EVPN-LF-1
+102486,1796281147,1796281327.0,BGP peer 172.16.1.25 (AS 65001) is not established,4,A-EVPN-LF-1
+102499,1796281247,1796281290.0,Overlay: NVE 피어 0개 (기준 3개보다 적음),3,A-EVPN-LF-1
+102500,1796281247,1796281290.0,Underlay: OSPF FULL 이웃 0개 (기준 2개보다 적음),3,A-EVPN-LF-1
+102503,1796281250,1796281310.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-A-EVPN-SP-1): Link down,3,A-EVPN-LF-1
+102505,1796281251,1796281311.0,Cisco Nexus 9000: Interface Ethernet1/2(): Link down,3,A-EVPN-LF-1
+102508,1796281252,1796281312.0,Cisco Nexus 9000: Interface Ethernet1/3(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+102512,1796281253,1796281313.0,Cisco Nexus 9000: Interface Ethernet1/4(VPC-PEER-LINK): Link down,3,A-EVPN-LF-1
+102514,1796281254,1796281314.0,Cisco Nexus 9000: Interface Ethernet1/5(TEST-INTERLINK-HOST): Link down,3,A-EVPN-LF-1
+102520,1796281256,1796281316.0,Cisco Nexus 9000: Interface Ethernet1/7(VPC-KEEPALIVE TO-A-EVPN-LF-2): Link down,3,A-EVPN-LF-1
+102672,1796281385,1796281987.0,변경: Dec 3 16:02:51 admin@10.255.0.10@ssh.17946: interface nve1 ; member vni 10330 ; suppress-arp,1,A-EVPN-LF-2
+102693,1796281914,1796282217.0,변경: Dec 3 16:11:46 admin@10.255.0.10@ssh.32720: 저장 (copy running-config startup-config),1,A-BGW-1
+102697,1796282008,1796282307.0,변경: Dec 3 16:11:59 admin@10.255.0.10@ssh.19032: 저장 (copy running-config startup-config),1,B-BGW-1
+102714,1796282148,1796282447.0,변경: Dec 3 12:20:57 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+102720,1796283207,1796283511.0,변경: Dec 3 16:31:49 admin@console0: ip prefix-list EVPN-SITE-B seq 20 permit 0.0.0.0/0,1,B-BGW-1
+102721,1796283277,1796283575.0,변경: Dec 3 12:18:49 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-SP-1
+102850,1796284699,1796284908.0,MFO drift detected,4,MFO
+102851,1796284708,1796284992.0,준수: 저장 안 한 설정 1줄 (30분 넘음),2,B-BGW-1
+102878,1796284992,1796285007.0,변경: Dec 3 17:00:24 admin@10.255.0.10@ssh.20924: 저장 (copy running-config startup-config),1,B-BGW-1
+103041,1796287731,1796288031.0,변경: Dec 3 12:17:54 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-1
+103108,1796288354,1796288653.0,변경: Dec 3 12:18:26 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-2
+103355,1796291771,1796292075.0,변경: Dec 3 12:19:52 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-1
+103587,1796296911,1796297031.0,ASA failover: active unit changed,4,EXT-B-FW-1
+103588,1796296971,1796296973.0,ASA failover: no standby unit,4,EXT-B-FW-1
+103591,1796297091,1796297151.0,ASA failover: active unit changed,4,EXT-B-FW-1
+103593,1796297571,1796297631.0,ASA failover: active unit changed,4,EXT-B-FW-1
+103594,1796297571,1796297573.0,ASA failover: no standby unit,4,EXT-B-FW-1
+103597,1796297752,1796297811.0,ASA failover: active unit changed,4,EXT-B-FW-1
+103599,1796298380,1796299320.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-1
+103600,1796298463,1796298643.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,3,B-SP-1
+103601,1796298536,1796299136.0,변경: Dec 3 20:47:09 admin@10.255.0.10@ssh.17841: interface Ethernet1/1 ; shutdown,1,B-SP-1
+103602,1796298539,1796299320.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-2
+103603,1796298580,1796298640.0,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),3,B-SP-1
+103914,1796310946,1796311259.0,변경: Dec 3 12:20:57 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-LF-2
+104126,1796322578,1796322876.0,변경: Dec 3 12:18:49 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-SP-1
+104193,1796325395,1796325693.0,변경: Dec 3 12:20:11 admin@nginx: 저장 (copy running-config startup-config),1,A-OLD-LF-2
+104513,1796331900,1796332196.0,변경: Dec 3 12:19:09 admin@nginx: 저장 (copy running-config startup-config),1,A-NEW-SP-1
+104615,1796333929,1796334231.0,변경: Dec 3 12:17:54 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-1
+104927,1796345654,1796345954.0,변경: Dec 3 12:18:26 admin@nginx: 저장 (copy running-config startup-config),1,A-SSP-2
+105009,1796347491,1796347551.0,ASA failover: active unit changed,4,EXT-B-FW-1
+105010,1796347491,1796347493.0,ASA failover: no standby unit,4,EXT-B-FW-1
+105063,1796348780,1796349220.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-1
+105064,1796348939,1796349205.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-2
+105067,1796349643,1796349703.0,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,3,B-SP-1
+105069,1796349836,1796350137.0,변경: Dec 4 11:01:16 admin@nginx: interface Ethernet1/1 ; no shutdown,1,B-SP-1
+105146,1796351169,1796351289.0,Arista: Unavailable by ICMP ping,4,B-LF-3
+105656,1796367188,1796367487.0,변경: Dec 4 15:49:47 admin@10.255.0.10@pts/7: interface Ethernet1/5 ; switchport access vlan 310,1,A-EVPN-LF-2
+106089,1796383189,1796383489.0,변경: Dec 4 20:15:47 admin@con0: 설정 (console),1,B-LF-2
+106221,1796389163,1796389343.0,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,3,DCI-R1
+106222,1796389163,1796389343.0,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,3,DCI-R1
+106223,1796389196,1796389376.0,BGP peer 172.19.0.0 (AS 65001) is not established,4,DCI-R1
+106224,1796389196,1796389376.0,BGP peer 172.19.0.4 (AS 65002) is not established,4,DCI-R1
+106240,1796389314,1796389374.0,BGP peer 172.19.0.1 (AS 65100) is not established,4,A-BGW-1
+107653,1796433606,1796452206.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+107654,1796433607,1796452207.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+107655,1796433745,1796452225.0,Underlay: OSPF FULL 이웃 1개 (기준 3개보다 적음),3,B-LF-1
+107656,1796433759,1796452180.0,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),3,B-SP-1
+107657,1796433782,1796452203.0,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),3,B-SP-2
+107658,1796433866,1796434166.0,변경: Dec 5 10:21:47 admin@con0: 설정 (console),1,B-LF-1
+107740,1796435666,1796445566.0,준수: 저장 안 한 설정 2줄 (30분 넘음),2,B-LF-1
+107741,1796436493,1796436853.0,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,3,DCI-R2
+107742,1796436493,1796436853.0,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,3,DCI-R2
+107743,1796436537,1796436837.0,BGP peer 172.19.0.2 (AS 65001) is not established,4,DCI-R2
+107744,1796436537,1796436837.0,BGP peer 172.19.0.6 (AS 65002) is not established,4,DCI-R2
+107745,1796436714,1796436834.0,BGP peer 172.19.0.3 (AS 65100) is not established,4,A-BGW-1
+107746,1796436759,1796436819.0,BGP peer 172.19.0.7 (AS 65100) is not established,4,B-BGW-1
+107863,1796444981,1796445162.0,MFO drift detected,4,MFO
+107871,1796445266,1796445566.0,변경: Dec 5 13:34:01 admin@vty4: 설정 (console),1,B-LF-1
+107872,1796445295,1796445463.0,MFO drift detected,4,MFO
+107992,1796452166,1796452466.0,변경: Dec 5 15:29:20 admin@con0: 설정 (console),1,B-LF-1
+107999,1796453666,1796525373.0,준수: 저장 안 한 설정 2줄 (30분 넘음),2,B-LF-1
+109876,1796525373,1796525666.0,변경: Dec 6 11:49:12 admin@con0: 설정 (console),1,B-LF-1
+109878,1796525406,1796525526.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+109879,1796525407,1796525527.0,Arista: Interface Ethernet2(TO-B-SP-2): Link down,3,B-LF-1
+109880,1796525486,1796525545.0,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),3,B-LF-1
+109885,1796526171,1796526351.0,ASA failover: active unit changed,4,EXT-B-FW-1
+109886,1796526231,1796526233.0,ASA failover: no standby unit,4,EXT-B-FW-1
+109989,1796527166,1796527466.0,변경: Dec 6 12:15:00 admin@con0: 설정 (console),1,B-LF-1
+109991,1796527466,1796606366.0,준수: 저장 안 한 설정 2줄 (30분 넘음),2,B-LF-1
+110142,1796528780,1796533640.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-1
+110143,1796528939,1796533630.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-2
+110144,1796529651,1796529711.0,ASA failover: active unit changed,4,EXT-B-FW-1
+110145,1796529651,1796529653.0,ASA failover: no standby unit,4,EXT-B-FW-1
+112994,1796606190,1796606416.0,MFO drift detected,4,MFO
+113033,1796606676,1796606940.0,MFO drift detected,4,MFO
+113136,1796607133,1796607321.0,MFO drift detected,4,MFO
+113152,1796607175,1796607475.0,Cisco Nexus 9000: Interface Ethernet1/6(TEST-L2EXT-HOST): Link down,3,A-EVPN-LF-1
+113307,1796607528,1796607560.0,MFO drift detected,4,MFO
+113348,1796607755,1796607874.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-2
+113414,1796607780,1796607825.0,Overlay: NVE 피어 2개 (기준 4개보다 적음),3,A-BGW-1
+113415,1796607792,1796607852.0,Overlay: NVE 피어 3개 (기준 4개보다 적음),3,B-BL-1
+114297,1796621751,1796621811.0,ASA failover: active unit changed,4,EXT-B-FW-1
+114299,1796622231,1796622291.0,ASA failover: active unit changed,4,EXT-B-FW-1
+114300,1796622231,1796622233.0,ASA failover: no standby unit,4,EXT-B-FW-1
+114303,1796622591,1796622651.0,ASA failover: active unit changed,4,EXT-B-FW-1
+114366,1796623791,1796623851.0,ASA failover: active unit changed,4,EXT-B-FW-1
+114367,1796623791,1796623793.0,ASA failover: no standby unit,4,EXT-B-FW-1
+114451,1796624391,1796624451.0,ASA failover: active unit changed,4,EXT-B-FW-1
+114603,1796625980,1796647580.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-1
+114604,1796626139,1796647739.0,Cisco ASAv: Chassis has been replaced (new serial number received),1,EXT-B-FW-2
+129711,1796996676,1796996976.0,MFO drift detected,4,MFO
+129712,1796996689,1796996989.0,변경: Dec 11 22:44:10 admin@UnknownTty: 설정 (console),1,B-LF-2
+129765,1796997505,1796998105.0,Overlay: NVE 피어 3개 (기준 5개보다 적음),3,B-LF-1
+129766,1796997528,1796998190.0,Overlay: NVE 피어 3개 (기준 5개보다 적음),3,B-LF-2
+129767,1796997589,1796997889.0,변경: Dec 11 22:56:16 admin@UnknownTty: 설정 (console),1,B-LF-2
+129768,1796997786,1796997906.0,Arista: Interface Ethernet1(TO-B-SP-1): Link down,3,B-LF-1
+129769,1796997869,1796998466.0,변경: Dec 11 23:04:26 admin@UnknownTty: 설정 (console),1,B-LF-1
+129783,1796998556,1796998735.0,MFO drift detected,4,MFO
+129820,1796998842,1796999141.0,MFO drift detected,4,MFO
+132343,1797057185,1797057468.0,준수: 관리 기본 설정 누락 (),3,A-EVPN-LF-1
+132645,1797072033,1797072357.0,MFO drift detected,4,MFO
+132662,1797072589,1797072889.0,변경: Dec 12 19:49:47 admin@command-api: 설정 (console),1,B-LF-2
+132663,1797072615,1797073448.0,MFO drift detected,4,MFO

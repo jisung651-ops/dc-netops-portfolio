@@ -1,0 +1,50 @@
+{#- =====================================================================
+    Arista 관리 기본 설정 (Day-1) — 모든 Arista 공통, MFO가 넣음
+    전제 (Day-0, 사이트 구축 담당): hostname, vrf instance MGMT, Management1 관리 IP·기본 경로,
+          admin 계정, management ssh → vrf MGMT → no shutdown.
+          → 이 템플릿은 접속 경로(Management1·기본 경로·admin·SSH)를 절대 건드리지 않는다.
+          단, SSH 접속 허용 주소는 제한한다 (12/01, TC-08-5 비인가 접근 차단): 사이트 서버·중앙 서버만.
+          잘못되면 PNET 콘솔로 'management ssh / no ip access-group ACL-MGMT-SSH vrf MGMT in' 복구
+    문법 기준: EOS 4.2x ~ 4.3x 공통 (실습 이미지 버전 확인 후 검증)
+    변수: device, m{site_server, central, ntp, community, password, accounts}
+    ===================================================================== -#}
+! ==== MFO 관리 기본 설정: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, EOS) ====
+clock timezone Asia/Seoul
+! LLDP 는 EOS 기본 켜짐 ('lldp run' 은 설정에 저장되지 않아 매번 "변경"으로 잡히므로 넣지 않음, 11/30)
+! ---- 계정: MFO 쓰기 / Zabbix 읽기 전용 ----
+username {{ m.accounts.mfo }} privilege 15 role network-admin secret {{ m.password }}
+username {{ m.accounts.zabbix }} privilege 1 role network-operator secret {{ m.password }}
+! ---- eAPI (관리 VRF) ----
+management api http-commands
+   no shutdown
+   vrf MGMT
+      no shutdown
+! ---- eAPI(443) 접속 허용: 사이트 서버(MFO · Zabbix 스크립트)·중앙 서버만 (12/03) ----
+! vEOS 는 http-commands 안 'ip access-group' 을 받아만 두고 거르지 않음(12/03 B-LF-2 시험) → 관리 VRF 제어 평면 ACL 로 443 만 거름
+! 잘못되면 PNET 콘솔로 'system control-plane / no ip access-group ACL-MGMT-API vrf MGMT in' 복구
+ip access-list ACL-MGMT-API
+   10 permit tcp host {{ m.site_server }} any eq https
+   20 permit tcp host {{ m.central }} any eq https
+   30 deny tcp any any eq https
+   100 permit ip any any
+system control-plane
+   ip access-group ACL-MGMT-API vrf MGMT in
+! ---- SNMP: 사이트 서버·중앙 서버만 허용, 트랩은 사이트 서버(Zabbix proxy)로 ----
+ip access-list standard ACL-SNMP
+   10 permit host {{ m.site_server }}
+   20 permit host {{ m.central }}
+snmp-server vrf MGMT
+snmp-server community {{ m.community }} ro ACL-SNMP
+snmp-server host {{ m.site_server }} vrf MGMT version 2c {{ m.community }}
+snmp-server enable traps
+! ---- SSH 접속 허용: 사이트 서버(MFO·ZTP 확인)·중앙 서버(사람이 거쳐 들어오는 곳)만 (12/01) ----
+ip access-list standard ACL-MGMT-SSH
+   10 permit host {{ m.site_server }}
+   20 permit host {{ m.central }}
+management ssh
+   ip access-group ACL-MGMT-SSH vrf MGMT in
+! ---- syslog: 사이트 서버 + 중앙 서버 ----
+logging vrf MGMT host {{ m.site_server }}
+logging vrf MGMT host {{ m.central }}
+! ---- NTP: 자기 존 관리 라우터 ----
+ntp server vrf MGMT {{ m.ntp }}

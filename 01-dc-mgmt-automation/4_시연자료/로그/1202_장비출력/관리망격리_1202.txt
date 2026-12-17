@@ -1,0 +1,120 @@
+# 관리망 격리 확인 — [5.1 RFP-01·04·05] 보충 (12/02 15:11 ~ 15:37)
+# 읽기 명령과 ping 만 사용, 장비·서버 변경 없음.
+# 같은 시간에 다른 팀원이 시험 중이었음 (서비스 경로가 바뀌었을 수 있음). 아래 판정은 "경로 자체가 없음" 기준이라 영향 적음.
+# Arista ping 은 eAPI(enable), Nexus 표시는 NX-API ins_api, Nexus ping 은 SSH.
+
+########## 1. 관리 서버 3대 — IP 전달 꺼짐, 서비스 대역 경로 없음 (15:11:55 ~ 15:12:00)
+
+=== MGMT-SRV-CENTRAL (10.99.34.111 / 10.255.0.10)
+## sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+## ip -4 route
+default via 203.0.113.254 dev ens35 proto static
+10.99.34.0/24 dev ens34 proto kernel scope link src 10.99.34.111
+10.99.99.254 via 10.99.34.254 dev ens34 proto static
+10.255.0.0/24 dev ens38 proto kernel scope link src 10.255.0.10
+10.255.0.0/16 via 10.255.0.1 dev ens38 proto static
+203.0.113.0/24 dev ens35 proto kernel scope link src 203.0.113.126
+192.168.0.0/24 via 10.99.34.254 dev ens34 proto static
+## 서비스 대역 경로 (10.1~10.3, 172.16, 172.17)
+(없음)
+
+=== MGMT-SRV-A (10.99.34.112 / 10.255.1.10)
+## sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+## ip -4 route
+default via 203.0.113.254 dev ens35 proto static
+10.99.34.0/24 dev ens34 proto kernel scope link src 10.99.34.112
+10.99.99.254 via 10.99.34.254 dev ens34 proto static
+10.255.0.0/16 via 10.255.1.1 dev ens38 proto static
+10.255.1.0/24 dev ens38 proto kernel scope link src 10.255.1.10
+203.0.113.0/24 dev ens35 proto kernel scope link src 203.0.113.127
+192.168.0.0/24 via 10.99.34.254 dev ens34 proto static
+## 서비스 대역 경로 (10.1~10.3, 172.16, 172.17)
+(없음)
+
+=== MGMT-SRV-B (10.99.34.113 / 10.255.2.10)
+## sysctl net.ipv4.ip_forward
+net.ipv4.ip_forward = 0
+## ip -4 route
+default via 203.0.113.254 dev ens35 proto static
+10.99.34.0/24 dev ens34 proto kernel scope link src 10.99.34.113
+10.99.99.254 via 10.99.34.254 dev ens34 proto static
+10.255.0.0/16 via 10.255.2.1 dev ens38 proto static
+10.255.2.0/24 dev ens38 proto kernel scope link src 10.255.2.10
+203.0.113.0/24 dev ens35 proto kernel scope link src 203.0.113.128
+192.168.0.0/24 via 10.99.34.254 dev ens34 proto static
+## 서비스 대역 경로 (10.1~10.3, 172.16, 172.17)
+(없음)
+
+########## 2. B-LF-1 (Arista, 10.255.2.41) — 서비스 VRF 에서 관리망으로 (경로 15:13, ping 15:37:28)
+# (경로 표 머리의 Codes 설명 줄은 생략)
+
+## B-LF-1# show ip route 10.255.2.10            (기본 VRF)
+VRF: default
+Gateway of last resort is not set
+(10.255.2.10 경로 없음)
+
+## B-LF-1# show ip route vrf TN-WEB 10.255.2.10
+VRF: TN-WEB
+Gateway of last resort:
+ B I      0.0.0.0/0 [200/0] via VTEP 172.17.2.51 VNI 50201 router-mac 50:ae:c6:c3:c5:e1 local-interface Vxlan1
+                            via VTEP 172.17.2.52 VNI 50201 router-mac 50:f3:c3:c5:a9:88 local-interface Vxlan1
+(10.255 경로 없음. 기본 경로는 보더(외부망) 쪽 → 그래서 ping 으로 도달 여부 확인)
+
+## B-LF-1# show ip route vrf TN-INTERLINK 10.255.0.10
+VRF: TN-INTERLINK
+Gateway of last resort is not set
+(경로 없음)
+
+## B-LF-1# show ip route vrf MGMT 10.255.0.10    (비교: 관리 VRF)
+VRF: MGMT
+Gateway of last resort:
+ S        0.0.0.0/0 [1/0] via 10.255.2.1, Management1
+
+## B-LF-1# ping vrf TN-WEB 10.255.2.10 repeat 3 timeout 1
+PING 10.255.2.10 (10.255.2.10) 72(100) bytes of data.
+--- 10.255.2.10 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 21ms
+
+## B-LF-1# ping vrf TN-WEB 10.255.0.10 repeat 3 timeout 1
+PING 10.255.0.10 (10.255.0.10) 72(100) bytes of data.
+--- 10.255.0.10 ping statistics ---
+3 packets transmitted, 0 received, 100% packet loss, time 20ms
+
+## B-LF-1# ping vrf TN-INTERLINK 10.255.0.10 repeat 3 timeout 1
+connect: Network is unreachable
+
+## B-LF-1# ping vrf TN-INTERLINK 10.255.2.10 repeat 3 timeout 1
+connect: Network is unreachable
+
+########## 3. A-EVPN-LF-1 (Nexus, 10.255.1.41) — 서비스 VRF 에서 관리망으로 (15:13 ~ 15:37:43)
+
+## A-EVPN-LF-1# show ip route 10.255.0.10          (기본 VRF)
+IP Route Table for VRF "default"
+Route not found
+
+## A-EVPN-LF-1# show ip route 10.255.0.10 vrf TN-INTERLINK
+IP Route Table for VRF "TN-INTERLINK"
+Route not found
+
+## A-EVPN-LF-1# show ip route 10.255.0.10 vrf management   (비교: 관리 VRF)
+IP Route Table for VRF "management"
+0.0.0.0/0, ubest/mbest: 1/0
+    *via 10.255.1.1, [1/0], 17:36:05, static
+
+## A-EVPN-LF-1# ping 10.255.0.10 vrf TN-INTERLINK count 3 timeout 1
+PING 10.255.0.10 (10.255.0.10): 56 data bytes
+ping: sendto 10.255.0.10 64 chars, No route to host
+Request 0 timed out
+ping: sendto 10.255.0.10 64 chars, No route to host
+Request 1 timed out
+ping: sendto 10.255.0.10 64 chars, No route to host
+Request 2 timed out
+--- 10.255.0.10 ping statistics ---
+3 packets transmitted, 0 packets received, 100.00% packet loss
+
+########## 판정
+관리 서버 3대: IP 전달 0, 서비스 대역 경로 없음 → 서버를 거쳐 서비스망↔관리망이 이어지지 않음.
+리프 2대(Arista·Nexus): 기본 VRF·서비스 VRF 에 관리망 경로 없음, 서비스 VRF 에서 관리 서버로 ping 0/3.
+관리망 경로는 관리 VRF(MGMT / management)에만 있음. → 통과

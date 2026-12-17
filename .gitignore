@@ -1,0 +1,7 @@
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+# 영상은 릴리스에, 학습된 모델은 코드로 다시 만듦
+*.mp4
+*.joblib

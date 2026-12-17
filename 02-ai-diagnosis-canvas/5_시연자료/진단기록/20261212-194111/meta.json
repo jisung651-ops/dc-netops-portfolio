@@ -1,0 +1,170 @@
+{
+ "id": "20261212-194111",
+ "title": "[높음] MFO — MFO drift detected",
+ "created": "2026-12-12 19:41:11",
+ "user": "admin",
+ "model": "",
+ "eventid": "132645",
+ "auto": false,
+ "state": "done",
+ "session_id": "614f1df2-45c0-4be8-9ecf-518169935620",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-12 19:41:11",
+   "user": "admin",
+   "tools": 12,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.2,
+    "seven_day": 0.35
+   },
+   "limits_start": {
+    "five_hour": 0.19,
+    "seven_day": 0.35
+   },
+   "duration_ms": 20309,
+   "num_turns": 13,
+   "cost": 0.0847291,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 13241,
+    "cache_read_input_tokens": 26991,
+    "output_tokens": 2905
+   },
+   "is_error": false,
+   "finished": "2026-12-12 19:41:35"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-12 19:43:47",
+   "user": "system",
+   "tools": 6,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.21,
+    "seven_day": 0.36
+   },
+   "limits_start": {
+    "five_hour": 0.2,
+    "seven_day": 0.36
+   },
+   "duration_ms": 12800,
+   "num_turns": 7,
+   "cost": 0.128083,
+   "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 4986,
+    "cache_read_input_tokens": 62199,
+    "output_tokens": 1717
+   },
+   "is_error": false,
+   "finished": "2026-12-12 19:44:04"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-12 19:45:58",
+   "user": "system",
+   "tools": 4,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.21,
+    "seven_day": 0.36
+   },
+   "limits_start": {
+    "five_hour": 0.21,
+    "seven_day": 0.36
+   },
+   "duration_ms": 7544,
+   "num_turns": 5,
+   "cost": 0.15086890000000003,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 1767,
+    "cache_read_input_tokens": 56519,
+    "output_tokens": 1005
+   },
+   "is_error": false,
+   "finished": "2026-12-12 19:46:09"
+  }
+ ],
+ "proposals": {
+  "toolu_01VuYUujwpYb3YdtaT1Ntpww": {
+   "action": "deploy",
+   "title": "B-LF-2 VLAN 230(CUST-WEB) 복구 배포",
+   "reason": "정책(1f0a654)에는 있으나 B-LF-2 에서 vlan 230 및 vxlan vlan 230 vni 10230 누락. 미리보기상 추가 3줄뿐이며 다른 장비 영향 없음.",
+   "target_commit": "",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_01VuYUujwpYb3YdtaT1Ntpww",
+   "plan": {
+    "what": "정책대로 빠진 설정 넣기 (02_tenants_deploy)",
+    "devices": [
+     {
+      "device": "B-LF-2",
+      "site": "B",
+      "adds": 3,
+      "backup_at": "12/12 19:40",
+      "lines": [
+       "+ vlan 230",
+       "+   name CUST-WEB",
+       "+   vxlan vlan 230 vni 10230"
+      ]
+     }
+    ]
+   },
+   "state": "applied",
+   "log": [
+    "19:41:42 admin 장비 미리보기 요청 (Ansible --check, 장비 변경 없음)",
+    "19:42:26 장비 미리보기 done (MFO 작업 20261212-194142-C)",
+    "19:42:31 admin 승인 → 적용 시작",
+    "19:42:31 MFO 작업 20261212-194231-C 실행 중",
+    "19:43:47 적용 done (MFO 작업 20261212-194231-C)"
+   ],
+   "created": "2026-12-12 19:41:27",
+   "job_lines": [
+    "02_tenants_deploy 사이트 B: done, 바뀐 장비 1대 (B-LF-2), 명령 B-LF-2: vlan 230 · name CUST-WEB · interface Vxlan1 · vxlan vlan 230 vni 10230",
+    "배포 전후 상태 비교: ok",
+    "점검 다시 계산: 어긋남 1건"
+   ]
+  },
+  "toolu_01JocDPmm2aZgjb4hzaCP69D": {
+   "action": "read",
+   "title": "B-LF-2 설정 다시 읽고 점검 새로 계산",
+   "reason": "장비에는 VLAN 230·VNI 10230 이 복구됐으나 drift 는 backup_at 19:40(배포 이전 백업) 기준으로 계산돼 여전히 missing 으로 나옴. 장비 설정을 다시 읽어 점검 갱신 필요.",
+   "target_commit": "",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_01JocDPmm2aZgjb4hzaCP69D",
+   "plan": {
+    "what": "장비 설정 다시 읽기 · 점검 새로 (04_backup, 장비 변경 없음)"
+   },
+   "state": "applied",
+   "log": [
+    "19:45:10 admin 승인 → 적용 시작",
+    "19:45:10 MFO 작업 20261212-194510-C 실행 중",
+    "19:45:58 적용 done (MFO 작업 20261212-194510-C)"
+   ],
+   "created": "2026-12-12 19:43:56",
+   "job_lines": [
+    "04_backup 사이트 A: done, 읽은 장비 12대",
+    "04_backup 사이트 B: done, 읽은 장비 8대",
+    "점검 다시 계산: 어긋남 0건"
+   ]
+  }
+ },
+ "info": {
+  "problem": {
+   "eventid": "132645",
+   "host": "MFO",
+   "name": "MFO drift detected",
+   "severity": "높음",
+   "sev": 4,
+   "clock": 1797072033,
+   "since": "12-12 19:40",
+   "ack": false
+  }
+ }
+}

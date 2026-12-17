@@ -1,0 +1,48 @@
+{#- =====================================================================
+    Nexus 테넌트 회수 — 1세대 VXLAN (F&L) 사이트 (Site A, 12/01)
+    순서: 참조하는 쪽(BGP·핸드오프·nve)을 먼저, VLAN·VRF 는 마지막
+    피어링크·STP 의 VLAN 목록은 회수 뒤 배포(02)가 남은 VLAN 전체 목록 한 줄로 다시 맞춤
+    변수: nxos_fl.j2 와 같음 (vrfs·networks = 뺄 것)
+    ===================================================================== -#}
+! ==== MFO 회수: {{ device.name }} (Site {{ device.site }} F&L, {{ device.role }}, NX-OS) ====
+{% set bgp_vrfs = vrfs if device.role == 'bgw' else vrfs | selectattr('name', 'in', ho_names) | list %}
+{% if bgp_vrfs %}
+router bgp {{ site.vtep_asn if device.role == 'vtep' else asn }}
+{% for t in bgp_vrfs %}
+  no vrf {{ t.name }}
+{% endfor %}
+{% endif %}
+{% for t in vrfs if handoffs[t.name] %}
+{% set peer = 'BGW' if device.role == 'vtep' else 'BVTEP' %}
+{% for h in handoffs[t.name] %}
+no interface {{ h.port }}.{{ h.tag }}
+{% endfor %}
+no route-map RM-{{ t.name }}-TO-{{ peer }}
+no route-map RM-{{ t.name }}-FROM-{{ peer }}
+no ip prefix-list PL-{{ t.name }}-TO-{{ peer }}
+no ip prefix-list PL-{{ t.name }}-FROM-{{ peer }}
+{% endfor %}
+{% if networks or (device.role == 'bgw' and vrfs) %}
+interface nve1
+{% for n in networks %}
+  no member vni {{ n.vni }}
+{% endfor %}
+{% if device.role == 'bgw' %}
+{% for t in vrfs %}
+  no member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+{% endif %}
+{% endif %}
+{% for n in networks %}
+{% if device.role == 'vtep' and n.gw %}
+no interface Vlan{{ n.vlan }}
+{% endif %}
+no vlan {{ n.vlan }}
+{% endfor %}
+{% for t in vrfs %}
+{% if device.role == 'bgw' %}
+no interface Vlan{{ t.l3vni_vlan }}
+no vlan {{ t.l3vni_vlan }}
+{% endif %}
+no vrf context {{ t.name }}
+{% endfor %}

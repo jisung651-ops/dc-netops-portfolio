@@ -1,0 +1,8 @@
+# MFO 인벤토리 밖 IOS 장비 (관리 IP 는 Zabbix 호스트에서 확인 12/11)
+# 이 장비들에는 읽기 전용 계정이 없어 admin 으로 접속한다 → 안전장치는 netlib 허용 목록뿐
+devices:
+  - { name: DCI-R1,     site: DCI,  role: dci,       platform: ios, mgmt_ip: 10.255.0.31 }
+  - { name: DCI-R2,     site: DCI,  role: dci,       platform: ios, mgmt_ip: 10.255.0.32 }
+  - { name: MGMT-R-NOC, site: MGMT, role: mgmt-rtr,  platform: ios, mgmt_ip: 10.255.0.1 }
+  - { name: MGMT-R-A,   site: MGMT, role: mgmt-rtr,  platform: ios, mgmt_ip: 10.255.1.1 }
+  - { name: MGMT-R-B,   site: MGMT, role: mgmt-rtr,  platform: ios, mgmt_ip: 10.255.2.1 }

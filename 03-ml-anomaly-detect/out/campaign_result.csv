@@ -1,0 +1,6 @@
+장애,시작,Zabbix규칙,실시간ML,IsolationForest,지도학습,로그
+F1 B-LF-2 업링크 Ethernet1 shutdown,21:50:31,감지 +0.8분,감지 +1.0분,놓침,감지 +4.5분,감지 +0.0분
+F2 B-LF-3 BGP 이웃 172.16.2.21(B-SP-1) shutdown,22:03:52,감지 +1.3분,놓침,놓침,놓침,놓침
+F3 B-BL-2 B-SP-2(172.18.2.16)로 대량 ping 5분,22:17:13,놓침,놓침,놓침,놓침,놓침
+F4 A-EVPN-LF-1 업링크 Ethernet1/1 shutdown,22:30:42,감지 +1.1분,감지 +5.8분,놓침,놓침,감지 +5.0분
+F5 B-BL-1 interface Vxlan1 shutdown,22:44:10,감지 +0.4분,놓침,놓침,감지 +0.8분,놓침

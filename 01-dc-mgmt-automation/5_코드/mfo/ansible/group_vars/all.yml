@@ -1,0 +1,13 @@
+# 공통 변수 — 장비 공통 암호 CHANGE_ME, SNMP 커뮤니티 CHANGE_ME_SNMP (11/29 결정, 실습용 평문 허용)
+#   바꿔야 하면 환경 변수 MFO_DEVICE_PASSWORD / MFO_SNMP_COMMUNITY 로 덮어씀
+#   MFO_OPERATOR         실행자 이름 (변경 기록용, 없으면 OS 사용자 이름)
+mfo_root: "{{ playbook_dir }}/../.."
+mfo_run: "{{ mfo_root }}/run"
+mfo_out: "{{ mfo_root }}/out/deploy"
+mfo_backup_dir: "{{ mfo_root }}/backups"
+mfo_change_log: "{{ mfo_root }}/logs/change_log.tsv"
+mfo_operator: "{{ lookup('env', 'MFO_OPERATOR') | default(lookup('env', 'USER'), true) }}"
+
+# 평소 접속 계정 = mfo (API). 관리 기본 설정 첫 적용만 admin + SSH (01_mgmt_baseline.yml)
+ansible_user: mfo
+ansible_password: "{{ lookup('env', 'MFO_DEVICE_PASSWORD') | default('CHANGE_ME', true) }}"

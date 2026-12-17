@@ -1,0 +1,15 @@
+# 관제-10 보호 동작 원인 알림 — 중앙 syslog → Zabbix (12/02 21:16)
+# 항목: MGMT-SRV-CENTRAL logrt["/var/log/remote/.*\.log$", <정규식>] (중앙 agent2 능동, 30초) · 트리거 count(10m)>0 · 메일 조건 '보호 동작'
+
+# 1) 옛 로그 오탐 확인 — 지금까지 쌓인 장비 로그 36개 파일에 두 정규식을 걸어 본 결과: 0줄 (vPC 피어링크 'BPDU receive timeout' 은 안 걸림)
+
+# 2) 시험 문구 전송 (Site B 서버 → 중앙 514/udp, 실제 장비 아님)
+logger -n 10.255.0.10 -P 514 -d -t MFO-TEST "%STP-2-BLOCK_BPDUGUARD: [MFO 시험] Received BPDU on port Ethernet6 with BPDU Guard enabled. Disabling port. (B-LF-1 가정, 실제 장비 아님)"
+
+# 3) Zabbix 결과
+항목 '장비 로그: BPDU guard 로 서버 포트 차단' 수집 2줄
+   12/02 21:17:12 | 2026-12-02T21:16:54.648585+09:00 MGMT-SRV-B MFO-TEST %STP-2-BLOCK_BPDUGUARD: [MFO 시험] Received BPDU on port Ethernet6 with BPDU Guard enabled. Disabli
+   12/02 21:17:42 | 2026-12-02T21:17:33.980964+09:00 MGMT-SRV-B MFO-TEST %STP-2-BLOCK_BPDUGUARD: [MFO 시험 2] Received BPDU on port Ethernet6 with BPDU Guard enabled. Disab
+항목 '장비 로그: BGW 경로 수 상한 경고 · 초과' 수집 0줄
+이벤트 12/02 21:17:12 발생 | 보호 동작: BPDU guard 로 서버 포트 차단 (2026-12-02T21:16:54.648585+09:00 MGMT-SRV-B MFO-TEST %STP-2-BLOCK_BPDUGUARD: [MF
+메일 12/02 21:17:13 Problem: 보호 동작: BPDU guard 로 서버 포트 차단 (2026-12-02T21:16:54.648585+09:00 MGMT-SRV | 상태 보냄

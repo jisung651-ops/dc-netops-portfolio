@@ -1,0 +1,25 @@
+## TC-09-4 실패 장비 식별 2026-12-01 22:41:26
+[조건] MGMT-SRV-B 에서 B-LF-2(10.255.2.42) 로 가는 tcp/443(eAPI)만 REJECT — 장비 설정 변경 없음
+[22:41:51] 사이트 B: 끝 (failed, 21초)
+
+사이트   장비            결과            ok    변경    실패    접속실패
+B     B-LF-1        변경 없음          7     0     0       0
+B     B-LF-2        실패             4     0     1       0
+      (정책)          98b16ec 중앙 원본
+      (백업)          변경 없음 (3대 확인)
+
+요약: 미리보기 문제 1건 — 사이트 결과 상세: mfo-central job <사이트> <작업ID> --log
+(걸린 시간 23초)
+[규칙 삭제 후 남은 규칙 수] 0
+작업 20261201-224130-B
+$ ./run play 02_tenants_deploy --limit B-LF-1,B-LF-2,B-SP-1,localhost --check --diff
+included: /opt/mfo/ansible/tasks/push_config.yml for B-LF-1, B-LF-2
+ok: [B-LF-2 -> localhost]
+ok: [B-LF-2 -> localhost]
+ok: [B-LF-2]
+skipping: [B-LF-2]
+fatal: [B-LF-2]: FAILED! => {"changed": false, "module_stderr": "Could not connect to https://10.255.2.42:443/command-api: [Errno 111] Connection refused", "module_stdout": "", "msg": "MODULE FAILURE\nSee stdout/stderr for the exact error"}
+ok: [B-LF-1]
+--
+PLAY RECAP *********************************************************************
+B-LF-1                     : ok=7    changed=0    unreachable=0    failed=0    skipped=3    rescued=0    ignored=0   

@@ -1,0 +1,23 @@
+# {{ s.name }} — 시간 동기 (자동 생성)
+{% if s.role == 'central' %}
+# ※ 12/01 밤부터 중앙은 chrony 대신 ntpsec 사용 (templates/ntpsec_central.conf). 아래 chrony 설정은 참고용으로만 남김
+#   이유: noclientlog 로도 IOL 이 reach 1 에서 멈춤 → 진짜 원인은 PNET 호스트 시계 16초 늦음(IOL 은 호스트 시계 따름)
+#   해결: PNET 호스트 3대 timesyncd NTP=10.99.34.111 + 관리 라우터 3대 재부팅(IOL 시계 보정값 0) → NOC stratum 4, A·B 5
+# 중앙 = 관리망 시각의 맨 위 (12/01). 인터넷 NTP 로 맞추고 관리망(MGMT-R-NOC)에 나눠 줌
+#   전에는 MGMT-R-NOC(ntp master, 자기 시계)를 기준으로 썼는데 13.4초 어긋나 있었음 → 방향을 뒤집음
+#   계층: 인터넷 → 중앙 → MGMT-R-NOC → MGMT-R-A·B → 장비·사이트 서버
+pool ntp.ubuntu.com iburst maxsources 4
+allow 10.255.0.0/16
+# 인터넷이 끊겨도 관리망에는 계속 시각을 줌 (관리망 안에서는 서로 맞음). chrony 는 줄 끝 주석을 못 읽음
+local stratum 8
+# Cisco IOS(IOL) 클라이언트는 요청 origin 에 직전 수신 시각을 넣음 → chrony 가 interleaved 응답 → IOS 가 bogus 로 버려 reach 1 에서 멈춤 (12/01).
+# 클라이언트 기록을 끄면 interleaved 응답을 안 함
+noclientlog
+{% else %}
+# 기준: 자기 존 관리 라우터({{ s.mgmt_gw }}) ← MGMT-R-NOC ← 중앙 서버 ← 인터넷. 라우터가 안 되면 인터넷 NTP
+server {{ s.mgmt_gw }} iburst prefer
+pool ntp.ubuntu.com iburst maxsources 2
+{% endif %}
+driftfile /var/lib/chrony/chrony.drift
+makestep 1.0 3
+rtcsync

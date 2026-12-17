@@ -1,0 +1,49 @@
+== A-host_10.3.1.11.pcap
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 1
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 2
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 3
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 4
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 5
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 1
+== A-BGW_Eth1-1_fabric.pcap
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 1
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 2
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 3
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 4
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 5
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 1
+== A-BGW_Eth1-3_DCI.pcap
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 1
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 2
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 3
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 4
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 5
+   1 IP 172.17.2.61.52669 > 172.17.1.61.4789: VXLAN, vni 50301
+== A-BGW_Eth1-4_DCI.pcap
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 1
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 2
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 3
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 4
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 5
+   1 IP 172.17.1.61.54446 > 172.17.2.61.4789: VXLAN, vni 50301
+== B-BGW_Eth1-4_DCI.pcap
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 1
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 2
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 3
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 4
+   1 IP 10.3.1.11 > 10.3.2.1: ICMP echo reply, id 3522, seq 5
+   1 IP 172.17.1.61.54446 > 172.17.2.61.4789: VXLAN, vni 50301
+== B-BGW_Eth1-3_DCI.pcap
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 1
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 2
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 3
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 4
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 5
+   1 IP 172.17.2.61.52669 > 172.17.1.61.4789: VXLAN, vni 50301
+== B-BGW_Eth1-1_fabric.pcap
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 1
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 2
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 3
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 4
+   1 IP 10.3.2.1 > 10.3.1.11: ICMP echo request, id 3522, seq 5
+   5 IP 172.17.2.101.14135 > 172.17.2.200.4789: VXLAN, vni 50301

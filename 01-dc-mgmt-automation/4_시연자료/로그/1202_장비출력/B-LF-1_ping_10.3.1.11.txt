@@ -1,0 +1,10 @@
+PING 10.3.1.11 (10.3.1.11) 72(100) bytes of data.
+80 bytes from 10.3.1.11: icmp_seq=2 ttl=61 time=46.9 ms
+80 bytes from 10.3.1.11: icmp_seq=4 ttl=61 time=39.7 ms
+80 bytes from 10.3.1.11: icmp_seq=3 ttl=61 time=55.8 ms
+80 bytes from 10.3.1.11: icmp_seq=5 ttl=61 time=39.7 ms
+
+--- 10.3.1.11 ping statistics ---
+5 packets transmitted, 4 received, 20% packet loss, time 44ms
+rtt min/avg/max/mdev = 39.722/45.584/55.851/6.620 ms, pipe 4, ipg/ewma 11.166/46.351 ms
+

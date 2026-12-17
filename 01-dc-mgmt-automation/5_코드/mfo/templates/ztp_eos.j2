@@ -1,0 +1,33 @@
+! {{ d.name }} - ZTP startup-config (MFO console, approved by {{ operator }} {{ stamp }})
+! Day-0: hostname, admin, Management1 in VRF MGMT, SSH (+ SSH ACL, same lines as Day-1 so it is closed from the first boot).
+! Day-1 (mfo/zabbix accounts, eAPI, SNMP, syslog, NTP, LLDP) is pushed by MFO 01_mgmt_baseline after the switch joins.
+service routing protocols model multi-agent
+!
+hostname {{ d.name }}
+username admin privilege 15 role network-admin secret {{ pw }}
+!
+vrf instance MGMT
+!
+interface Management1
+   description MGMT
+   vrf MGMT
+   ip address {{ d.mgmt_ip }}/24
+   no shutdown
+!
+ip route vrf MGMT 0.0.0.0/0 {{ gw }}
+!
+ip access-list standard ACL-MGMT-SSH
+   10 permit host {{ site_server }}
+   20 permit host {{ central }}
+!
+management ssh
+   ip access-group ACL-MGMT-SSH vrf MGMT in
+   vrf MGMT
+      no shutdown
+{% if underlay %}
+!
+! ---- underlay (spine links, Lo0/Lo1, BGP EVPN) ----
+{{ underlay }}
+{% endif %}
+!
+end

@@ -1,0 +1,31 @@
+{#- =====================================================================
+    Arista 테넌트 회수 (leaf) — 정책에서 빠진 VRF·네트워크를 지운다
+    변수: device, asn, defaults, vrfs[] (뺄 VRF), networks[] (뺄 네트워크)
+    ===================================================================== -#}
+! ==== MFO 회수: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, EOS) ====
+{% if vrfs or networks %}
+router bgp {{ asn }}
+{% for n in networks %}
+   no vlan {{ n.vlan }}
+{% endfor %}
+{% for t in vrfs %}
+   no vrf {{ t.name }}
+{% endfor %}
+interface Vxlan1
+{% for n in networks %}
+   no vxlan vlan {{ n.vlan }} vni {{ n.vni }}
+{% endfor %}
+{% for t in vrfs %}
+   no vxlan vrf {{ t.name }} vni {{ t.l3vni }}
+{% endfor %}
+{% endif %}
+{% for n in networks %}
+{% if n.gw %}
+no interface Vlan{{ n.vlan }}
+{% endif %}
+no vlan {{ n.vlan }}
+{% endfor %}
+{% for t in vrfs %}
+no ip routing vrf {{ t.name }}
+no vrf instance {{ t.name }}
+{% endfor %}

@@ -1,0 +1,84 @@
+{
+ "id": "20261211-232052",
+ "title": "[높음] MFO — MFO drift detected",
+ "created": "2026-12-11 23:20:52",
+ "user": "admin",
+ "model": "claude-haiku-5-5",
+ "eventid": "129820",
+ "auto": false,
+ "state": "done",
+ "session_id": "10546036-7e54-4c60-9640-aec91aad4bea",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 23:20:52",
+   "user": "admin",
+   "tools": 20,
+   "model": "claude-haiku-5-5",
+   "limits": {
+    "five_hour": 0.53,
+    "seven_day": 0.25
+   },
+   "limits_start": {
+    "five_hour": 0.53,
+    "seven_day": 0.25
+   },
+   "duration_ms": 37109,
+   "num_turns": 21,
+   "cost": 0.00901105,
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 21986,
+    "cache_read_input_tokens": 68895,
+    "output_tokens": 7847
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:21:33"
+  }
+ ],
+ "proposals": {
+  "toolu_01QxdbfrKkYsJDhdjv7c1X7U": {
+   "action": "deploy",
+   "title": "B-LF-2 에 CUST-WEB VLAN 230 / VNI 10230 복구 (정책 4f3c418 대로)",
+   "reason": "드리프트 1건: B-LF-2 에 vlan 230 · name CUST-WEB · vxlan vlan 230 vni 10230 없음 (missing). 정책(TN-CLOUD-CUST, 12/07 admin 추가)과 MLAG 페어 B-LF-1 에는 존재 (B-LF-1 show vxlan vni: 10230→VLAN 230 static). mfo_preview ",
+   "target_commit": "",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_01QxdbfrKkYsJDhdjv7c1X7U",
+   "plan": {
+    "what": "정책대로 빠진 설정 넣기 (02_tenants_deploy)",
+    "devices": [
+     {
+      "device": "B-LF-2",
+      "site": "B",
+      "adds": 3,
+      "backup_at": "12/11 23:20",
+      "lines": [
+       "+ vlan 230",
+       "+   name CUST-WEB",
+       "+   vxlan vlan 230 vni 10230"
+      ]
+     }
+    ]
+   },
+   "state": "rejected",
+   "log": [
+    "23:22:39 admin 거절: 모델 비교 시험: 같은 장애를 Opus 진단 쪽 조치안으로 처리"
+   ],
+   "created": "2026-12-11 23:21:20"
+  }
+ },
+ "info": {
+  "problem": {
+   "eventid": "129820",
+   "host": "MFO",
+   "name": "MFO drift detected",
+   "severity": "높음",
+   "sev": 4,
+   "clock": 1796998842,
+   "since": "12-11 23:20",
+   "ack": false
+  }
+ }
+}

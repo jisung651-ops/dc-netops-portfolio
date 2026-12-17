@@ -1,0 +1,95 @@
+# =====================================================================
+#  MFO 정책 파일 (tenants.yml) — 형식 v1
+#  12/01 밤 Site A 2세대 전환 — 테넌트 overlay 로 1세대 F&L(인트라)·2세대 EVPN(퍼블릭 DC = A 2세대 + B) 분리, 서로 통신 없음
+#  전환 전 정책은 tests/fixtures/tenants_1201_gen1.yml
+#  "우리 데이터센터에 있어야 할 테넌트 목록" = 단일 진실 공급원
+#  장비 설정이 이 파일과 다르면 장비가 틀린 것으로 본다 (점검 = 드리프트 감지)
+#
+#  테넌트 3개 (팀 합의 11/29): Site A 로컬 1, Site B 로컬 1, A+B 확장 1
+#  — 셋 다 Site A·B 구축 담당이 수동으로 만들고, MFO는 장비에서 읽어 와 이 파일과 맞춘다.
+#  — MFO 시연: 나중에 테넌트 1개를 MFO로 추가 배포해 수동 구축분과 비교.
+#  이름·번호는 제안값 [팀 확인]. 형식 설명·규칙: docs/MFO_정책파일_형식.md
+# =====================================================================
+
+version: 1
+
+# ---------------------------------------------------------------------
+# 공통 규칙 — 수동 설정하는 팀원과 MFO가 똑같이 따라야 하는 값
+# ---------------------------------------------------------------------
+defaults:
+  rt_asn: 65000                      # RT = "65000:<VNI>"  (L2·L3 모두)  [팀 확인]
+  rd: manual                         # RD 수동 (11/30 결정, 장비 값 그대로): VRF = Arista <Lo0>:<L3 VNI> 예 172.16.2.41:50201 / Nexus auto, L2 = auto
+  anycast_gw_mac: "0000.2222.3333"   # 모든 리프 공통 (Arista 표기 00:00:22:22:33:33)  [팀 확인]
+  gw_prefix_len: 24                  # 게이트웨이 서브넷 길이 기본값  [팀 확인]
+
+# ---------------------------------------------------------------------
+# 사이트
+# ---------------------------------------------------------------------
+sites:
+  A: { name: 서울, role: 본사 내부 }
+  B: { name: 부산, role: 웹 서비스 }
+
+# ---------------------------------------------------------------------
+# 테넌트 (VRF)
+#   l3vni          : 테넌트 L3 VNI  (Site A 501xx, Site B 502xx, 사이트 간 확장 503xx)
+#   l3vni_vlan     : Nexus 전용, L3 VNI용 VLAN (3000 + L3 VNI 끝 세 자리)
+#   l3_multisite   : true면 양 사이트 BGW에 이 VRF(L3 VNI)를 넣어 사이트 간 L3 허용
+#   external       : true면 그 사이트 보더 리프에 이 VRF를 넣음 (외부망과 L3 연결용, 서버 네트워크는 안 넣음)
+#                    보더 리프 ↔ EXT 라우터 링크·BGP는 구축·EXTERNAL 담당
+#   networks.sites : 이 네트워크를 만들 사이트
+#                    [A] 또는 [B]  → 로컬 (그 사이트 리프에만, BGW에는 L2를 넣지 않음)
+#                    [A, B]        → 확장 (양 사이트 리프 + 양 BGW에 L2 VNI)
+#   networks.gw    : Anycast 게이트웨이 주소 (CIDR). 팀원 구축 후 MFO가 장비에서 읽어 와 채움
+# ---------------------------------------------------------------------
+tenants:
+
+  - name: TN-INTRA                  # [팀 확인] 이름
+    description: Site A 본사 내부 인트라
+    overlay: flood-learn            # 1세대 F&L 패브릭에만 (12/01 밤 결정)
+    l3vni: 50101
+    l3vni_vlan: 3101
+    l3_multisite: false
+    external: false                 # 12/01: Site A 보더 리프·외부망 없음 (11/30 축소) → Site A 안에서만 씀. 생기면 true
+    networks:
+      - { name: INTRA-SVC, vlan: 110, vni: 10110, gw: 10.1.110.1/24, sites: [A] }        # gw: 구축 후 장비에서 읽어 옴
+
+  - name: TN-WEB                    # [팀 확인] 이름
+    description: Site B 웹 서비스
+    overlay: evpn                   # 퍼블릭 DC
+    l3vni: 50201
+    l3vni_vlan: 3201
+    l3_multisite: false
+    external: true                  # B 보더 리프 → 인터넷
+    networks:
+      - { name: WEB-SVC, vlan: 210, vni: 10210, gw: 10.2.210.1/24, sites: [B] }          # gw: 구축 후 장비에서 읽어 옴
+
+  - name: TN-INTERLINK              # 12/01 Site B 구축 이름에 맞춤 (임시 이름 TN-STRETCH)
+    description: 사이트 간 확장 (A+B)
+    l3vni: 50301
+    l3vni_vlan: 3301
+    overlay: evpn                   # 퍼블릭 DC = Site A 2세대 + Site B. 1세대 F&L 장비에는 안 들어감 (12/01 밤)
+    l3_multisite: true              # 양 BGW에 VRF + L3 VNI → BGW 간 EVPN Multi-Site 로 사이트 간 L3
+    external: false                 # 지금은 외부 접속 없음 (나중에 필요하면 true로만 바꾸면 됨)
+    networks:
+      # 사이트별 서브넷 (A 10.3.1.0/24 = 2세대 리프 애니캐스트로 바뀜, B 10.3.2.0/24 리프 애니캐스트) → L2 는 사이트 안, 사이트 간은 BGW·DCI 를 거치는 L3 (12/01 팀 확인)
+      #   bgw_l2: true = BGW 에도 이 L2 VNI 를 둠(사이트 간 확장은 안 함). 12/02 9000v 확인: BGW 는 패브릭 쪽으로도 PIP 출발지로 보내는데,
+      #   리프는 BGW 의 L2 VNI 광고로만 그 PIP 를 피어로 앎 → 없으면 사이트 간 호스트 통신이 끊김 (11:50 지웠다가 되돌림)
+      - { name: INTERLINK-SVC, vlan: 310, vni: 10310, gw: {A: 10.3.1.1/24, B: 10.3.2.1/24}, sites: [A, B], bgw_l2: true }
+      # [시연 12/02] 선택적 L2 확장 — 아래 한 줄을 넣고 커밋 → 배포 (양쪽 리프 같은 게이트웨이 + 양 BGW multisite 복제 + vPC peer-link VLAN)
+      #   번호 규칙: 연동 VLAN 3x0, VNI = 10000 + VLAN, L2 확장 서브넷 = 10.3.<VLAN 끝 두 자리>.0/24 (사이트별 L3 는 +1 = A, +2 = B)
+      # - { name: INTERLINK-L2EXT, vlan: 320, vni: 10320, gw: 10.3.20.1/24, sites: [A, B] }
+
+# ---------------------------------------------------------------------
+# 리프 ACL (선택) — 패브릭 리프에 들어가는 접근 규칙만
+#   외부망 보안 정책은 EXTERNAL 방화벽이 통제 → 이 파일 대상 아님
+#   테넌트끼리 통신이 없어 Route Leaking 없음
+# ---------------------------------------------------------------------
+acls: []
+#  예시:
+#  - name: ACL-INTRA-IN
+#    tenant: TN-INTRA
+#    apply_to: INTRA-SVC        # 이 네트워크의 게이트웨이(SVI)에 적용
+#    direction: out             # out = 이 네트워크 쪽으로 나가는 트래픽
+#    rules:
+#      - { action: permit, proto: tcp, src: 10.1.0.0/16, dst: 10.1.110.0/24, port: 443 }
+#      - { action: deny,   proto: ip,  src: any,         dst: 10.1.110.0/24 }

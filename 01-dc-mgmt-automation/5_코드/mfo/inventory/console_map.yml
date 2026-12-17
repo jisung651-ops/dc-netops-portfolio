@@ -1,0 +1,25 @@
+# 콘솔 서버 모의 — 장비 이름 → PNET 노드 콘솔(telnet). 12/04
+#  실제 콘솔 서버(시리얼)가 없어 PNET 콘솔 포트로 대신한다. 웹 화면에는 장비 이름과 label(표시용 가짜 포트 번호)만 보이고
+#  host·port 는 서버(중앙)만 안다. 노드를 새로 켜면 포트가 바뀔 수 있음 → 확인: PNET 에서 ps -eo args | grep wrapper 의 -P 값
+#  PNET: .148 = Site A 2세대 · .149 = Site A 1세대 · .150 = Site B·DCI·관리망
+devices:
+  A-BGW-1:     { host: 10.99.34.148, port: 30004, label: 'A-1' }
+  A-EVPN-SP-1: { host: 10.99.34.148, port: 30003, label: 'A-2' }   # PNET 노드 이름 A-F2-SP-1
+  A-EVPN-LF-1: { host: 10.99.34.148, port: 30001, label: 'A-3' }   # A-F2-LF-1
+  A-EVPN-LF-2: { host: 10.99.34.148, port: 30002, label: 'A-4' }   # A-F2-LF-2
+  A-SSP-1:     { host: 10.99.34.149, port: 30017, label: 'A-5' }
+  A-SSP-2:     { host: 10.99.34.149, port: 30018, label: 'A-6' }
+  A-OLD-SP-1:  { host: 10.99.34.149, port: 30015, label: 'A-7' }
+  A-NEW-SP-1:  { host: 10.99.34.149, port: 30016, label: 'A-8' }
+  A-NEW-LF-1:  { host: 10.99.34.149, port: 30009, label: 'A-9' }
+  A-NEW-LF-2:  { host: 10.99.34.149, port: 30010, label: 'A-10' }
+  A-OLD-LF-1:  { host: 10.99.34.149, port: 30007, label: 'A-11' }
+  A-OLD-LF-2:  { host: 10.99.34.149, port: 30008, label: 'A-12' }
+  B-BGW-1:     { host: 10.99.34.150, port: 30164, label: 'B-1' }
+  B-SP-1:      { host: 10.99.34.150, port: 30014, label: 'B-2' }
+  B-SP-2:      { host: 10.99.34.150, port: 30042, label: 'B-3' }
+  B-LF-1:      { host: 10.99.34.150, port: 30013, label: 'B-4' }
+  B-LF-2:      { host: 10.99.34.150, port: 30031, label: 'B-5' }
+  B-BL-1:      { host: 10.99.34.150, port: 30032, label: 'B-6' }
+  B-BL-2:      { host: 10.99.34.150, port: 30033, label: 'B-7' }
+  B-LF-3:      { host: 10.99.34.150, port: 30160, label: 'B-8' }

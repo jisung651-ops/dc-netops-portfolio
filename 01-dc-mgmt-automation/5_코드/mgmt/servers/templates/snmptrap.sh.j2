@@ -1,0 +1,65 @@
+#!/bin/bash
+# {{ s.name }} — SNMP 트랩 수신 (12/01). 장비 → UDP 162 → snmptrapd → 파일(Zabbix 형식) → Zabbix {{ 'server' if s.role == 'central' else 'proxy' }} 가 읽음
+# 다시 실행해도 됨. 받는 커뮤니티 = {{ c.snmp_community }} (장비 공통, 11/29 결정)
+# Zabbix 형식: 한 건마다 "<시각> ZBXTRAP <보낸 IP>" 줄 뒤에 내용. 보낸 IP 가 Zabbix 호스트의 SNMP 주소와 같아야 그 호스트 항목으로 들어감
+# 형식 문자열로는 IP 만 못 뽑음 (%a 는 v2c 에서 0.0.0.0, %B 는 "UDP: [ip]:port->..." — 12/01 확인)
+#  → Zabbix 공식 셸 수신기처럼 traphandle 스크립트가 IP 를 뽑아 기록
+set -euo pipefail
+TRAPLOG=/var/log/snmptrap/snmptrap.log
+CONF=/etc/zabbix/{{ 'zabbix_server.conf' if s.role == 'central' else 'zabbix_proxy.conf' }}
+
+DEBIAN_FRONTEND=noninteractive apt-get install -y -q snmptrapd >/dev/null
+install -d -o zabbix -g zabbix -m 755 /var/log/snmptrap
+
+cat > /usr/local/bin/mfo-zbxtrap <<'EOF'
+#!/bin/sh
+# MFO — snmptrapd traphandle → Zabbix 트랩 파일 (snmptrap.sh 가 만듦)
+# 입력: 1줄 호스트, 2줄 "UDP: [보낸 IP]:포트->[받는 IP]:162", 그 뒤 "OID 값" 줄들
+read host
+read addr
+ip=$(echo "$addr" | sed -n 's/^[^[]*\[\([0-9.]*\)\]:[0-9]*->.*/\1/p')
+[ -n "$ip" ] || ip="$host"
+vars=""
+while read -r oid val; do vars="$vars$oid = $val	"; done
+printf '%s ZBXTRAP %s\n%s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$ip" "$vars" >> /var/log/snmptrap/snmptrap.log
+EOF
+chmod 755 /usr/local/bin/mfo-zbxtrap
+
+cat > /etc/snmp/snmptrapd.conf <<'EOF'
+# MFO — SNMP 트랩을 Zabbix 형식으로 파일에 기록 (snmptrap.sh 가 만듦)
+authCommunity execute {{ c.snmp_community }}
+traphandle default /usr/local/bin/mfo-zbxtrap
+EOF
+
+install -d /etc/systemd/system/snmptrapd.service.d
+cat > /etc/systemd/system/snmptrapd.service.d/mfo.conf <<EOF
+[Service]
+ExecStart=
+ExecStart=/usr/sbin/snmptrapd -f -n -On -Lf /dev/null udp:162
+EOF
+
+cat > /etc/logrotate.d/mfo-snmptrap <<EOF
+$TRAPLOG {
+    daily
+    rotate 7
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+EOF
+
+# Zabbix 가 트랩 파일을 읽게
+sed -i "s#^\# *SNMPTrapperFile=.*#SNMPTrapperFile=$TRAPLOG#; s#^SNMPTrapperFile=.*#SNMPTrapperFile=$TRAPLOG#" $CONF
+grep -q '^SNMPTrapperFile=' $CONF || echo "SNMPTrapperFile=$TRAPLOG" >> $CONF
+sed -i 's/^# *StartSNMPTrapper=.*/StartSNMPTrapper=1/; s/^StartSNMPTrapper=.*/StartSNMPTrapper=1/' $CONF
+grep -q '^StartSNMPTrapper=' $CONF || echo 'StartSNMPTrapper=1' >> $CONF
+
+# 패키지 서비스는 Debian-snmp 계정으로 실행 → 기록 파일을 그 계정 소유로 (Zabbix 는 읽기만)
+touch $TRAPLOG; chown Debian-snmp:zabbix $TRAPLOG; chmod 644 $TRAPLOG
+systemctl daemon-reload
+systemctl enable -q snmptrapd
+systemctl restart snmptrapd {{ 'zabbix-server' if s.role == 'central' else 'zabbix-proxy' }}
+sleep 2
+echo "snmptrapd $(systemctl is-active snmptrapd), {{ 'zabbix-server' if s.role == 'central' else 'zabbix-proxy' }} $(systemctl is-active {{ 'zabbix-server' if s.role == 'central' else 'zabbix-proxy' }}), StartSNMPTrapper=$(grep '^StartSNMPTrapper=' $CONF | cut -d= -f2)"
+ss -lun | grep -q ':162 ' && echo "UDP 162 수신 중"

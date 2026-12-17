@@ -1,0 +1,26 @@
+# 변경 기록 — 누가, 언제, 무엇을, 어느 장비에, 어떤 정책 버전으로 (localhost 에서 한 번)
+# 형식: 시각 \t 실행자 \t 작업 \t 미리보기여부 \t 대상 \t 바뀐 장비 \t 정책 git 커밋
+- name: 정책 파일 git 커밋 확인
+  ansible.builtin.command: git -C "{{ mfo_root }}" log -1 --format=%h -- policy inventory templates
+  register: policy_rev
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: 기록 폴더
+  ansible.builtin.file:
+    path: "{{ mfo_change_log | dirname }}"
+    state: directory
+    mode: "0755"
+  check_mode: false
+
+- name: 변경 기록 추가
+  ansible.builtin.lineinfile:
+    path: "{{ mfo_change_log }}"
+    create: true
+    mode: "0644"
+    line: "{{ [now(fmt='%Y-%m-%d %H:%M:%S'), mfo_operator, mfo_job, ('미리보기' if ansible_check_mode else '적용'),
+               (ansible_limit | default('전체')), (mfo_changed_hosts | default([]) | join(',') or '-'),
+               (policy_rev.stdout | default('-') or '-')] | join('\t') }}"
+    insertafter: EOF
+  check_mode: false

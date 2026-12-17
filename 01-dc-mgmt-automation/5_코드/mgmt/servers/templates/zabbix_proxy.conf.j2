@@ -1,0 +1,17 @@
+# {{ s.name }} — Zabbix proxy (active, SQLite). 자기 사이트 장비를 수집해 중앙 서버로 보냄 (자동 생성)
+# 관리 링크가 끊기면 데이터를 쌓아 두었다가 복구 후 전송 (ProxyOfflineBuffer)
+ProxyMode=0
+Server={{ c.central_ip }}
+Hostname={{ s.name }}
+DBName=/var/lib/zabbix/zabbix_proxy.db
+LogFile=/var/log/zabbix/zabbix_proxy.log
+PidFile=/run/zabbix/zabbix_proxy.pid
+SocketDir=/run/zabbix
+ProxyOfflineBuffer=24
+StartPollers=10
+StartPingers=2
+# Ubuntu 24.04 는 fping 이 /usr/bin 에 있음 (Zabbix 기본 /usr/sbin 이라 ICMP 항목이 "not supported" 됨, 11/30 확인)
+FpingLocation=/usr/bin/fping
+SNMPTrapperFile=/var/log/snmptrap/snmptrap.log
+StartSNMPTrapper=1                 # 트랩 수신 (snmptrap.sh, 12/01)
+Timeout=10

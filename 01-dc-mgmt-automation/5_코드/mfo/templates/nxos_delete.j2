@@ -1,0 +1,41 @@
+{#- =====================================================================
+    Nexus 테넌트 회수 (leaf / bgw 공용) — 정책에서 빠진 VRF·네트워크를 지운다
+    순서: 참조하는 쪽(nve·evpn·BGP)을 먼저 지우고, VLAN·VRF는 마지막에
+    변수: device, asn, defaults, vrfs[] (뺄 VRF), networks[] (뺄 네트워크), filters[] (뺄 BGW 대역 줄, 12/03)
+    ===================================================================== -#}
+! ==== MFO 회수: {{ device.name }} (Site {{ device.site }}, {{ device.role }}, NX-OS) ====
+{% for f in filters %}
+no ip prefix-list {{ f.list }} seq {{ f.seq }} permit {{ f.prefix }}
+{% endfor %}
+{% if vrfs or networks %}
+interface nve1
+{% for n in networks %}
+  no member vni {{ n.vni }}
+{% endfor %}
+{% for t in vrfs %}
+  no member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+{% endif %}
+{% if networks %}
+evpn
+{% for n in networks %}
+  no vni {{ n.vni }} l2
+{% endfor %}
+{% endif %}
+{% for n in networks %}
+{% if device.role == 'leaf' and n.gw %}
+no interface Vlan{{ n.vlan }}
+{% endif %}
+no vlan {{ n.vlan }}
+{% endfor %}
+{% if vrfs %}
+router bgp {{ asn }}
+{% for t in vrfs %}
+  no vrf {{ t.name }}
+{% endfor %}
+{% for t in vrfs %}
+no interface Vlan{{ t.l3vni_vlan }}
+no vlan {{ t.l3vni_vlan }}
+no vrf context {{ t.name }}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,29 @@
+eventid,host,cat,name,start,covered,detected,lead_min
+105067,B-SP-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/1(TO-B-LF-1): Link down,1796349643,True,True,-4.283333333333333
+105146,B-LF-3,응답없음,Arista: Unavailable by ICMP ping,1796351169,True,False,
+106221,DCI-R1,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796389163,True,False,
+106222,DCI-R1,링크다운,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,1796389163,True,False,
+106223,DCI-R1,BGP,BGP peer 172.19.0.0 (AS 65001) is not established,1796389196,True,False,
+106224,DCI-R1,BGP,BGP peer 172.19.0.4 (AS 65002) is not established,1796389196,True,False,
+106240,A-BGW-1,BGP,BGP peer 172.19.0.1 (AS 65100) is not established,1796389314,True,False,
+107653,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796433606,True,False,
+107654,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796433607,True,False,
+107655,B-LF-1,OSPF,Underlay: OSPF FULL 이웃 1개 (기준 3개보다 적음),1796433745,True,False,
+107656,B-SP-1,OSPF,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),1796433759,True,False,
+107657,B-SP-2,OSPF,Underlay: OSPF FULL 이웃 5개 (기준 6개보다 적음),1796433782,True,False,
+107741,DCI-R2,링크다운,Cisco IOS: Interface Gi3(TO-B-BGW-1): Link down,1796436493,True,False,
+107742,DCI-R2,링크다운,Cisco IOS: Interface Gi1(TO-A-BGW-1): Link down,1796436493,True,False,
+107743,DCI-R2,BGP,BGP peer 172.19.0.2 (AS 65001) is not established,1796436537,True,False,
+107744,DCI-R2,BGP,BGP peer 172.19.0.6 (AS 65002) is not established,1796436537,True,False,
+107745,A-BGW-1,BGP,BGP peer 172.19.0.3 (AS 65100) is not established,1796436714,True,False,
+107746,B-BGW-1,BGP,BGP peer 172.19.0.7 (AS 65100) is not established,1796436759,True,False,
+109878,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796525406,True,False,
+109879,B-LF-1,링크다운,Arista: Interface Ethernet2(TO-B-SP-2): Link down,1796525407,True,False,
+109880,B-LF-1,OSPF,Underlay: OSPF FULL 이웃 2개 (기준 3개보다 적음),1796525486,True,False,
+113152,A-EVPN-LF-1,링크다운,Cisco Nexus 9000: Interface Ethernet1/6(TEST-L2EXT-HOST): Link down,1796607175,True,True,-2.0833333333333335
+113348,B-BL-2,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796607755,True,False,
+113414,A-BGW-1,NVE,Overlay: NVE 피어 2개 (기준 4개보다 적음),1796607780,True,False,
+113415,B-BL-1,NVE,Overlay: NVE 피어 3개 (기준 4개보다 적음),1796607792,True,False,
+129765,B-LF-1,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796997505,True,True,-6.583333333333333
+129766,B-LF-2,NVE,Overlay: NVE 피어 3개 (기준 5개보다 적음),1796997528,True,False,
+129768,B-LF-1,링크다운,Arista: Interface Ethernet1(TO-B-SP-1): Link down,1796997786,True,True,-1.9

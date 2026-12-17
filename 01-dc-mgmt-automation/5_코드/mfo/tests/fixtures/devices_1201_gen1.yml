@@ -1,0 +1,62 @@
+# =====================================================================
+#  MFO 대상 장비 목록 — 축소 토폴로지 (11/30)
+#  - Site A = 1세대 VXLAN(Flood & Learn), Site B = 2세대(BGP EVPN)
+#  - 11/30 오후 Site A 변경 (Site A 담당, IP 배정표): A-BL-1·2 → A-OLD-LF-1·2 (관리 IP .51/.52 유지),
+#    Legacy Border VTEP A-BVTEP-1·2 추가 (vPC 쌍, 중앙 게이트웨이 HSRP), A-BGW-1·2 는 BVTEP 과 L3 Handoff
+#    실습 Site A = PNET 노드 12대 기준 (A-OLD-LF-3·4, A-NEW-LF-3·4, 스파인 2번은 설계 토폴로지에만)
+#  - A 외부망 삭제, 보더 리프 없음
+#  - 테넌트 작업은 팀원 구축 이후 장비에서 읽어 와 반영 예정
+#  role:  spine / leaf / border / bgw / vtep (vtep = A-BVTEP, F&L 종단·중앙 게이트웨이 HSRP)
+#  12/01 범위 확장: Site A(F&L)도 MFO 테넌트 대상 — templates/nxos_fl.j2. 사이트 간은 BGW 간 EVPN Multi-Site, DCI 는 언더레이만(테넌트 설정 없음)
+# =====================================================================
+mgmt:
+  central_server: 10.255.0.10
+  accounts: { admin: admin, mfo: mfo, zabbix: zabbix }
+
+# overlay: evpn = 2세대(nxos.j2·eos.j2) / flood-learn = 1세대 F&L(nxos_fl.j2: 멀티캐스트 BUM, BVTEP HSRP 게이트웨이, BGW 핸드오프) — 둘 다 배포·점검 대상 (12/01)
+# vtep_asn: F&L 사이트 BVTEP 의 BGP AS (BGW 와 VRF 안 eBGP), vpc_peer_link: 새 VLAN 을 허용할 vPC 피어링크
+sites:
+  A: { asn: 65001, mgmt_zone: 10.255.1.0/24, overlay: flood-learn, vtep_asn: 65010, vpc_peer_link: port-channel500,
+       stp_priority: 8192, infra_vlans: { leaf: [3901], vtep: [3901, 3902] } }   # 피어링크·STP 줄 = 테넌트 VLAN + 인프라 VLAN (구축 값)
+  B: { asn: 65002, mgmt_zone: 10.255.2.0/24, overlay: evpn }
+
+# F&L 사이트 BVTEP ↔ BGW 테넌트별 L3 핸드오프 (12/01, IP 배정표 172.20.1.0/24 · 실제 A-BVTEP-2 설정)
+#   테넌트마다 /29 블록: 172.20.1.<8 × (L3 VNI 끝 두 자리 − 1) + base>/31, BGW 짝수·BVTEP 홀수, dot1q 태그 = 테넌트 L3 VNI 용 VLAN
+#   TN-INTERLINK(50301)은 블록 0(.0~.7)·dot1q 310 으로 손으로 구축 → 정책 handoff: manual (MFO 가 안 만듦)
+#   *_known: false = 포트 번호를 장비에서 아직 확인 못 함 (A-BGW·A-BVTEP-1 접속 불가, 12/01) → 미리보기에 경고
+handoffs:
+  A:
+    pool: 172.20.1.0/24
+    links:
+      - { bgw: A-BGW-1, bgw_port: Ethernet1/1, vtep: A-BVTEP-1, vtep_port: Ethernet1/5, base: 0 }   # 양쪽 포트 12/01 장비 확인
+      - { bgw: A-BGW-1, bgw_port: Ethernet1/2, vtep: A-BVTEP-2, vtep_port: Ethernet1/5, base: 2 }   # 양쪽 포트 12/01 장비 확인
+      - { bgw: A-BGW-2, bgw_port: Ethernet1/1, vtep: A-BVTEP-1, vtep_port: Ethernet1/6, base: 4 }   # 양쪽 포트 12/01 장비 확인 (A-BGW-2 CDP)
+      - { bgw: A-BGW-2, bgw_port: Ethernet1/2, vtep: A-BVTEP-2, vtep_port: Ethernet1/6, base: 6 }   # 양쪽 포트 12/01 장비 확인 (A-BGW-2 CDP)
+
+devices:
+  # Site A (Nexus 12대, 1세대 VXLAN F&L) — PNET 실습 노드 기준, 관리 IP는 IP 배정표 3-2 (11/30)
+  - { name: A-SSP-1,    site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.11 }
+  - { name: A-SSP-2,    site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.12 }
+  - { name: A-OLD-SP-1, site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.21 }
+  - { name: A-NEW-SP-1, site: A, role: spine,  platform: nxos, mgmt_ip: 10.255.1.23 }
+  - { name: A-NEW-LF-1, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.45 }   # vPC 쌍
+  - { name: A-NEW-LF-2, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.46 }
+  - { name: A-OLD-LF-1, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.51 }   # vPC 쌍, 옛 A-BL-1 (관리 IP 유지)
+  - { name: A-OLD-LF-2, site: A, role: leaf,   platform: nxos, mgmt_ip: 10.255.1.52 }   # 옛 A-BL-2
+  - { name: A-BVTEP-1,  site: A, role: vtep,   platform: nxos, mgmt_ip: 10.255.1.53 }   # Legacy Border VTEP, vPC 쌍
+  - { name: A-BVTEP-2,  site: A, role: vtep,   platform: nxos, mgmt_ip: 10.255.1.54 }
+  - { name: A-BGW-1,    site: A, role: bgw,    platform: nxos, mgmt_ip: 10.255.1.61 }
+  - { name: A-BGW-2,    site: A, role: bgw,    platform: nxos, mgmt_ip: 10.255.1.62 }   # 실제 구성 (11/30 확정, DCI-R1·R2 와 연결)
+
+  # Site B (Nexus 3대 + Arista 4대, 2세대 BGP EVPN)
+  - { name: B-BGW-1,    site: B, role: bgw,    platform: nxos, mgmt_ip: 10.255.2.61 }
+  - { name: B-SP-1,     site: B, role: spine,  platform: nxos, mgmt_ip: 10.255.2.21 }
+  - { name: B-SP-2,     site: B, role: spine,  platform: nxos, mgmt_ip: 10.255.2.22 }
+  - { name: B-LF-1,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.41 }   # MLAG 쌍
+  - { name: B-LF-2,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.42 }
+  - { name: B-BL-1,     site: B, role: border, platform: eos,  mgmt_ip: 10.255.2.51 }
+  - { name: B-BL-2,     site: B, role: border, platform: eos,  mgmt_ip: 10.255.2.52 }
+
+  # ZTP 증설 (12/01 팀 협의) — 새 Arista 리프, 외부망 없음. 설정 없이 켜면 MGMT-SRV-B 의 DHCP·ZTP 로 받음
+  #   ztp: pending = 콘솔 "장비 증설(ZTP)"에서 승인할 후보. 사이트 장비 목록에는 합류(Day-1·Zabbix 끝) 뒤에 들어감
+  - { name: B-LF-3,     site: B, role: leaf,   platform: eos,  mgmt_ip: 10.255.2.43, ztp: pending }

@@ -1,0 +1,170 @@
+{
+ "id": "20261211-232141",
+ "title": "[높음] MFO — MFO drift detected",
+ "created": "2026-12-11 23:21:41",
+ "user": "admin",
+ "model": "claude-opus-5-5",
+ "eventid": "129820",
+ "auto": false,
+ "state": "done",
+ "session_id": "5dbe8564-e387-4194-9f64-a8cd896f857f",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 23:21:41",
+   "user": "admin",
+   "tools": 16,
+   "model": "claude-opus-5-5",
+   "limits": {
+    "five_hour": 0.55,
+    "seven_day": 0.25
+   },
+   "limits_start": {
+    "five_hour": 0.53,
+    "seven_day": 0.25
+   },
+   "duration_ms": 43797,
+   "num_turns": 17,
+   "cost": 0.290588,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 21798,
+    "cache_read_input_tokens": 67680,
+    "output_tokens": 5131
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:22:27"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-11 23:24:31",
+   "user": "system",
+   "tools": 8,
+   "model": "claude-opus-5-5",
+   "limits": {
+    "five_hour": 0.57,
+    "seven_day": 0.25
+   },
+   "limits_start": {
+    "five_hour": 0.56,
+    "seven_day": 0.25
+   },
+   "duration_ms": 22510,
+   "num_turns": 9,
+   "cost": 0.41418160000000004,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 6071,
+    "cache_read_input_tokens": 124488,
+    "output_tokens": 2504
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:24:57"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-11 23:25:41",
+   "user": "system",
+   "tools": 4,
+   "model": "claude-opus-5-5",
+   "limits": {
+    "five_hour": 0.58,
+    "seven_day": 0.25
+   },
+   "limits_start": {
+    "five_hour": 0.57,
+    "seven_day": 0.25
+   },
+   "duration_ms": 10375,
+   "num_turns": 5,
+   "cost": 0.4730692000000001,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 2195,
+    "cache_read_input_tokens": 86078,
+    "output_tokens": 1204
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:25:55"
+  }
+ ],
+ "proposals": {
+  "toolu_01VHu4C9JtsbZXVHdxNhJ1TV": {
+   "action": "deploy",
+   "title": "B-LF-2 CUST-WEB VLAN 230 / VNI 10230 다시 배포",
+   "reason": "12-11 23:20:09 admin(10.255.0.10)이 콘솔에서 B-LF-2의 vlan 230과 vxlan vlan 230 vni 10230을 지움 (MFO 드리프트 missing, 로그로 확인). 정책 4f3c418과 MLAG 피어 B-LF-1에는 VLAN 230이 있음. preview 결과 추가되는 줄은 B-LF-2에 3줄뿐 (vlan 230 /",
+   "target_commit": "",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_01VHu4C9JtsbZXVHdxNhJ1TV",
+   "plan": {
+    "what": "정책대로 빠진 설정 넣기 (02_tenants_deploy)",
+    "devices": [
+     {
+      "device": "B-LF-2",
+      "site": "B",
+      "adds": 3,
+      "backup_at": "12/11 23:20",
+      "lines": [
+       "+ vlan 230",
+       "+   name CUST-WEB",
+       "+   vxlan vlan 230 vni 10230"
+      ]
+     }
+    ]
+   },
+   "state": "applied",
+   "log": [
+    "23:22:42 admin 장비 미리보기 요청 (Ansible --check, 장비 변경 없음)",
+    "23:23:22 장비 미리보기 done (MFO 작업 20261211-232242-C)",
+    "23:23:27 admin 승인 → 적용 시작",
+    "23:23:27 MFO 작업 20261211-232327-C 실행 중",
+    "23:24:31 적용 done (MFO 작업 20261211-232327-C)"
+   ],
+   "created": "2026-12-11 23:22:11",
+   "job_lines": [
+    "02_tenants_deploy 사이트 B: done, 바뀐 장비 1대 (B-LF-2), 명령 B-LF-2: vlan 230 · name CUST-WEB · interface Vxlan1 · vxlan vlan 230 vni 10230",
+    "배포 전후 상태 비교: ok",
+    "점검 다시 계산: 어긋남 1건"
+   ]
+  },
+  "toolu_01Ecrr7tCFhbcLHs9Ha3o1sP": {
+   "action": "read",
+   "title": "B-LF-2 설정 다시 읽고 드리프트 점검 새로 하기",
+   "reason": "배포 뒤 장비에서 직접 확인함: VLAN 230 active, VNI 10230 매핑 있음, Vlan230 SVI up. 그런데 mfo_drift(23:24:28)는 backup_at 12/11 23:20 설정으로 비교해 아직 missing 1건이 남음. 설정을 다시 읽으면 드리프트가 0건이 되고 Zabbix 129820이 해소될 것으로 예상. 장비 설정은",
+   "target_commit": "",
+   "sites": [
+    "B"
+   ],
+   "id": "toolu_01Ecrr7tCFhbcLHs9Ha3o1sP",
+   "plan": {
+    "what": "장비 설정 다시 읽기 · 점검 새로 (04_backup, 장비 변경 없음)"
+   },
+   "state": "applied",
+   "log": [
+    "23:25:09 admin 승인 → 적용 시작",
+    "23:25:09 MFO 작업 20261211-232509-C 실행 중",
+    "23:25:41 적용 done (MFO 작업 20261211-232509-C)"
+   ],
+   "created": "2026-12-11 23:24:46",
+   "job_lines": [
+    "04_backup 사이트 A: done, 읽은 장비 12대",
+    "04_backup 사이트 B: done, 읽은 장비 8대",
+    "점검 다시 계산: 어긋남 0건"
+   ]
+  }
+ },
+ "info": {
+  "problem": {
+   "eventid": "129820",
+   "host": "MFO",
+   "name": "MFO drift detected",
+   "severity": "높음",
+   "sev": 4,
+   "clock": 1796998842,
+   "since": "12-11 23:20",
+   "ack": false
+  }
+ }
+}

@@ -1,0 +1,32 @@
+# Day-1 재적용 — A-BGW-1 (12/02). 팀원이 콘솔로 재구성하며 관리 설정이 빠짐 → 01_mgmt_baseline 적용
+# 전: 8d6bce2 (08:38 미리보기 직전 백업)  후: bcd7bb9 (08:40 적용 뒤 백업)  — 백업 git(site-A) 비교, 해시는 가림
+ A-BGW-1.cfg | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
++feature nxapi
++feature lldp
++clock timezone KST 9 0
++username mfo password 5 <해시>  role network-admin
++username mfo passphrase  lifetime 99999 warntime 14 gracetime 3
++username zabbix password 5 <해시>  role network-operator
++username zabbix passphrase  lifetime 99999 warntime 14 gracetime 3
++ip access-list ACL-MGMT-SSH
++  10 permit tcp 10.255.1.10/32 any eq 22 
++  20 permit tcp 10.255.0.10/32 any eq 22 
++ip access-list ACL-SNMP
++  10 permit udp 10.255.1.10/32 any eq snmp 
++  20 permit udp 10.255.0.10/32 any eq snmp 
++snmp-server user mfo network-admin auth md5 <해시> priv aes-128 <해시> localizedV2key
++snmp-server user zabbix network-operator auth md5 <해시> priv aes-128 <해시> localizedV2key
++snmp-server host 10.255.1.10 traps version 2c CHANGE_ME_SNMP
++snmp-server host 10.255.1.10 use-vrf management
++snmp-server community CHANGE_ME_SNMP group network-operator
++snmp-server community CHANGE_ME_SNMP use-ipv4acl ACL-SNMP
++ntp server 10.255.1.1 use-vrf management
++nxapi use-vrf management
++  access-class ACL-MGMT-SSH in
++logging server 10.255.1.10 6 use-vrf management
++logging server 10.255.0.10 6 use-vrf management
+
+# 같은 날 B-BGW-1 (노드 새로 구축 뒤 Day-1, 10:28 → 10:30)
+ B-BGW-1.cfg | 69 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 68 insertions(+), 1 deletion(-)

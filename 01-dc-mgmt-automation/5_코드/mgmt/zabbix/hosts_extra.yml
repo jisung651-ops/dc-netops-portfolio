@@ -1,0 +1,22 @@
+# =====================================================================
+#  Zabbix 감시 대상 중 MFO 장비 목록(mfo/inventory/devices.yml)에 없는 것
+#  축소 토폴로지(11/30): Site A 외부망 삭제. 외부망은 Site B만.
+# =====================================================================
+hosts:
+  # 관리 라우터
+  - { name: MGMT-R-NOC, zone: NOC, kind: ios,     ip: 10.255.0.1,  group: 관리망 }
+  - { name: MGMT-R-A,   zone: A,   kind: ios,     ip: 10.255.1.1,  group: 관리망 }
+  - { name: MGMT-R-B,   zone: B,   kind: ios,     ip: 10.255.2.1,  group: 관리망 }
+  # DCI 라우터 (NOC 존)
+  - { name: DCI-R1,     zone: NOC, kind: ios_bgp,     ip: 10.255.0.31, group: DCI }
+  - { name: DCI-R2,     zone: NOC, kind: ios_bgp,     ip: 10.255.0.32, group: DCI }
+  # 외부망 (Site B만, 8대)
+  - { name: EXT-B-SW-1, zone: B, kind: ios,     ip: 10.255.2.71, group: 외부망 }
+  - { name: EXT-B-SW-2, zone: B, kind: ios,     ip: 10.255.2.72, group: 외부망 }
+  - { name: EXT-B-SW-3, zone: B, kind: ios,     ip: 10.255.2.73, group: 외부망 }
+  - { name: EXT-B-SW-4, zone: B, kind: ios,     ip: 10.255.2.74, group: 외부망 }
+  # ASA 페일오버 쌍 (11/30): 설정은 Primary(FW-1)에서 복제. .75 = 지금 활성 장비 주소, .76 = 대기 장비 주소 (전환되면 장비가 바뀜)
+  - { name: EXT-B-FW-1, zone: B, kind: asa,     ip: 10.255.2.75, group: 외부망, failover: primary, standby_ip: 10.255.2.76 }
+  - { name: EXT-B-FW-2, zone: B, kind: asa,     ip: 10.255.2.76, group: 외부망, failover: secondary }
+  - { name: EXT-B-RT-1, zone: B, kind: ios_bgp,     ip: 10.255.2.77, group: 외부망 }
+  - { name: EXT-B-RT-2, zone: B, kind: ios_bgp,     ip: 10.255.2.78, group: 외부망 }

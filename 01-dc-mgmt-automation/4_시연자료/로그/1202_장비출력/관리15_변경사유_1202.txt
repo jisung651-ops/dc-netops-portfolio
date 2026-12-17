@@ -1,0 +1,16 @@
+# 관리-15 변경 사유 필수 — 12/02 21시 (콘솔 API)
+
+$ POST /api/jobs {"action":"deploy","check":false,"sites":["B"]}   (사유 없음)
+{"error": "변경 사유를 넣으세요 (티켓 번호 · 이유 한 줄)"}
+
+$ POST /api/restore {"target":"5108fa9"}   (사유 없음 — 정책 커밋도 같음)
+{"error": "변경 사유를 넣으세요 (티켓 번호 · 이유 한 줄)"}
+
+$ mfo-central run 02_tenants_deploy --apply --site B   (사유 없음)
+[중단] 적용에는 --reason "티켓 번호 · 이유" 가 필요합니다 (작업 기록에 남음)
+
+# 사유를 넣은 작업 → 작업 기록 (중앙 central_jobs.tsv 마지막 열)
+2026-12-02 21:17:17	admin	02_tenants_deploy	적용	B	20261202-211641-B	done	e81d875	-	변경 없음 (8대 확인)	시험: 배포 전·후 상태 확인 (바뀌는 줄 0 배포)
+2026-12-02 21:18:43	admin	02_tenants_deploy	적용	B	20261202-211807-B	done	9b02b10	-	변경 없음 (8대 확인)	시험: 배포 전·후 상태 확인 (바뀌는 줄 0 배포, 2회차)
+
+# 화면: evidence/1202/gui/M16_작업기록_변경사유.png

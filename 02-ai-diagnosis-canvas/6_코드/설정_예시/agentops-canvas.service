@@ -1,0 +1,13 @@
+[Unit]
+Description=AI 진단 캔버스 (:8090)
+After=network-online.target mfo-console.service
+
+[Service]
+User=ubuntu
+Environment=AGENTOPS_HOME=/opt/agentops HOME=/home/ubuntu PYTHONUNBUFFERED=1
+ExecStart=/opt/agentops/venv/bin/python /opt/agentops/canvas/server.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

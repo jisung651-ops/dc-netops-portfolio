@@ -1,0 +1,107 @@
+{
+ "id": "20261211-221616",
+ "title": "TN-INTERLINK 테넌트 담당자 신고: 부산(Site B) 서버에서 서울(Site A) 서버로 통신이 가끔 안 된다고 함. 사이트 간 경로와 테넌트 설정을 점검해 줘",
+ "created": "2026-12-11 22:16:16",
+ "user": "admin",
+ "model": "",
+ "eventid": "",
+ "auto": false,
+ "state": "done",
+ "session_id": "01acf7ac-a673-4af4-928b-46dbdaa89c70",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 22:16:16",
+   "user": "admin",
+   "tools": 22,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.21,
+    "seven_day": 0.2
+   },
+   "duration_ms": 67287,
+   "num_turns": 23,
+   "cost": 0.1201596,
+   "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 16678,
+    "cache_read_input_tokens": 63596,
+    "output_tokens": 4706
+   },
+   "is_error": false,
+   "finished": "2026-12-11 22:17:27"
+  },
+  {
+   "kind": "ask",
+   "started": "2026-12-11 22:28:30",
+   "user": "admin",
+   "tools": 13,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.23,
+    "seven_day": 0.2
+   },
+   "duration_ms": 92904,
+   "num_turns": 14,
+   "cost": 0.2611205,
+   "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 15250,
+    "cache_read_input_tokens": 112169,
+    "output_tokens": 6872
+   },
+   "is_error": false,
+   "finished": "2026-12-11 22:30:06"
+  },
+  {
+   "kind": "verify",
+   "started": "2026-12-11 22:31:15",
+   "user": "system",
+   "tools": 7,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.23,
+    "seven_day": 0.2
+   },
+   "duration_ms": 22531,
+   "num_turns": 8,
+   "cost": 0.3176193,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5628,
+    "cache_read_input_tokens": 102108,
+    "output_tokens": 2376
+   },
+   "is_error": false,
+   "finished": "2026-12-11 22:31:41"
+  }
+ ],
+ "proposals": {
+  "toolu_018jE6ahmzFJH3CkvwPmQNS9": {
+   "action": "read",
+   "title": "BGW 설정 재수집 후 드리프트 재점검",
+   "reason": "드리프트 점검이 12/07 백업 기준이라 오래됨. 10310 MS-IR 누락 여부를 최신 설정으로 정책과 비교하기 위함. 읽기 전용이라 영향 없음.",
+   "target_commit": "",
+   "sites": [],
+   "id": "toolu_018jE6ahmzFJH3CkvwPmQNS9",
+   "plan": {
+    "what": "장비 설정 다시 읽기 · 점검 새로 (04_backup, 장비 변경 없음)"
+   },
+   "state": "applied",
+   "log": [
+    "22:30:39 admin 승인 → 적용 시작",
+    "22:30:39 MFO 작업 20261211-223039-C 실행 중",
+    "22:31:15 적용 done (MFO 작업 20261211-223039-C)"
+   ],
+   "created": "2026-12-11 22:17:18",
+   "job_lines": [
+    "04_backup 사이트 A: done, 바뀐 장비 ['A-BGW-1', 'A-EVPN-LF-1', 'A-EVPN-LF-2', 'A-EVPN-SP-1', 'A-NEW-LF-1', 'A-NEW-LF-2', 'A-NEW-SP-1', 'A-OLD-LF-1', 'A-OLD-LF-2', 'A-OLD-SP-1', 'A-SSP-1', 'A-SSP-2']",
+    "04_backup 사이트 B: done, 바뀐 장비 ['B-BGW-1', 'B-BL-1', 'B-BL-2', 'B-LF-1', 'B-LF-2', 'B-LF-3', 'B-SP-1', 'B-SP-2']",
+    "점검 다시 계산: 어긋남 0건"
+   ]
+  }
+ },
+ "info": {
+  "symptom": "TN-INTERLINK 테넌트 담당자 신고: 부산(Site B) 서버에서 서울(Site A) 서버로 통신이 가끔 안 된다고 함. 사이트 간 경로와 테넌트 설정을 점검해 줘"
+ }
+}

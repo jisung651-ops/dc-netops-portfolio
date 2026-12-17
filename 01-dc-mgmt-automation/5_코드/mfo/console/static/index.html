@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MFO 콘솔</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="skin.css">
+<link rel="stylesheet" href="vendor/xterm.css">
+</head>
+<body>
+<!-- 로그인 -->
+<div id="login" class="login hidden">
+  <form class="login-card" id="loginForm" autocomplete="on">
+    <div class="brand-big"><span class="logo">M</span><div><b>MFO 콘솔</b><small>Multi-Fabric Orchestrator · 3조</small></div></div>
+    <label>계정<input name="user" autocomplete="username" required autofocus></label>
+    <label>암호<input name="password" type="password" autocomplete="current-password" required></label>
+    <button class="btn primary" type="submit">로그인</button>
+    <p class="err" id="loginErr"></p>
+    <p class="muted small">허가된 담당자만 접속합니다. 모든 변경은 계정 이름으로 기록됩니다.</p>
+  </form>
+</div>
+
+<!-- 본 화면 -->
+<div id="app" class="app hidden">
+  <aside class="side">
+    <div class="brand"><span class="logo">M</span><div><b>MFO 콘솔</b><small>중앙 오케스트레이터</small></div></div>
+    <nav id="nav">
+      <a href="#overview" data-p="overview"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg></i>개요</a>
+      <div class="nav-h">정책</div>
+      <a href="#tenants" data-p="tenants"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 3 8l9 5 9-5-9-5z"/><path d="m3 13 9 5 9-5"/></svg></i>테넌트</a>
+      <a href="#new" data-p="new"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg></i>새 테넌트</a>
+      <a href="#policy" data-p="policy"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></i>정책 편집</a>
+      <div class="nav-h">운영</div>
+      <a href="#deploy" data-p="deploy"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4M7 9l5-5 5 5"/><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></svg></i>배포</a>
+      <a href="#drift" data-p="drift"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v12M17 8v12"/><path d="m4 13 3 3 3-3M14 11l3-3 3 3"/></svg></i>점검·가져오기</a>
+      <a href="#backups" data-p="backups"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg></i>백업·원복</a>
+      <a href="#ztp" data-p="ztp"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="14" width="18" height="6" rx="1"/><path d="M7 17h.01M11 17h.01"/><path d="M12 3v8M8.5 7.5 12 11l3.5-3.5"/></svg></i>장비 증설(ZTP)</a>
+      <a href="#history" data-p="history"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r=".8"/><circle cx="4.5" cy="12" r=".8"/><circle cx="4.5" cy="18" r=".8"/></svg></i>작업 기록</a>
+      <a href="#guide" data-p="guide"><i><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6M9 12h4"/></svg></i>사용 설명서</a>
+    </nav>
+    <div class="side-foot">
+      <a id="zbxLink" target="_blank" rel="noopener" class="ext">Zabbix 관제 화면</a>
+      <div class="who"><span id="who"></span><button class="link" id="logout">로그아웃</button></div>
+    </div>
+  </aside>
+  <main>
+    <header class="top">
+      <h1 id="title">개요</h1>
+      <div class="top-r">
+        <a id="zbxTop" class="btn sm zbx" target="_blank" rel="noopener" title="Zabbix 관제 화면을 새 탭으로"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Zabbix 관제</a>
+        <span class="chip" id="polChip" title="중앙 원본 정책 버전">정책 -</span>
+        <span class="chip" id="siteChip"></span>
+        <button class="chip job-chip hidden" id="jobChip"></button>
+        <span class="clock mono" id="clock" title="이 PC 시각"></span>
+      </div>
+    </header>
+    <section id="view" class="view"></section>
+  </main>
+</div>
+
+<!-- 작업 진행 -->
+<div id="drawer" class="drawer hidden"></div>
+<!-- 대화상자 -->
+<div id="modal" class="modal hidden"><div class="modal-card"><button class="x" id="modalX">×</button><div id="modalBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+<script src="vendor/xterm.js"></script>
+<script src="vendor/xterm-addon-fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

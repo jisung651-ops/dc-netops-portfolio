@@ -1,0 +1,45 @@
+# 관리 기본 설정 (Day-1) — 계정 mfo·zabbix, NX-API/eAPI, SNMP, syslog, NTP, 시간대, LLDP
+# 첫 적용은 API가 꺼져 있으므로 SSH + admin 으로 접속한다 (Day-0에서 구축 담당이 열어 둔 경로)
+# 템플릿은 접속 경로(관리 IP·기본 경로·admin·SSH)를 건드리지 않는다
+# 실행:
+#   (암호 CHANGE_ME·커뮤니티 CHANGE_ME_SNMP 기본값. 다른 값이면 MFO_DEVICE_PASSWORD·MFO_SNMP_COMMUNITY)
+#   ansible-playbook playbooks/01_mgmt_baseline.yml --limit site_a --check --diff   # 미리 보기
+#   ansible-playbook playbooks/01_mgmt_baseline.yml --limit site_a                  # 적용
+- name: 관리 기본 설정 파일 만들기 (장비에 넣지 않음)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tags: [render]
+  tasks:
+    - name: 실행 시각
+      ansible.builtin.set_fact:
+        mfo_stamp_fact: "{{ now(fmt='%Y%m%d-%H%M%S') }}"
+
+    - name: 설정 생성 (주석 제거본)
+      ansible.builtin.command: "{{ mfo_run }} render --mgmt --plain --out {{ mfo_out }}"
+      changed_when: false
+      check_mode: false
+
+- name: 관리 기본 설정 넣기
+  hosts: nxos:eos
+  gather_facts: false
+  serial: 5
+  vars:
+    ansible_connection: ansible.netcommon.network_cli
+    ansible_user: admin
+    mfo_stamp: "{{ hostvars['localhost']['mfo_stamp_fact'] }}"
+  tasks:
+    - name: 설정 넣기
+      ansible.builtin.include_tasks: ../tasks/push_config.yml
+      vars:
+        cfg_file: "{{ mfo_out }}/{{ inventory_hostname }}.mgmt.cfg"
+
+- name: 변경 기록
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    mfo_job: 관리 기본 설정
+    mfo_changed_hosts: "{{ groups['all'] | map('extract', hostvars) | selectattr('mfo_changed', 'defined') | selectattr('mfo_changed') | map(attribute='inventory_hostname') | list }}"
+  tasks:
+    - ansible.builtin.include_tasks: ../tasks/log_change.yml

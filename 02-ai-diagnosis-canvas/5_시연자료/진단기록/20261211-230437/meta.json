@@ -1,0 +1,78 @@
+{
+ "id": "20261211-230437",
+ "title": "[보통] B-LF-1 — Overlay: NVE 피어 3개 (기준 5개보다 적음)",
+ "created": "2026-12-11 23:04:37",
+ "user": "admin",
+ "model": "",
+ "eventid": "129765",
+ "auto": false,
+ "state": "done",
+ "session_id": "58ea7285-d458-4714-994a-3f476f570bc9",
+ "turns": [
+  {
+   "kind": "diagnose",
+   "started": "2026-12-11 23:04:37",
+   "user": "admin",
+   "tools": 34,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.44,
+    "seven_day": 0.23
+   },
+   "limits_start": {
+    "five_hour": 0.42,
+    "seven_day": 0.23
+   },
+   "duration_ms": 81809,
+   "num_turns": 35,
+   "cost": 0.2091261,
+   "usage": {
+    "input_tokens": 24,
+    "cache_creation_input_tokens": 27541,
+    "cache_read_input_tokens": 216741,
+    "output_tokens": 7724
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:06:02"
+  },
+  {
+   "kind": "ask",
+   "started": "2026-12-11 23:09:59",
+   "user": "admin",
+   "tools": 8,
+   "model": "claude-sonnet-5-5",
+   "limits": {
+    "five_hour": 0.45,
+    "seven_day": 0.23
+   },
+   "limits_start": {
+    "five_hour": 0.45,
+    "seven_day": 0.23
+   },
+   "duration_ms": 20039,
+   "num_turns": 9,
+   "cost": 0.2729036,
+   "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 5861,
+    "cache_read_input_tokens": 105175,
+    "output_tokens": 2980
+   },
+   "is_error": false,
+   "finished": "2026-12-11 23:10:22"
+  }
+ ],
+ "proposals": {},
+ "info": {
+  "problem": {
+   "eventid": "129765",
+   "host": "B-LF-1",
+   "name": "Overlay: NVE 피어 3개 (기준 5개보다 적음)",
+   "severity": "보통",
+   "sev": 3,
+   "clock": 1796997505,
+   "since": "12-11 22:58",
+   "ack": false
+  }
+ }
+}

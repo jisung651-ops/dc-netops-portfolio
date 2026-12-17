@@ -1,0 +1,26 @@
+# {{ s.name }} — MFO 관리 서버 네트워크 (자동 생성, mgmt/servers/gen). 직접 고치지 말 것
+# NIC1 관리망: 10.255.0.0/16 만 관리 라우터로 / NIC2 강의실 망: 강의장 PC 대역만 .254로 / NIC3 인터넷: 기본 경로
+network:
+  version: 2
+  ethernets:
+    {{ c.nic_names.mgmt }}:
+      addresses: [{{ s.mgmt_ip }}/{{ s.mgmt_prefix }}]
+      routes:
+        - to: {{ c.mgmt_supernet }}
+          via: {{ s.mgmt_gw }}
+    {{ c.nic_names.classroom }}:
+      addresses: [{{ s.classroom_ip }}/{{ c.classroom_prefix }}]
+{% if c.classroom_routes %}
+      routes:
+{% for r in c.classroom_routes %}
+        - to: {{ r }}
+          via: {{ c.classroom_gw }}
+{% endfor %}
+{% endif %}
+    {{ c.nic_names.internet }}:
+      addresses: [{{ s.internet_ip }}/{{ c.internet_prefix }}]
+      routes:
+        - to: default
+          via: {{ c.internet_gw }}
+      nameservers:
+        addresses: [{{ c.dns | join(', ') }}]
