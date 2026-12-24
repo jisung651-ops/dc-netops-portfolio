@@ -1,0 +1,8 @@
+# 8-11 미니 패브릭 장비 (서버 A 의 netns, FRR 10.7 + 리눅스 커널 6.8)
+sites:
+  M: { asn: 65000, overlay: evpn }
+devices:
+  - { name: mh-s1, site: M, role: spine, platform: linux, mgmt_ip: 10.250.255.254 }
+  - { name: mh-l1, site: M, role: leaf,  platform: linux, mgmt_ip: 10.250.255.1 }
+  - { name: mh-l2, site: M, role: leaf,  platform: linux, mgmt_ip: 10.250.255.2 }
+  - { name: mh-l3, site: M, role: border, platform: linux, mgmt_ip: 10.250.255.3 }   # 8-21: 쿠버네티스 L3Out (db 도 붙은 border leaf)

@@ -1,0 +1,152 @@
+{
+ "none": {
+  "probes": [
+   [
+    "mh-h1",
+    "tcp/8080",
+    "OK"
+   ],
+   [
+    "mh-h1",
+    "tcp/3306",
+    "OK"
+   ],
+   [
+    "mh-h1",
+    "icmp",
+    "OK"
+   ],
+   [
+    "mh-h2",
+    "tcp/8080",
+    "OK"
+   ],
+   [
+    "mh-h2",
+    "icmp",
+    "OK"
+   ]
+  ],
+  "hubble": [
+   "Dec 24 00:38:15.606: 10.10.100.11:51786 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:15.609: 10.10.100.11:51786 (world) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:15.609: 10.10.100.11:51786 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:15.609: 10.10.100.11:51786 (world) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:15.721: 10.10.100.11:41050 (world) -> tn-mh/api-1:3306 (ID:61427) to-endpoint FORWARDED (TCP Flags: SYN)",
+   "Dec 24 00:38:15.721: 10.10.100.11:41050 (world) <- tn-mh/api-1:3306 (ID:61427) to-stack FORWARDED (TCP Flags: SYN, ACK)",
+   "Dec 24 00:38:15.721: 10.10.100.11:41050 (world) -> tn-mh/api-1:3306 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:15.722: 10.10.100.11:41050 (world) <- tn-mh/api-1:3306 (ID:61427) to-stack FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:15.722: 10.10.100.11:41050 (world) -> tn-mh/api-1:3306 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:15.722: 10.10.100.11:41050 (world) <- tn-mh/api-1:3306 (ID:61427) to-stack FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:15.757: 10.10.100.11 (world) -> tn-mh/api-1 (ID:61427) to-endpoint FORWARDED (ICMPv4 EchoRequest)",
+   "Dec 24 00:38:15.757: 10.10.100.11 (world) <- tn-mh/api-1 (ID:61427) to-stack FORWARDED (ICMPv4 EchoReply)",
+   "Dec 24 00:38:16.891: 10.10.200.12:51826 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: SYN)",
+   "Dec 24 00:38:16.893: 10.10.200.12:51826 (world) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: SYN, ACK)",
+   "Dec 24 00:38:16.893: 10.10.200.12:51826 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:16.893: 10.10.200.12:51826 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:16.896: 10.10.200.12:51826 (world) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:16.896: 10.10.200.12:51826 (world) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:16.924: 10.10.200.12 (world) -> tn-mh/api-1 (ID:61427) to-endpoint FORWARDED (ICMPv4 EchoRequest)",
+   "Dec 24 00:38:16.924: 10.10.200.12 (world) <- tn-mh/api-1 (ID:61427) to-stack FORWARDED (ICMPv4 EchoReply)"
+  ],
+  "acl": []
+ },
+ "cnp": {
+  "probes": [
+   [
+    "mh-h1",
+    "tcp/8080",
+    "OK"
+   ],
+   [
+    "mh-h1",
+    "tcp/3306",
+    "FAIL"
+   ],
+   [
+    "mh-h1",
+    "icmp",
+    "OK"
+   ],
+   [
+    "mh-h2",
+    "tcp/8080",
+    "FAIL"
+   ],
+   [
+    "mh-h2",
+    "icmp",
+    "FAIL"
+   ]
+  ],
+  "hubble": [
+   "Dec 24 00:38:28.961: 10.10.100.11:40588 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: SYN)",
+   "Dec 24 00:38:28.961: 10.10.100.11:40588 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: SYN, ACK)",
+   "Dec 24 00:38:28.961: 10.10.100.11:40588 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:28.961: 10.10.100.11:40588 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:28.961: 10.10.100.11:40588 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:28.962: 10.10.100.11:40588 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:29.085: 10.10.100.11:41402 (ID:16777218) <> tn-mh/api-1:3306 (ID:61427) Policy denied DROPPED (TCP Flags: SYN)",
+   "Dec 24 00:38:30.122: 10.10.100.11:41402 (ID:16777218) <> tn-mh/api-1:3306 (ID:61427) Policy denied DROPPED (TCP Flags: SYN)",
+   "Dec 24 00:38:31.542: 10.10.100.11 (ID:16777218) -> tn-mh/api-1 (ID:61427) to-endpoint FORWARDED (ICMPv4 EchoRequest)",
+   "Dec 24 00:38:31.542: 10.10.100.11 (ID:16777218) <- tn-mh/api-1 (ID:61427) to-stack FORWARDED (ICMPv4 EchoReply)",
+   "Dec 24 00:38:32.658: 10.10.200.12:33512 (world) <> tn-mh/api-1:8080 (ID:61427) Policy denied DROPPED (TCP Flags: SYN)",
+   "Dec 24 00:38:33.706: 10.10.200.12:33512 (world) <> tn-mh/api-1:8080 (ID:61427) Policy denied DROPPED (TCP Flags: SYN)",
+   "Dec 24 00:38:35.080: 10.10.200.12 (world) <> tn-mh/api-1 (ID:61427) Policy denied DROPPED (ICMPv4 EchoRequest)",
+   "Dec 24 00:38:36.139: 10.10.200.12 (world) <> tn-mh/api-1 (ID:61427) Policy denied DROPPED (ICMPv4 EchoRequest)"
+  ],
+  "acl": []
+ },
+ "acl+cnp": {
+  "probes": [
+   [
+    "mh-h1",
+    "tcp/8080",
+    "OK"
+   ],
+   [
+    "mh-h1",
+    "tcp/3306",
+    "FAIL"
+   ],
+   [
+    "mh-h1",
+    "icmp",
+    "OK"
+   ],
+   [
+    "mh-h2",
+    "tcp/8080",
+    "FAIL"
+   ],
+   [
+    "mh-h2",
+    "icmp",
+    "FAIL"
+   ]
+  ],
+  "hubble": [
+   "Dec 24 00:38:48.965: 10.10.100.11:42258 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: SYN)",
+   "Dec 24 00:38:48.965: 10.10.100.11:42258 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: SYN, ACK)",
+   "Dec 24 00:38:48.966: 10.10.100.11:42258 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:48.966: 10.10.100.11:42258 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:48.967: 10.10.100.11:42258 (ID:16777218) -> tn-mh/api-1:8080 (ID:61427) to-endpoint FORWARDED (TCP Flags: ACK, FIN)",
+   "Dec 24 00:38:48.967: 10.10.100.11:42258 (ID:16777218) <- tn-mh/api-1:8080 (ID:61427) to-stack FORWARDED (TCP Flags: ACK)",
+   "Dec 24 00:38:51.474: 10.10.100.11 (ID:16777218) -> tn-mh/api-1 (ID:61427) to-endpoint FORWARDED (ICMPv4 EchoRequest)",
+   "Dec 24 00:38:51.474: 10.10.100.11 (ID:16777218) <- tn-mh/api-1 (ID:61427) to-stack FORWARDED (ICMPv4 EchoReply)"
+  ],
+  "acl": [
+   [
+    "l2",
+    "2",
+    "0.0.0.0/0→0.0.0.0/0 /* whitelist"
+   ],
+   [
+    "l3",
+    "4",
+    "0.0.0.0/0→0.0.0.0/0 /* whitelist"
+   ]
+  ]
+ },
+ "path": "파드 IP 10.244.0.244\nh1 → 파드 ping TTL: ttl=61  (64 에서 줄어든 만큼 라우팅 홉: l1 · l3 · 노드)\n--- l1 (web 리프): 파드 대역은 EVPN type-5, 다음 홉 l3 VTEP\n  Known via \"bgp\", distance 200, metric 0, vrf vrf-t, best\n  * 10.250.255.3, via br5000 onlink, weight 1\n--- l3 (border): Cilium 이 eBGP 로 광고, 다음 홉 노드\n  Known via \"bgp\", distance 20, metric 0, vrf vrf-t, best\n  * 172.18.0.2, via k8s0, weight 1\n--- Cilium 쪽\nNode                Local AS   Peer AS   Peer Address   Session State   Uptime   Family         Received   Advertised\nl8a-control-plane   65010      65000     172.18.0.250   established     4m6s     ipv4/unicast   6          1    \nNode                VRouter   Peer           Prefix          NextHop      Age    Attrs\nl8a-control-plane   65010     172.18.0.250   10.244.0.0/24   172.18.0.2   4m9s   [{Origin: i} {AsPath: 65010} {Nexthop: 172.18.0.2}]   \n"
+}

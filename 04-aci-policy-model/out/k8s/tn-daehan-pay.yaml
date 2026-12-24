@@ -1,0 +1,53 @@
+# lab8 정책 → Cilium (TN-DAEHAN-PAY). 생성: tools/k8s_cilium.py render (손으로 고치지 말 것)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tn-daehan-pay
+  labels:
+    lab8/tenant: TN-DAEHAN-PAY
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: epg-web
+  namespace: tn-daehan-pay
+  annotations:
+    lab8/contracts: (없음 — 같은 EPG 만)
+spec:
+  endpointSelector:
+    matchLabels:
+      epg: web
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: epg-db
+  namespace: tn-daehan-pay
+  annotations:
+    lab8/contracts: web-to-db
+spec:
+  endpointSelector:
+    matchLabels:
+      epg: db
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        epg: db
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+    toPorts:
+    - ports:
+      - port: '3306'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4

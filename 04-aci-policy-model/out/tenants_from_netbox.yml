@@ -1,0 +1,152 @@
+tenants:
+- name: NTP-SVC
+  description: Site A 1세대 범용 — NTP (기존 INTRA-SVC VLAN 110 이름만 변경, 대역 10.1.110.0/24 문서용)
+  overlay: flood-learn
+  l3_multisite: false
+  external: false
+  networks:
+  - name: NTP-SVC
+    vlan: 110
+    vni: 10110
+    gw: null
+    sites:
+    - A
+- name: SYSLOG-SVC
+  description: Site A 1세대 범용 — Syslog (12/03 신규, 대역 10.1.120.0/24 문서용)
+  overlay: flood-learn
+  l3_multisite: false
+  external: false
+  networks:
+  - name: SYSLOG-SVC
+    vlan: 120
+    vni: 10120
+    gw: null
+    sites:
+    - A
+- name: TN-WEB
+  description: Site B 웹 서비스
+  overlay: evpn
+  l3vni: 50201
+  l3vni_vlan: 3201
+  l3_multisite: false
+  external: true
+  networks:
+  - name: WEB-SVC
+    vlan: 210
+    vni: 10210
+    gw: 10.2.210.1/24
+    sites:
+    - B
+- name: TN-INTERLINK
+  description: 사이트 간 확장 (A+B)
+  overlay: evpn
+  l3vni: 50301
+  l3vni_vlan: 3301
+  l3_multisite: true
+  external: false
+  networks:
+  - name: INTERLINK-SVC
+    vlan: 310
+    vni: 10310
+    gw:
+      A: 10.3.1.1/24
+      B: 10.3.2.1/24
+    sites:
+    - A
+    - B
+    bgw_l2: true
+- name: TN-DAEHAN-ELEC
+  description: 대한전자 대외 서비스 — 사이트 간 L2 확장 + 외부망 연동
+  overlay: evpn
+  l3vni: 50302
+  l3vni_vlan: 3302
+  l3_multisite: true
+  external: true
+  networks:
+  - name: DAEHAN-ELEC-SVC
+    vlan: 330
+    vni: 10330
+    gw: 10.3.30.1/24
+    sites:
+    - A
+    - B
+- name: TN-DEV
+  description: 개발·검증 환경 (A 2세대 로컬)
+  overlay: evpn
+  l3vni: 50101
+  l3vni_vlan: 3101
+  l3_multisite: false
+  external: false
+  networks:
+  - name: DEV-SVC
+    vlan: 130
+    vni: 10130
+    gw: 10.1.130.1/24
+    sites:
+    - A
+- name: TN-DAEHAN-PAY
+  description: 계열사 결제 서비스 — APP·DB 분리, 외부 미연동
+  overlay: evpn
+  l3vni: 50202
+  l3vni_vlan: 3202
+  l3_multisite: false
+  external: false
+  networks:
+  - name: PAY-WEB
+    vlan: 220
+    vni: 10220
+    gw: 10.2.220.1/24
+    sites:
+    - B
+  - name: PAY-DB
+    vlan: 221
+    vni: 10221
+    gw: 10.2.221.1/24
+    sites:
+    - B
+- name: TN-CLOUD-CUST
+  description: 외부 고객사 임대 클라우드 — B 보더 리프 외부 연동(VRF)
+  overlay: evpn
+  l3vni: 50203
+  l3vni_vlan: 3203
+  l3_multisite: false
+  external: true
+  networks:
+  - name: CUST-WEB
+    vlan: 230
+    vni: 10230
+    gw: 10.2.230.1/24
+    sites:
+    - B
+- name: TN-GROUP-ERP
+  description: 그룹웨어·ERP 이중화 — 사이트 간 L2 확장 (양쪽 같은 IP)
+  overlay: evpn
+  l3vni: 50304
+  l3vni_vlan: 3304
+  l3_multisite: true
+  external: false
+  networks:
+  - name: ERP-SVC
+    vlan: 350
+    vni: 10350
+    gw: 10.3.50.1/24
+    sites:
+    - A
+    - B
+- name: TN-DR-REPL
+  description: 재해복구용 DB·백업 복제 (사이트 간 L3)
+  overlay: evpn
+  l3vni: 50303
+  l3vni_vlan: 3303
+  l3_multisite: true
+  external: false
+  networks:
+  - name: DR-REPL
+    vlan: 320
+    vni: 10320
+    gw:
+      A: 10.3.21.1/24
+      B: 10.3.22.1/24
+    sites:
+    - A
+    - B

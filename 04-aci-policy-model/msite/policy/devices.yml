@@ -1,0 +1,10 @@
+# 8-22 두 사이트 미니 패브릭 장비 (서버 A netns, FRR 10.7)
+sites:
+  S1: { asn: 65101, overlay: evpn }
+  S2: { asn: 65102, overlay: evpn }
+devices:
+  - { name: ms-s1,  site: S1, role: spine, platform: linux, mgmt_ip: 10.251.255.1 }
+  - { name: ms-a1,  site: S1, role: leaf,  platform: linux, mgmt_ip: 10.251.255.11 }
+  - { name: ms-s2,  site: S2, role: spine, platform: linux, mgmt_ip: 10.251.255.2 }
+  - { name: ms-b1,  site: S2, role: leaf,  platform: linux, mgmt_ip: 10.251.255.21 }
+  - { name: ms-ipn, site: S1, role: spine, platform: linux, mgmt_ip: 10.251.255.100 }   # 사이트 사이 IPN(ISN) 라우터

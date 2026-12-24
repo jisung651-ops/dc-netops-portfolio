@@ -1,0 +1,1830 @@
+{
+ "notrack": {
+  "seed": 1224,
+  "base_ttl": "60",
+  "windows": [
+   {
+    "name": "warmup",
+    "target": "-",
+    "t0": 1798070231.471,
+    "t1": 1798070243.496,
+    "fault_end": 1798070231.471,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 59,
+      "ok": 59,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 59,
+      "ok": 59,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 59
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 30,
+      "ok": 0,
+      "fail": 30,
+      "outage": 11.66,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 30,
+      "ok": 0,
+      "fail": 30,
+      "outage": 11.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 12,
+      "ok": 0,
+      "fail": 12,
+      "outage": 11.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {},
+    "bypass": 0
+   },
+   {
+    "name": "fw_open",
+    "target": "fw",
+    "t0": 1798070243.496,
+    "t1": 1798070257.559,
+    "fault_end": 1798070243.542,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 71
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.63,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.18,
+     "repaired": 0.33,
+     "what": [
+      "fw:filter"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "delay",
+    "target": "s1-e3",
+    "t0": 1798070257.559,
+    "t1": 1798070271.62,
+    "fault_end": 1798070265.606,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 69,
+      "ok": 67,
+      "fail": 2,
+      "outage": 0.4,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 62,
+      "ok": 60,
+      "fail": 2,
+      "outage": 1.01,
+      "ttl": {
+       "60": 60
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 65
+    },
+    "bypass": 0
+   },
+   {
+    "name": "pbr_wipe",
+    "target": "l2",
+    "t0": 1798070271.62,
+    "t1": 1798070285.669,
+    "fault_end": 1798070271.655,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.06,
+     "repaired": 0.17,
+     "what": [
+      "l2:rule"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 72
+    },
+    "bypass": 0
+   },
+   {
+    "name": "fw_open",
+    "target": "fw",
+    "t0": 1798070285.669,
+    "t1": 1798070299.739,
+    "fault_end": 1798070285.723,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.02,
+     "repaired": 0.16,
+     "what": [
+      "fw:filter"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe",
+    "target": "l1",
+    "t0": 1798070299.739,
+    "t1": 1798070313.809,
+    "fault_end": 1798070299.79,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.08,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.95,
+     "repaired": 0.99,
+     "what": [
+      "l1:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 72
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe_all",
+    "target": "all",
+    "t0": 1798070313.809,
+    "t1": 1798070327.973,
+    "fault_end": 1798070313.956,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 67,
+       "62": 4
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 38,
+      "ok": 5,
+      "fail": 33,
+      "outage": 12.84,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 37,
+      "ok": 4,
+      "fail": 33,
+      "outage": 12.84,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 16,
+      "ok": 2,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {
+       "62": 2
+      }
+     }
+    },
+    "repair": {
+     "detect": 0.88,
+     "repaired": 1.02,
+     "what": [
+      "l1:mangle",
+      "l2:mangle",
+      "l3:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 5,
+     "h2-h1-echo": 3,
+     "h1-h2-8080": 5,
+     "h1-h2-3306": 69
+    },
+    "bypass": 4
+   },
+   {
+    "name": "uplink_down",
+    "target": "l2",
+    "t0": 1798070327.973,
+    "t1": 1798070342.073,
+    "fault_end": 1798070334.049,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 2
+    },
+    "bypass": 0
+   },
+   {
+    "name": "pbr_wipe",
+    "target": "l2",
+    "t0": 1798070342.073,
+    "t1": 1798070356.129,
+    "fault_end": 1798070342.109,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 48,
+      "ok": 26,
+      "fail": 22,
+      "outage": 8.83,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 34,
+      "ok": 25,
+      "fail": 9,
+      "outage": 9.07,
+      "ttl": {
+       "60": 25
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 36,
+      "ok": 0,
+      "fail": 36,
+      "outage": 14.04,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 13,
+      "ok": 0,
+      "fail": 13,
+      "outage": 12.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.62,
+     "repaired": 0.75,
+     "what": [
+      "l2:rule"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 26
+    },
+    "bypass": 0
+   },
+   {
+    "name": "link_down",
+    "target": "l2",
+    "t0": 1798070356.129,
+    "t1": 1798070370.176,
+    "fault_end": 1798070362.161,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 69,
+      "ok": 68,
+      "fail": 1,
+      "outage": 0.4,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 66,
+      "ok": 65,
+      "fail": 1,
+      "outage": 1.01,
+      "ttl": {
+       "60": 65
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "uplink_down",
+    "target": "l2",
+    "t0": 1798070370.176,
+    "t1": 1798070384.237,
+    "fault_end": 1798070376.225,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 0
+    },
+    "bypass": 0
+   },
+   {
+    "name": "link_down",
+    "target": "l1",
+    "t0": 1798070384.237,
+    "t1": 1798070398.286,
+    "fault_end": 1798070390.27,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 48,
+      "ok": 26,
+      "fail": 22,
+      "outage": 8.83,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 34,
+      "ok": 25,
+      "fail": 9,
+      "outage": 9.06,
+      "ttl": {
+       "60": 25
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 33
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe",
+    "target": "l1",
+    "t0": 1798070398.286,
+    "t1": 1798070412.339,
+    "fault_end": 1798070398.327,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.42,
+     "repaired": 0.46,
+     "what": [
+      "l1:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 72
+    },
+    "bypass": 0
+   },
+   {
+    "name": "delay",
+    "target": "s1-e3",
+    "t0": 1798070412.339,
+    "t1": 1798070426.393,
+    "fault_end": 1798070420.38,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 66,
+      "ok": 62,
+      "fail": 4,
+      "outage": 0.8,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 58,
+      "ok": 55,
+      "fail": 3,
+      "outage": 1.01,
+      "ttl": {
+       "60": 55
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.63,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 61
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe_all",
+    "target": "all",
+    "t0": 1798070426.393,
+    "t1": 1798070440.528,
+    "fault_end": 1798070426.514,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "62": 2,
+       "60": 69
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 2,
+      "fail": 33,
+      "outage": 12.84,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 34,
+      "ok": 1,
+      "fail": 33,
+      "outage": 12.84,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 1,
+      "fail": 13,
+      "outage": 12.13,
+      "ttl": {
+       "62": 1
+      }
+     }
+    },
+    "repair": {
+     "detect": 0.32,
+     "repaired": 0.47,
+     "what": [
+      "l1:mangle",
+      "l2:mangle",
+      "l3:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 1,
+     "h2-h1-echo": 2,
+     "h1-h2-8080": 2,
+     "h1-h2-3306": 72
+    },
+    "bypass": 2
+   }
+  ]
+ },
+ "track": {
+  "seed": 1224,
+  "base_ttl": "60",
+  "windows": [
+   {
+    "name": "warmup",
+    "target": "-",
+    "t0": 1798071185.897,
+    "t1": 1798071197.916,
+    "fault_end": 1798071185.897,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 59,
+      "ok": 59,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 59,
+      "ok": 59,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 59
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 30,
+      "ok": 0,
+      "fail": 30,
+      "outage": 11.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 30,
+      "ok": 0,
+      "fail": 30,
+      "outage": 11.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 12,
+      "ok": 0,
+      "fail": 12,
+      "outage": 11.11,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {},
+    "bypass": 0
+   },
+   {
+    "name": "fw_open",
+    "target": "fw",
+    "t0": 1798071197.916,
+    "t1": 1798071211.977,
+    "fault_end": 1798071197.964,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 71
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.21,
+     "repaired": 0.24,
+     "what": [
+      "fw:filter"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "delay",
+    "target": "s1-e3",
+    "t0": 1798071211.977,
+    "t1": 1798071226.043,
+    "fault_end": 1798071220.026,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 68,
+      "ok": 66,
+      "fail": 2,
+      "outage": 0.4,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 58,
+      "ok": 55,
+      "fail": 3,
+      "outage": 1.01,
+      "ttl": {
+       "60": 55
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 66
+    },
+    "bypass": 0
+   },
+   {
+    "name": "pbr_wipe",
+    "target": "l2",
+    "t0": 1798071226.043,
+    "t1": 1798071240.1,
+    "fault_end": 1798071226.082,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.11,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.06,
+     "repaired": 0.12,
+     "what": [
+      "l2:rule"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 71
+    },
+    "bypass": 0
+   },
+   {
+    "name": "fw_open",
+    "target": "fw",
+    "t0": 1798071240.1,
+    "t1": 1798071254.167,
+    "fault_end": 1798071240.148,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.05,
+     "repaired": 0.08,
+     "what": [
+      "fw:filter"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 70
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe",
+    "target": "l1",
+    "t0": 1798071254.167,
+    "t1": 1798071268.276,
+    "fault_end": 1798071254.241,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 71
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.88,
+     "repaired": 0.91,
+     "what": [
+      "l1:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 72
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe_all",
+    "target": "all",
+    "t0": 1798071268.276,
+    "t1": 1798071282.474,
+    "fault_end": 1798071268.457,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "62": 4,
+       "60": 66
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 38,
+      "ok": 4,
+      "fail": 34,
+      "outage": 13.24,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 38,
+      "ok": 4,
+      "fail": 34,
+      "outage": 13.24,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 16,
+      "ok": 2,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {
+       "62": 2
+      }
+     }
+    },
+    "repair": {
+     "detect": 0.78,
+     "repaired": 0.89,
+     "what": [
+      "l1:mangle",
+      "l2:mangle",
+      "l3:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 4,
+     "h2-h1-echo": 2,
+     "h1-h2-8080": 4,
+     "h1-h2-3306": 69
+    },
+    "bypass": 4
+   },
+   {
+    "name": "uplink_down",
+    "target": "l2",
+    "t0": 1798071282.474,
+    "t1": 1798071296.556,
+    "fault_end": 1798071288.528,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 71,
+      "ok": 71,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 67,
+      "ok": 66,
+      "fail": 1,
+      "outage": 1.01,
+      "ttl": {
+       "60": 66
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [
+     "l2 ES 링크 내림 +0.1s"
+    ],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 72
+    },
+    "bypass": 0
+   },
+   {
+    "name": "pbr_wipe",
+    "target": "l2",
+    "t0": 1798071296.556,
+    "t1": 1798071310.614,
+    "fault_end": 1798071296.597,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.12,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.55,
+     "repaired": 0.6,
+     "what": [
+      "l2:rule"
+     ]
+    },
+    "track": [
+     "l2 ES 링크 올림 +12.2s"
+    ],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "link_down",
+    "target": "l2",
+    "t0": 1798071310.614,
+    "t1": 1798071324.67,
+    "fault_end": 1798071316.656,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 66,
+      "ok": 65,
+      "fail": 1,
+      "outage": 1.01,
+      "ttl": {
+       "60": 65
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 13,
+      "ok": 0,
+      "fail": 13,
+      "outage": 12.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "uplink_down",
+    "target": "l2",
+    "t0": 1798071324.67,
+    "t1": 1798071338.733,
+    "fault_end": 1798071330.719,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 68,
+      "ok": 66,
+      "fail": 2,
+      "outage": 0.8,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 66,
+      "ok": 65,
+      "fail": 1,
+      "outage": 1.01,
+      "ttl": {
+       "60": 65
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [
+     "l2 ES 링크 내림 +0.6s"
+    ],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 68
+    },
+    "bypass": 0
+   },
+   {
+    "name": "link_down",
+    "target": "l1",
+    "t0": 1798071338.733,
+    "t1": 1798071352.776,
+    "fault_end": 1798071344.762,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 54,
+      "ok": 36,
+      "fail": 18,
+      "outage": 6.43,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 41,
+      "ok": 34,
+      "fail": 7,
+      "outage": 6.54,
+      "ttl": {
+       "60": 34
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.36,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.09,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [
+     "l2 ES 링크 올림 +10.7s"
+    ],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 35
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe",
+    "target": "l1",
+    "t0": 1798071352.776,
+    "t1": 1798071366.832,
+    "fault_end": 1798071352.817,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "60": 70
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.1,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": 0.29,
+     "repaired": 0.31,
+     "what": [
+      "l1:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 69
+    },
+    "bypass": 0
+   },
+   {
+    "name": "delay",
+    "target": "s1-e3",
+    "t0": 1798071366.832,
+    "t1": 1798071380.887,
+    "fault_end": 1798071374.874,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 69,
+      "fail": 1,
+      "outage": 0.4,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 58,
+      "ok": 55,
+      "fail": 3,
+      "outage": 1.01,
+      "ttl": {
+       "60": 55
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.65,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 0,
+      "fail": 14,
+      "outage": 13.11,
+      "ttl": {}
+     }
+    },
+    "repair": {
+     "detect": null,
+     "repaired": null,
+     "what": []
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 0,
+     "h2-h1-echo": 0,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 70
+    },
+    "bypass": 0
+   },
+   {
+    "name": "acl_wipe_all",
+    "target": "all",
+    "t0": 1798071380.887,
+    "t1": 1798071395.031,
+    "fault_end": 1798071381.015,
+    "flows": {
+     "h1→h2 tcp/3306": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {}
+     },
+     "h1→h2 icmp": {
+      "n": 70,
+      "ok": 70,
+      "fail": 0,
+      "outage": 0.0,
+      "ttl": {
+       "62": 1,
+       "60": 69
+      }
+     },
+     "h1→h2 tcp/8080": {
+      "n": 35,
+      "ok": 0,
+      "fail": 35,
+      "outage": 13.64,
+      "ttl": {}
+     },
+     "h2→h1 tcp/80": {
+      "n": 34,
+      "ok": 0,
+      "fail": 34,
+      "outage": 13.25,
+      "ttl": {}
+     },
+     "h2→h1 icmp": {
+      "n": 14,
+      "ok": 1,
+      "fail": 13,
+      "outage": 12.13,
+      "ttl": {
+       "62": 1
+      }
+     }
+    },
+    "repair": {
+     "detect": 0.19,
+     "repaired": 0.32,
+     "what": [
+      "l1:mangle",
+      "l2:mangle",
+      "l3:mangle"
+     ]
+    },
+    "track": [],
+    "arrive": {
+     "h2-h1-80": 1,
+     "h2-h1-echo": 1,
+     "h1-h2-8080": 0,
+     "h1-h2-3306": 70
+    },
+    "bypass": 1
+   }
+  ]
+ }
+}

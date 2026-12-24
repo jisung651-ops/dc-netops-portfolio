@@ -1,0 +1,11 @@
+*filter
+:L8-WEB-WEB - [0:0]
+-A INPUT -i eth1 -j L8-WEB-WEB
+-A L8-WEB-WEB -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A L8-WEB-WEB -p icmp --icmp-type echo-reply -j ACCEPT
+-A L8-WEB-WEB -s 10.2.210.0/24 -m comment --comment "같은 EPG web" -j ACCEPT
+-A L8-WEB-WEB -p tcp --dport 80 -m comment --comment "inet-to-web ← internet" -j ACCEPT
+-A L8-WEB-WEB -p tcp --dport 443 -m comment --comment "inet-to-web ← internet" -j ACCEPT
+-A L8-WEB-WEB -p icmp --icmp-type echo-request -m comment --comment "inet-to-web ← internet" -j ACCEPT
+-A L8-WEB-WEB -m comment --comment "whitelist 기본 차단" -j DROP
+COMMIT

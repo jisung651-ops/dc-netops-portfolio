@@ -1,0 +1,109 @@
+{
+ "time": "2026-12-23 20:50",
+ "baseline": [
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "tcp/3306",
+   "expected": true,
+   "why": [
+    "web-to-db"
+   ],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "tcp/8080",
+   "expected": false,
+   "why": [],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "icmp",
+   "expected": true,
+   "why": [
+    "web-to-db"
+   ],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-db-1",
+   "dst": "pay-web-1",
+   "svc": "tcp/80",
+   "expected": false,
+   "why": [],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-db-1",
+   "dst": "pay-web-1",
+   "svc": "icmp",
+   "expected": false,
+   "why": [],
+   "got": true,
+   "raw": "OK"
+  }
+ ],
+ "enforced": [
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "tcp/3306",
+   "expected": true,
+   "why": [
+    "web-to-db"
+   ],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "tcp/8080",
+   "expected": false,
+   "why": [],
+   "got": false,
+   "raw": "FAIL timeout"
+  },
+  {
+   "src": "pay-web-1",
+   "dst": "pay-db-1",
+   "svc": "icmp",
+   "expected": true,
+   "why": [
+    "web-to-db"
+   ],
+   "got": true,
+   "raw": "OK"
+  },
+  {
+   "src": "pay-db-1",
+   "dst": "pay-web-1",
+   "svc": "tcp/80",
+   "expected": false,
+   "why": [],
+   "got": false,
+   "raw": "FAIL timeout"
+  },
+  {
+   "src": "pay-db-1",
+   "dst": "pay-web-1",
+   "svc": "icmp",
+   "expected": false,
+   "why": [],
+   "got": false,
+   "raw": "FAIL"
+  }
+ ],
+ "counters": {
+  "pay-web-1": "Chain L8-WEB (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       5      332 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED\n       0        0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 0\n       0        0 ACCEPT     all  --  *      *       10.2.220.0/24        0.0.0.0/0            /* 같은 EPG web */\n       4      288 DROP       all  --  *      *       10.2.221.0/24        0.0.0.0/0            /* VRF 안 다른 EPG */\n       0        0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* whitelist 기본 차단 */\n",
+  "pay-db-1": "Chain L8-DB (1 references)\n    pkts      bytes target     prot opt in     out     source               destination         \n       4      240 ACCEPT     all  --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED\n       0        0 ACCEPT     icmp --  *      *       0.0.0.0/0            0.0.0.0/0            icmptype 0\n       0        0 ACCEPT     all  --  *      *       10.2.221.0/24        0.0.0.0/0            /* 같은 EPG db */\n       1       60 ACCEPT     tcp  --  *      *       10.2.220.0/24        0.0.0.0/0            tcp dpt:3306 /* web-to-db ← web */\n       1       84 ACCEPT     icmp --  *      *       10.2.220.0/24        0.0.0.0/0            icmptype 8 /* web-to-db ← web */\n       2      120 DROP       all  --  *      *       10.2.220.0/24        0.0.0.0/0            /* VRF 안 다른 EPG */\n       0        0 DROP       all  --  *      *       0.0.0.0/0            0.0.0.0/0            /* whitelist 기본 차단 */\n"
+ }
+}

@@ -1,0 +1,94 @@
+{
+ "ACL_TABLE": {
+  "L8_TN_MH_WEB": {
+   "type": "L3",
+   "stage": "ingress",
+   "ports": [
+    "Ethernet0"
+   ],
+   "policy_desc": "lab8 TN-MH web 리프 ACL"
+  },
+  "L8_TN_MH_DB": {
+   "type": "L3",
+   "stage": "ingress",
+   "ports": [
+    "Ethernet4"
+   ],
+   "policy_desc": "lab8 TN-MH db 리프 ACL"
+  }
+ },
+ "ACL_RULE": {
+  "L8_TN_MH_WEB|RULE_1": {
+   "PRIORITY": "9998",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.100.0/24",
+   "DST_IP": "10.10.100.1/32",
+   "IP_PROTOCOL": "1",
+   "ICMP_TYPE": "8"
+  },
+  "L8_TN_MH_WEB|RULE_2": {
+   "PRIORITY": "9997",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.100.0/24",
+   "DST_IP": "10.10.200.0/24",
+   "IP_PROTOCOL": "6",
+   "L4_DST_PORT": "3306"
+  },
+  "L8_TN_MH_WEB|RULE_3": {
+   "PRIORITY": "9996",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.100.0/24",
+   "DST_IP": "10.10.200.0/24",
+   "IP_PROTOCOL": "1",
+   "ICMP_TYPE": "8"
+  },
+  "L8_TN_MH_WEB|RULE_4": {
+   "PRIORITY": "9995",
+   "PACKET_ACTION": "DROP",
+   "SRC_IP": "0.0.0.0/0",
+   "DST_IP": "10.10.200.0/24"
+  },
+  "L8_TN_MH_WEB|RULE_5": {
+   "PRIORITY": "9994",
+   "PACKET_ACTION": "DROP",
+   "SRC_IP": "0.0.0.0/0",
+   "DST_IP": "0.0.0.0/0"
+  },
+  "L8_TN_MH_DB|RULE_1": {
+   "PRIORITY": "9998",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.200.0/24",
+   "DST_IP": "10.10.200.1/32",
+   "IP_PROTOCOL": "1",
+   "ICMP_TYPE": "8"
+  },
+  "L8_TN_MH_DB|RULE_2": {
+   "PRIORITY": "9997",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.200.0/24",
+   "DST_IP": "10.10.100.0/24",
+   "IP_PROTOCOL": "6",
+   "L4_SRC_PORT": "3306"
+  },
+  "L8_TN_MH_DB|RULE_3": {
+   "PRIORITY": "9996",
+   "PACKET_ACTION": "FORWARD",
+   "SRC_IP": "10.10.200.0/24",
+   "DST_IP": "10.10.100.0/24",
+   "IP_PROTOCOL": "1",
+   "ICMP_TYPE": "0"
+  },
+  "L8_TN_MH_DB|RULE_4": {
+   "PRIORITY": "9995",
+   "PACKET_ACTION": "DROP",
+   "SRC_IP": "0.0.0.0/0",
+   "DST_IP": "10.10.100.0/24"
+  },
+  "L8_TN_MH_DB|RULE_5": {
+   "PRIORITY": "9994",
+   "PACKET_ACTION": "DROP",
+   "SRC_IP": "0.0.0.0/0",
+   "DST_IP": "0.0.0.0/0"
+  }
+ }
+}

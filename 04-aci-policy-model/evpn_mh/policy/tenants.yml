@@ -1,0 +1,17 @@
+# 8-11 리눅스 미니 패브릭 (서버 A netns) 용 테넌트 — lab5 형식
+version: 1
+defaults: { rt_asn: 65000, rd: auto, anycast_gw_mac: "0000.2222.3333", gw_prefix_len: 24 }
+sites:
+  M: { name: 미니, role: EVPN 멀티호밍 시험 }
+tenants:
+  - name: TN-MH
+    description: ESI 멀티호밍 + 리프 ACL 시험
+    overlay: evpn
+    l3vni: 50900
+    l3vni_vlan: 3900
+    l3_multisite: false
+    external: true                   # 8-21: mh-l3 의 쿠버네티스 L3Out
+    networks:
+      - { name: MH-WEB, vlan: 100, vni: 10100, gw: 10.10.100.1/24, sites: [M] }
+      - { name: MH-DB,  vlan: 200, vni: 10200, gw: 10.10.200.1/24, sites: [M] }
+      - { name: MH-SVC, vlan: 250, vni: 10250, gw: 10.10.250.1/24, sites: [M] }   # 서비스 BD (방화벽 mh-fw)

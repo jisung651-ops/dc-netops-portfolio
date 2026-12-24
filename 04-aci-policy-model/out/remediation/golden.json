@@ -1,0 +1,28 @@
+{
+ "pay-web-1": [
+  "-P INPUT ACCEPT",
+  "-P FORWARD ACCEPT",
+  "-P OUTPUT ACCEPT",
+  "-N L8-WEB",
+  "-A INPUT -i eth1 -j L8-WEB",
+  "-A L8-WEB -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT",
+  "-A L8-WEB -p icmp -m icmp --icmp-type 0 -j ACCEPT",
+  "-A L8-WEB -s 10.2.220.0/24 -m comment --comment \"\uac19\uc740 EPG web\" -j ACCEPT",
+  "-A L8-WEB -s 10.2.221.0/24 -m comment --comment \"VRF \uc548 \ub2e4\ub978 EPG\" -j DROP",
+  "-A L8-WEB -m comment --comment \"whitelist \uae30\ubcf8 \ucc28\ub2e8\" -j DROP"
+ ],
+ "pay-db-1": [
+  "-P INPUT ACCEPT",
+  "-P FORWARD ACCEPT",
+  "-P OUTPUT ACCEPT",
+  "-N L8-DB",
+  "-A INPUT -i eth1 -j L8-DB",
+  "-A L8-DB -m conntrack --ctstate RELATED,ESTABLISHED -j ACCEPT",
+  "-A L8-DB -p icmp -m icmp --icmp-type 0 -j ACCEPT",
+  "-A L8-DB -s 10.2.221.0/24 -m comment --comment \"\uac19\uc740 EPG db\" -j ACCEPT",
+  "-A L8-DB -s 10.2.220.0/24 -p tcp -m tcp --dport 3306 -m comment --comment \"web-to-db \u2190 web\" -j ACCEPT",
+  "-A L8-DB -s 10.2.220.0/24 -p icmp -m icmp --icmp-type 8 -m comment --comment \"web-to-db \u2190 web\" -j ACCEPT",
+  "-A L8-DB -s 10.2.220.0/24 -m comment --comment \"VRF \uc548 \ub2e4\ub978 EPG\" -j DROP",
+  "-A L8-DB -m comment --comment \"whitelist \uae30\ubcf8 \ucc28\ub2e8\" -j DROP"
+ ]
+}

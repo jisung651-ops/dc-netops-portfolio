@@ -1,0 +1,87 @@
+# 참고용 사본: 원래 저장소에서는 .github/workflows/ 에 두고 PR 마다 돌렸다. 공개본에서는 실행하지 않는다.
+# lab8 정책 GitOps — 정책(PR) → 검사 → 영향 분석 → Batfish → (승인) → 병합
+# 배포는 여기서 하지 않는다 (GitHub 는 실습망에 닿지 않음). 병합된 정책을 MFO 콘솔에서 배포하는 흐름.
+name: lab8-policy
+
+on:
+  pull_request:
+    paths: ["04-aci-policy-model/**", "01-dc-mgmt-automation/5_코드/mfo/policy/**", ".github/workflows/lab8-policy.yml"]
+  push:
+    branches: [main]
+    paths: ["04-aci-policy-model/**", ".github/workflows/lab8-policy.yml"]
+  workflow_dispatch:
+
+jobs:
+  policy:
+    name: 검사 · 영향 분석
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml jinja2
+      - name: 단위 시험
+        working-directory: 04-aci-policy-model
+        run: python -m unittest discover -s tests -v
+      - name: 검사 + 설정 생성
+        working-directory: 04-aci-policy-model
+        run: python tools/render.py
+      - name: 변경 전 영향 분석 (기준과 비교)
+        id: impact
+        working-directory: 04-aci-policy-model
+        run: |
+          BASE=${{ github.event.pull_request.base.sha || github.event.before }}
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE:04-aci-policy-model/policy/aci.yml" 2>/dev/null; then
+            echo "비교할 기준 정책 없음" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git show "$BASE:04-aci-policy-model/policy/aci.yml" > policy/_base.yml
+          set +e
+          python tools/impact.py policy/_base.yml policy/aci.yml --out out/impact.md
+          code=$?
+          set -e
+          cat out/impact.md >> "$GITHUB_STEP_SUMMARY"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ $code -eq 1 ] && exit 1 || exit 0
+      - name: 위험 변경은 승인 라벨 필요
+        if: steps.impact.outputs.code == '2' && github.event_name == 'pull_request' && !contains(github.event.pull_request.labels.*.name, 'risk-approved')
+        run: |
+          echo "::error::위험 표시가 있는 정책 변경입니다. 검토 후 PR 에 risk-approved 라벨을 붙이면 통과합니다."
+          exit 1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lab8-out, path: 04-aci-policy-model/out/ }
+
+  batfish:
+    name: Batfish 형식 검증
+    runs-on: ubuntu-latest
+    services:
+      batfish:
+        image: batfish/batfish:latest
+        ports: ["9996:9996", "9997:9997"]
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml jinja2 pybatfish
+      - name: Batfish 준비 대기
+        run: for i in $(seq 1 60); do nc -z localhost 9996 && exit 0; sleep 3; done; exit 1
+      - name: 설정 점검 + 계약 전수 탐색
+        working-directory: 04-aci-policy-model
+        env: { BATFISH_HOST: localhost }
+        run: |
+          mkdir -p out
+          python tools/batfish_check.py
+          cat out/batfish.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 바꾸기 전 증명 (Batfish 차등 분석 = 영향 분석 예측?)
+        working-directory: 04-aci-policy-model
+        env: { BATFISH_HOST: localhost }
+        run: |
+          BASE=${{ github.event.pull_request.base.sha || github.event.before }}
+          if [ -z "$BASE" ] || ! git cat-file -e "$BASE:04-aci-policy-model/policy/aci.yml" 2>/dev/null; then
+            echo "비교할 기준 정책 없음" >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          git show "$BASE:04-aci-policy-model/policy/aci.yml" > policy/_base.yml
+          python tools/batfish_diff.py policy/_base.yml policy/aci.yml
+          cat out/batfish_diff.md >> "$GITHUB_STEP_SUMMARY"

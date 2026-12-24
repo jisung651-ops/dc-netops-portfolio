@@ -1,0 +1,156 @@
+{
+ "B-LF-1": [
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "epg": "web",
+   "network": "PAY-WEB",
+   "vlan": 220,
+   "acl": "EPG-TN-DAEHAN-PAY-PAY-WEB",
+   "rules": 6
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "epg": "db",
+   "network": "PAY-DB",
+   "vlan": 221,
+   "acl": "EPG-TN-DAEHAN-PAY-PAY-DB",
+   "rules": 6
+  },
+  {
+   "tenant": "TN-WEB",
+   "epg": "web",
+   "network": "WEB-SVC",
+   "vlan": 210,
+   "acl": "EPG-TN-WEB-WEB-SVC",
+   "rules": 7
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "web",
+   "network": "T3-WEB",
+   "vlan": 240,
+   "acl": "EPG-TN-3TIER-T3-WEB",
+   "rules": 10
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "app",
+   "network": "T3-APP",
+   "vlan": 241,
+   "acl": "EPG-TN-3TIER-T3-APP",
+   "rules": 11
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "db",
+   "network": "T3-DB",
+   "vlan": 242,
+   "acl": "EPG-TN-3TIER-T3-DB",
+   "rules": 10
+  },
+  {
+   "tenant": "TN-3TIER",
+   "graph": "fw-web-app",
+   "side": "FWD",
+   "vlan": 240,
+   "acl": "SG-TN-3TIER-FW-WEB-APP-FWD",
+   "policy": "PBR-TN-3TIER-T3-WEB",
+   "next_hop": "10.2.249.10"
+  },
+  {
+   "tenant": "TN-3TIER",
+   "graph": "fw-web-app",
+   "side": "REV",
+   "vlan": 241,
+   "acl": "SG-TN-3TIER-FW-WEB-APP-REV",
+   "policy": "PBR-TN-3TIER-T3-APP",
+   "next_hop": "10.2.249.10"
+  }
+ ],
+ "B-LF-2": [
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "epg": "web",
+   "network": "PAY-WEB",
+   "vlan": 220,
+   "acl": "EPG-TN-DAEHAN-PAY-PAY-WEB",
+   "rules": 6
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "epg": "db",
+   "network": "PAY-DB",
+   "vlan": 221,
+   "acl": "EPG-TN-DAEHAN-PAY-PAY-DB",
+   "rules": 6
+  },
+  {
+   "tenant": "TN-WEB",
+   "epg": "web",
+   "network": "WEB-SVC",
+   "vlan": 210,
+   "acl": "EPG-TN-WEB-WEB-SVC",
+   "rules": 7
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "web",
+   "network": "T3-WEB",
+   "vlan": 240,
+   "acl": "EPG-TN-3TIER-T3-WEB",
+   "rules": 10
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "app",
+   "network": "T3-APP",
+   "vlan": 241,
+   "acl": "EPG-TN-3TIER-T3-APP",
+   "rules": 11
+  },
+  {
+   "tenant": "TN-3TIER",
+   "epg": "db",
+   "network": "T3-DB",
+   "vlan": 242,
+   "acl": "EPG-TN-3TIER-T3-DB",
+   "rules": 10
+  },
+  {
+   "tenant": "TN-3TIER",
+   "graph": "fw-web-app",
+   "side": "FWD",
+   "vlan": 240,
+   "acl": "SG-TN-3TIER-FW-WEB-APP-FWD",
+   "policy": "PBR-TN-3TIER-T3-WEB",
+   "next_hop": "10.2.249.10"
+  },
+  {
+   "tenant": "TN-3TIER",
+   "graph": "fw-web-app",
+   "side": "REV",
+   "vlan": 241,
+   "acl": "SG-TN-3TIER-FW-WEB-APP-REV",
+   "policy": "PBR-TN-3TIER-T3-APP",
+   "next_hop": "10.2.249.10"
+  }
+ ],
+ "B-BL-1": [
+  {
+   "tenant": "TN-WEB",
+   "epg": "internet",
+   "interface": "Ethernet3.210",
+   "acl": "L3OUT-TN-WEB-INTERNET",
+   "rules": 6
+  }
+ ],
+ "B-BL-2": [
+  {
+   "tenant": "TN-WEB",
+   "epg": "internet",
+   "interface": "Ethernet3.210",
+   "acl": "L3OUT-TN-WEB-INTERNET",
+   "rules": 6
+  }
+ ]
+}

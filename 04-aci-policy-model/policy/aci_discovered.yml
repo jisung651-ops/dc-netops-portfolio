@@ -1,0 +1,172 @@
+# 8-8 트래픽으로 만든 정책 초안 (tools/discover_lab.py 가 만듦, 손으로 고치지 말 것)
+version: 1
+base: ../../01-dc-mgmt-automation/5_코드/mfo/policy/tenants.yml
+inventory: ../../01-dc-mgmt-automation/5_코드/mfo/inventory/devices.yml
+add_tenants:
+- name: TN-3TIER
+  description: lab8 시험 — ACI 교과서 3계층 (WEB-APP-DB), 장비에는 배포 안 함
+  overlay: evpn
+  l3vni: 50204
+  l3vni_vlan: 3204
+  l3_multisite: false
+  external: false
+  networks:
+  - name: T3-WEB
+    vlan: 240
+    vni: 10240
+    gw: 10.2.240.1/24
+    sites:
+    - B
+  - name: T3-APP
+    vlan: 241
+    vni: 10241
+    gw: 10.2.241.1/24
+    sites:
+    - B
+  - name: T3-DB
+    vlan: 242
+    vni: 10242
+    gw: 10.2.242.1/24
+    sites:
+    - B
+  - name: T3-SVC
+    vlan: 249
+    vni: 10249
+    gw: 10.2.249.1/24
+    sites:
+    - B
+policies:
+  TN-DAEHAN-PAY:
+    mode: whitelist
+    epgs:
+      web:
+      - PAY-WEB
+      db:
+      - PAY-DB
+    filters:
+      obs-db-web:
+      - proto: tcp
+        ports:
+        - 9100
+      obs-web-db:
+      - proto: tcp
+        ports:
+        - 3306
+      - proto: icmp
+    contracts:
+    - name: db-to-web
+      consumer: db
+      provider: web
+      filters:
+      - obs-db-web
+    - name: web-to-db
+      consumer: web
+      provider: db
+      filters:
+      - obs-web-db
+    endpoints:
+    - name: pay-web-1
+      epg: web
+      ip: 10.2.220.11
+    - name: pay-db-1
+      epg: db
+      ip: 10.2.221.11
+    probes:
+    - from: pay-web-1
+      to: pay-db-1
+      proto: tcp
+      port: 3306
+    - from: pay-web-1
+      to: pay-db-1
+      proto: tcp
+      port: 8080
+    - from: pay-web-1
+      to: pay-db-1
+      proto: icmp
+    - from: pay-db-1
+      to: pay-web-1
+      proto: tcp
+      port: 80
+    - from: pay-db-1
+      to: pay-web-1
+      proto: icmp
+  TN-WEB:
+    mode: whitelist
+    epgs:
+      web:
+      - WEB-SVC
+    external_epgs:
+      internet:
+        prefixes:
+        - 0.0.0.0/0
+        l3out:
+          B-BL-1: Ethernet3.210
+          B-BL-2: Ethernet3.210
+    filters:
+      http:
+      - proto: tcp
+        ports:
+        - 80
+        - 443
+      dns:
+      - proto: udp
+        ports:
+        - 53
+      icmp:
+      - proto: icmp
+    contracts:
+    - name: inet-to-web
+      consumer: internet
+      provider: web
+      filters:
+      - http
+      - icmp
+    - name: web-to-dns
+      consumer: web
+      provider: internet
+      filters:
+      - dns
+  TN-3TIER:
+    mode: whitelist
+    epgs:
+      web:
+      - T3-WEB
+      app:
+      - T3-APP
+      db:
+      - T3-DB
+    filters:
+      app-api:
+      - proto: tcp
+        ports:
+        - 8080
+      mysql:
+      - proto: tcp
+        ports:
+        - 3306
+      icmp:
+      - proto: icmp
+    contracts:
+    - name: web-to-app
+      consumer: web
+      provider: app
+      filters:
+      - app-api
+    - name: app-to-db
+      consumer: app
+      provider: db
+      filters:
+      - mysql
+    - name: any-icmp
+      consumer: any
+      provider: any
+      filters:
+      - icmp
+    service_graphs:
+    - name: fw-web-app
+      contract: web-to-app
+      node:
+        name: T3-FW
+        kind: firewall
+        ip: 10.2.249.10
+        mac: 00:50:56:aa:bb:01

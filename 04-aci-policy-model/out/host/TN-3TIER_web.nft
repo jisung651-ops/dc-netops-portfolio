@@ -1,0 +1,13 @@
+table inet lab8_web {
+  chain input {
+    type filter hook input priority 0; policy accept;
+    iifname != "eth1" return
+    ct state established,related accept
+    ip saddr 10.2.240.0/24 accept comment "같은 EPG web"
+    ip saddr 10.2.241.0/24 icmp type echo-request accept comment "any-icmp ← app"
+    ip saddr 10.2.242.0/24 icmp type echo-request accept comment "any-icmp ← db"
+    ip saddr 10.2.241.0/24 drop comment "VRF 안 다른 EPG"
+    ip saddr 10.2.242.0/24 drop comment "VRF 안 다른 EPG"
+    drop comment "whitelist 기본 차단"
+  }
+}

@@ -1,0 +1,26 @@
+# 8-11 미니 패브릭 정책 — 같은 lab8 계산기로 리눅스 리프 ACL 생성
+version: 1
+base: tenants.yml
+inventory: devices.yml
+policies:
+  TN-MH:
+    mode: whitelist
+    epgs:
+      web: [MH-WEB]
+      db:  [MH-DB]
+    external_epgs:
+      k8s-api:                          # 8-21: 쿠버네티스 파드 대역 (Cilium 이 BGP 로 mh-l3 에 광고)
+        prefixes: [10.244.0.0/16]
+        l3out: { mh-l3: k8s0 }
+        k8s: { namespace: tn-mh, selector: { epg: api } }   # 클러스터 안에서는 같은 EPG 를 파드 라벨로
+    filters:
+      mysql: [{ proto: tcp, ports: [3306] }]
+      icmp:  [{ proto: icmp }]
+      api:   [{ proto: tcp, ports: [8080] }]
+    contracts:
+      - { name: web-to-db, consumer: web, provider: db, filters: [mysql, icmp] }
+      - { name: web-to-api, consumer: web, provider: k8s-api, filters: [api, icmp] }   # 8-21
+    service_graphs:
+      - name: fw-web-db
+        contract: web-to-db             # 8-12: 이 계약 트래픽을 방화벽 mh-fw 로 돌림 (리눅스 리프에서 PBR 실제 집행)
+        node: { name: mh-fw, kind: firewall, ip: 10.10.250.10, mac: "02:00:00:fa:00:10" }

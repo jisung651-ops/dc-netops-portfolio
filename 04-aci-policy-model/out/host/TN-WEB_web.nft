@@ -1,0 +1,12 @@
+table inet lab8_web {
+  chain input {
+    type filter hook input priority 0; policy accept;
+    iifname != "eth1" return
+    ct state established,related accept
+    ip saddr 10.2.210.0/24 accept comment "같은 EPG web"
+    tcp dport 80 accept comment "inet-to-web ← internet"
+    tcp dport 443 accept comment "inet-to-web ← internet"
+    icmp type echo-request accept comment "inet-to-web ← internet"
+    drop comment "whitelist 기본 차단"
+  }
+}

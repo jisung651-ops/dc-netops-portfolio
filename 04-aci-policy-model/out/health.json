@@ -1,0 +1,52 @@
+[
+ {
+  "tenant": "TN-DAEHAN-PAY",
+  "score": 98,
+  "devices": [
+   "B-LF-1",
+   "B-LF-2"
+  ],
+  "faults": [
+   [
+    "장비",
+    2,
+    "B-LF-1: 변경: Dec 23 20:53:52 admi... (심각도 1)"
+   ]
+  ],
+  "verified": true,
+  "deployed": true
+ },
+ {
+  "tenant": "TN-WEB",
+  "score": 98,
+  "devices": [
+   "B-BL-1",
+   "B-BL-2",
+   "B-LF-1",
+   "B-LF-2"
+  ],
+  "faults": [
+   [
+    "장비",
+    2,
+    "B-LF-1: 변경: Dec 23 20:53:52 admi... (심각도 1)"
+   ]
+  ],
+  "verified": false,
+  "deployed": true
+ },
+ {
+  "tenant": "TN-3TIER",
+  "score": 100,
+  "devices": [],
+  "faults": [
+   [
+    "배포",
+    0,
+    "lab8 시험 테넌트 — 장비 미배포 (점검 제외)"
+   ]
+  ],
+  "verified": false,
+  "deployed": false
+ }
+]

@@ -1,0 +1,40 @@
+diff --git a/zebra/rt_netlink.c b/zebra/rt_netlink.c
+index a77050f..e6b857f 100644
+--- a/zebra/rt_netlink.c
++++ b/zebra/rt_netlink.c
+@@ -64,6 +64,12 @@
+ #include "zebra/zebra_mpls.h"
+ #include "zebra/kernel_netlink.h"
+ #include "zebra/rt_netlink.h"
++
++/* lab8 8-24: upstream 커널(7.0 확인)의 EVPN-MH 동기 neigh 비트. FRR 의 NDA_EXT_FLAGS 는 upstream NDA_FLAGS_EXT 와 같은 번호 */
++#ifndef NTF_EXT_EXT_VALIDATED
++#define NTF_EXT_EXT_VALIDATED (1 << 2)
++#endif
++
+ #include "zebra/zebra_nhg.h"
+ #include "zebra/zebra_mroute.h"
+ #include "zebra/zebra_vxlan.h"
+@@ -3976,8 +3982,11 @@ static ssize_t netlink_neigh_update_msg_encode(
+ 
+ 
+ 	if (ext) {
+-		if (!nl_attr_put(&req->n, datalen, NDA_EXT_FLAGS, &ext_flags,
+-				 sizeof(ext_flags)))
++		/* lab8 8-24: Cumulus 비트(PEER_SYNC 0x02 = upstream LOCKED) 대신 upstream EXT_VALIDATED 로 */
++		uint32_t kext = (ext_flags & NTF_E_MH_PEER_SYNC) ? NTF_EXT_EXT_VALIDATED : 0;
++
++		if (!nl_attr_put(&req->n, datalen, NDA_EXT_FLAGS, &kext,
++				 sizeof(kext)))
+ 			return 0;
+ 	}
+ 
+@@ -4632,7 +4641,7 @@ static int netlink_ipneigh_change(struct nlmsghdr *h, int len, ns_id_t ns_id)
+ 
+ 		if (tb[NDA_EXT_FLAGS]) {
+ 			ext_flags = *(uint32_t *)RTA_DATA(tb[NDA_EXT_FLAGS]);
+-			if (ext_flags & NTF_E_MH_PEER_SYNC)
++			if (ext_flags & (NTF_E_MH_PEER_SYNC | NTF_EXT_EXT_VALIDATED))
+ 				dp_static = true;
+ 		}
+ 

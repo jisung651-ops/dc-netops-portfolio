@@ -1,0 +1,12 @@
+*filter
+:L8-3TIER-WEB - [0:0]
+-A INPUT -i eth1 -j L8-3TIER-WEB
+-A L8-3TIER-WEB -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+-A L8-3TIER-WEB -p icmp --icmp-type echo-reply -j ACCEPT
+-A L8-3TIER-WEB -s 10.2.240.0/24 -m comment --comment "같은 EPG web" -j ACCEPT
+-A L8-3TIER-WEB -s 10.2.241.0/24 -p icmp --icmp-type echo-request -m comment --comment "any-icmp ← app" -j ACCEPT
+-A L8-3TIER-WEB -s 10.2.242.0/24 -p icmp --icmp-type echo-request -m comment --comment "any-icmp ← db" -j ACCEPT
+-A L8-3TIER-WEB -s 10.2.241.0/24 -m comment --comment "VRF 안 다른 EPG" -j DROP
+-A L8-3TIER-WEB -s 10.2.242.0/24 -m comment --comment "VRF 안 다른 EPG" -j DROP
+-A L8-3TIER-WEB -m comment --comment "whitelist 기본 차단" -j DROP
+COMMIT

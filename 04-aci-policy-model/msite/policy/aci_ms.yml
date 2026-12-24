@@ -1,0 +1,18 @@
+# 8-22 Multi-Site 정책 — 한 번 쓰면 두 사이트 리프 ACL 이 같은 계산기로 나온다
+version: 1
+base: tenants.yml
+inventory: devices.yml
+policies:
+  TN-MS:
+    mode: whitelist
+    epgs:
+      web: [MS-WEB]          # 두 사이트에 걸친 EPG
+      app: [MS-APP]          # 사이트1
+      db:  [MS-DB]           # 사이트2
+    filters:
+      app-api: [{ proto: tcp, ports: [8080] }]
+      mysql:   [{ proto: tcp, ports: [3306] }]
+      icmp:    [{ proto: icmp }]
+    contracts:
+      - { name: web-to-app, consumer: web, provider: app, filters: [app-api, icmp] }   # 사이트2 web → 사이트1 app 은 사이트 간
+      - { name: app-to-db,  consumer: app, provider: db,  filters: [mysql, icmp] }     # 사이트1 app → 사이트2 db 는 사이트 간

@@ -1,0 +1,111 @@
+# lab8 정책 → Cilium (TN-3TIER). 생성: tools/k8s_cilium.py render (손으로 고치지 말 것)
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: tn-3tier
+  labels:
+    lab8/tenant: TN-3TIER
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: epg-web
+  namespace: tn-3tier
+  annotations:
+    lab8/contracts: any-icmp
+spec:
+  endpointSelector:
+    matchLabels:
+      epg: web
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+  - fromEndpoints:
+    - matchLabels:
+        epg: app
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4
+  - fromEndpoints:
+    - matchLabels:
+        epg: db
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: epg-app
+  namespace: tn-3tier
+  annotations:
+    lab8/contracts: any-icmp,web-to-app
+spec:
+  endpointSelector:
+    matchLabels:
+      epg: app
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        epg: app
+  - fromEndpoints:
+    - matchLabels:
+        epg: db
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+    toPorts:
+    - ports:
+      - port: '8080'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: epg-db
+  namespace: tn-3tier
+  annotations:
+    lab8/contracts: any-icmp,app-to-db
+spec:
+  endpointSelector:
+    matchLabels:
+      epg: db
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        epg: db
+  - fromEndpoints:
+    - matchLabels:
+        epg: app
+    toPorts:
+    - ports:
+      - port: '3306'
+        protocol: TCP
+  - fromEndpoints:
+    - matchLabels:
+        epg: app
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4
+  - fromEndpoints:
+    - matchLabels:
+        epg: web
+    icmps:
+    - fields:
+      - type: 8
+        family: IPv4

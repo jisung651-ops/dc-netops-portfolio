@@ -1,0 +1,648 @@
+{
+ "baseline": [
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": true,
+   "why": "web-to-app",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": true,
+   "why": "app-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": true,
+   "why": "web-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "web-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": false,
+   "why": "",
+   "got": true
+  }
+ ],
+ "enforced": [
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": true,
+   "why": "web-to-app",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "app",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "web",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": true,
+   "why": "app-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "app",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-3TIER",
+   "src": "db",
+   "dst": "app",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "any-icmp",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": true,
+   "why": "web-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "web",
+   "dst": "db",
+   "proto": "icmp",
+   "port": null,
+   "expected": true,
+   "why": "web-to-db",
+   "got": true
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 80,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 3306,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "tcp",
+   "port": 8080,
+   "expected": false,
+   "why": "",
+   "got": false
+  },
+  {
+   "tenant": "TN-DAEHAN-PAY",
+   "src": "db",
+   "dst": "web",
+   "proto": "icmp",
+   "port": null,
+   "expected": false,
+   "why": "",
+   "got": false
+  }
+ ],
+ "hubble": "Dec 23 13:55:12.232: tn-daehan-pay/db-1:37460 (ID:18580) <> tn-daehan-pay/web-1:80 (ID:2349) policy-verdict:none INGRESS DENIED (TCP Flags: SYN)\nDec 23 13:55:12.232: tn-daehan-pay/db-1:37460 (ID:18580) <> tn-daehan-pay/web-1:80 (ID:2349) Policy denied DROPPED (TCP Flags: SYN)\nDec 23 13:55:13.925: tn-daehan-pay/db-1:32986 (ID:18580) <> tn-daehan-pay/web-1:3306 (ID:2349) policy-verdict:none INGRESS DENIED (TCP Flags: SYN)\nDec 23 13:55:13.925: tn-daehan-pay/db-1:32986 (ID:18580) <> tn-daehan-pay/web-1:3306 (ID:2349) Policy denied DROPPED (TCP Flags: SYN)\nDec 23 13:55:14.984: tn-daehan-pay/db-1:32986 (ID:18580) <> tn-daehan-pay/web-1:3306 (ID:2349) policy-verdict:none INGRESS DENIED (TCP Flags: SYN)\nDec 23 13:55:14.984: tn-daehan-pay/db-1:32986 (ID:18580) <> tn-daehan-pay/web-1:3306 (ID:2349) Policy denied DROPPED (TCP Flags: SYN)\nDec 23 13:55:16.770: tn-daehan-pay/db-1:35120 (ID:18580) <> tn-daehan-pay/web-1:8080 (ID:2349) policy-verdict:none INGRESS DENIED (TCP Flags: SYN)\nDec 23 13:55:16.770: tn-daehan-pay/db-1:35120 (ID:18580) <> tn-daehan-pay/web-1:8080 (ID:2349) Policy denied DROPPED (TCP Flags: SYN)\nDec 23 13:55:17.801: tn-daehan-pay/db-1:35120 (ID:18580) <> tn-daehan-pay/web-1:8080 (ID:2349) policy-verdict:none INGRESS DENIED (TCP Flags: SYN)\nDec 23 13:55:17.801: tn-daehan-pay/db-1:35120 (ID:18580) <> tn-daehan-pay/web-1:8080 (ID:2349) Policy denied DROPPED (TCP Flags: SYN)\nDec 23 13:55:19.210: tn-daehan-pay/db-1 (ID:18580) <> tn-daehan-pay/web-1 (ID:2349) policy-verdict:none INGRESS DENIED (ICMPv4 EchoRequest)\nDec 23 13:55:19.210: tn-daehan-pay/db-1 (ID:18580) <> tn-daehan-pay/web-1 (ID:2349) Policy denied DROPPED (ICMPv4 EchoRequest)\n",
+ "endpoints": "ENDPOINT POLICY (ingress) (egress) STATUS\n352 Enabled Disabled k8s:epg=db ready\n652 Enabled Disabled k8s:epg=web ready\n1489 Enabled Disabled k8s:epg=app ready\n1959 Enabled Disabled k8s:epg=db ready\n3134 Enabled Disabled k8s:epg=web ready\n"
+}

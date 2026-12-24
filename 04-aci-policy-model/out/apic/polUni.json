@@ -1,0 +1,852 @@
+{
+ "polUni": {
+  "attributes": {},
+  "children": [
+   {
+    "fvTenant": {
+     "attributes": {
+      "name": "LAB8-TN-DAEHAN-PAY",
+      "descr": "계열사 결제 서비스 — APP·DB 분리, 외부 미연동"
+     },
+     "children": [
+      {
+       "fvCtx": {
+        "attributes": {
+         "name": "TN-DAEHAN-PAY",
+         "pcEnfPref": "enforced"
+        }
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "PAY-WEB",
+         "descr": "VLAN 220 VNI 10220"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-DAEHAN-PAY"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.220.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "PAY-DB",
+         "descr": "VLAN 221 VNI 10221"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-DAEHAN-PAY"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.221.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "mysql"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "tcp-3306",
+            "etherT": "ip",
+            "prot": "tcp",
+            "dFromPort": "3306",
+            "dToPort": "3306"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "icmp",
+            "etherT": "ip",
+            "prot": "icmp"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "web-to-db",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "mysql"
+              }
+             }
+            },
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "icmp"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvAp": {
+        "attributes": {
+         "name": "AP-TN-DAEHAN-PAY"
+        },
+        "children": [
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "web"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "PAY-WEB"
+              }
+             }
+            },
+            {
+             "fvRsCons": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-db"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "db"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "PAY-DB"
+              }
+             }
+            },
+            {
+             "fvRsProv": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-db"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fvTenant": {
+     "attributes": {
+      "name": "LAB8-TN-WEB",
+      "descr": "Site B 웹 서비스"
+     },
+     "children": [
+      {
+       "fvCtx": {
+        "attributes": {
+         "name": "TN-WEB",
+         "pcEnfPref": "enforced"
+        }
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "WEB-SVC",
+         "descr": "VLAN 210 VNI 10210"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-WEB"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.210.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "http"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "tcp-80",
+            "etherT": "ip",
+            "prot": "tcp",
+            "dFromPort": "80",
+            "dToPort": "80"
+           }
+          }
+         },
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "tcp-443",
+            "etherT": "ip",
+            "prot": "tcp",
+            "dFromPort": "443",
+            "dToPort": "443"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "dns"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "udp-53",
+            "etherT": "ip",
+            "prot": "udp",
+            "dFromPort": "53",
+            "dToPort": "53"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "icmp",
+            "etherT": "ip",
+            "prot": "icmp"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "inet-to-web",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "http"
+              }
+             }
+            },
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "icmp"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "web-to-dns",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "dns"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvAp": {
+        "attributes": {
+         "name": "AP-TN-WEB"
+        },
+        "children": [
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "web"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "WEB-SVC"
+              }
+             }
+            },
+            {
+             "fvRsProv": {
+              "attributes": {
+               "tnVzBrCPName": "inet-to-web"
+              }
+             }
+            },
+            {
+             "fvRsCons": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-dns"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "l3extOut": {
+        "attributes": {
+         "name": "L3OUT-internet",
+         "descr": "논리 객체만 (노드·인터페이스 프로필 없음)"
+        },
+        "children": [
+         {
+          "l3extRsEctx": {
+           "attributes": {
+            "tnFvCtxName": "TN-WEB"
+           }
+          }
+         },
+         {
+          "l3extInstP": {
+           "attributes": {
+            "name": "internet"
+           },
+           "children": [
+            {
+             "l3extSubnet": {
+              "attributes": {
+               "ip": "0.0.0.0/0",
+               "scope": "import-security"
+              }
+             }
+            },
+            {
+             "fvRsCons": {
+              "attributes": {
+               "tnVzBrCPName": "inet-to-web"
+              }
+             }
+            },
+            {
+             "fvRsProv": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-dns"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   },
+   {
+    "fvTenant": {
+     "attributes": {
+      "name": "LAB8-TN-3TIER",
+      "descr": "lab8 시험 — ACI 교과서 3계층 (WEB-APP-DB), 장비에는 배포 안 함"
+     },
+     "children": [
+      {
+       "fvCtx": {
+        "attributes": {
+         "name": "TN-3TIER",
+         "pcEnfPref": "enforced"
+        },
+        "children": [
+         {
+          "vzAny": {
+           "attributes": {},
+           "children": [
+            {
+             "vzRsAnyToCons": {
+              "attributes": {
+               "tnVzBrCPName": "any-icmp"
+              }
+             }
+            },
+            {
+             "vzRsAnyToProv": {
+              "attributes": {
+               "tnVzBrCPName": "any-icmp"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "T3-WEB",
+         "descr": "VLAN 240 VNI 10240"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-3TIER"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.240.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "T3-APP",
+         "descr": "VLAN 241 VNI 10241"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-3TIER"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.241.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "T3-DB",
+         "descr": "VLAN 242 VNI 10242"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-3TIER"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.242.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvBD": {
+        "attributes": {
+         "name": "T3-SVC",
+         "descr": "VLAN 249 VNI 10249"
+        },
+        "children": [
+         {
+          "fvRsCtx": {
+           "attributes": {
+            "tnFvCtxName": "TN-3TIER"
+           }
+          }
+         },
+         {
+          "fvSubnet": {
+           "attributes": {
+            "ip": "10.2.249.1/24",
+            "scope": "private"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "app-api"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "tcp-8080",
+            "etherT": "ip",
+            "prot": "tcp",
+            "dFromPort": "8080",
+            "dToPort": "8080"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "mysql"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "tcp-3306",
+            "etherT": "ip",
+            "prot": "tcp",
+            "dFromPort": "3306",
+            "dToPort": "3306"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "icmp",
+            "etherT": "ip",
+            "prot": "icmp"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "web-to-app",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "app-api"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "app-to-db",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "mysql"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzBrCP": {
+        "attributes": {
+         "name": "any-icmp",
+         "scope": "context"
+        },
+        "children": [
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "subj",
+            "revFltPorts": "yes"
+           },
+           "children": [
+            {
+             "vzRsSubjFiltAtt": {
+              "attributes": {
+               "tnVzFilterName": "icmp"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "fvAp": {
+        "attributes": {
+         "name": "AP-TN-3TIER"
+        },
+        "children": [
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "web"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "T3-WEB"
+              }
+             }
+            },
+            {
+             "fvRsCons": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-app"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "app"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "T3-APP"
+              }
+             }
+            },
+            {
+             "fvRsProv": {
+              "attributes": {
+               "tnVzBrCPName": "web-to-app"
+              }
+             }
+            },
+            {
+             "fvRsCons": {
+              "attributes": {
+               "tnVzBrCPName": "app-to-db"
+              }
+             }
+            }
+           ]
+          }
+         },
+         {
+          "fvAEPg": {
+           "attributes": {
+            "name": "db"
+           },
+           "children": [
+            {
+             "fvRsBd": {
+              "attributes": {
+               "tnFvBDName": "T3-DB"
+              }
+             }
+            },
+            {
+             "fvRsProv": {
+              "attributes": {
+               "tnVzBrCPName": "app-to-db"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vnsSvcCont": {
+        "attributes": {},
+        "children": [
+         {
+          "vnsSvcRedirectPol": {
+           "attributes": {
+            "name": "PBR-fw-web-app"
+           },
+           "children": [
+            {
+             "vnsRedirectDest": {
+              "attributes": {
+               "ip": "10.2.249.10",
+               "mac": "00:50:56:AA:BB:01",
+               "descr": "T3-FW"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+}
