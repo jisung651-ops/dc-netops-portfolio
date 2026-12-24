@@ -1,0 +1,76 @@
+{
+ "flows": [
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "tcp/3306",
+   "note": "web(SR Linux l1) → db(FRR f2) 계약",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "tcp/22",
+   "note": "web(l1) → db(f2) 계약 밖",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h2",
+   "dst": "h1",
+   "svc": "tcp/22",
+   "note": "db(f2) → web(l1) 계약 없음",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h1",
+   "dst": "h3",
+   "svc": "tcp/22",
+   "note": "web(l1) → web(f2) 같은 서브넷 L2 (SR Linux ↔ FRR VXLAN)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h3",
+   "dst": "h2",
+   "svc": "tcp/3306",
+   "note": "web(f2) → db(f2) 같은 리프 FRR 안 (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h2",
+   "dst": "h3",
+   "svc": "tcp/3306",
+   "note": "db(f2) → web(f2) 같은 리프 FRR 안 (계약 없음)",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "icmp",
+   "note": "web → db ping (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  }
+ ],
+ "mtu1500": true,
+ "frr_hits": [
+  "2      168 ACCEPT     icmp --  *      *       10.10.200.0/24       10.10.200.1          icmptype 8 /* 자기 게이트웨이 */",
+  "7      386 ACCEPT     tcp  --  *      *       10.10.200.0/24       10.10.100.0/24       tcp spt:3306 /* web-to-db 응답 → web */",
+  "4     3168 ACCEPT     icmp --  *      *       10.10.200.0/24       10.10.100.0/24       icmptype 0 /* web-to-db 응답 → web */",
+  "4      240 DROP       all  --  *      *       0.0.0.0/0            10.10.100.0/24       /* VRF 안 다른 EPG (계약 없음) */",
+  "2      168 ACCEPT     icmp --  *      *       10.10.100.0/24       10.10.100.1          icmptype 8 /* 자기 게이트웨이 */",
+  "4      204 ACCEPT     tcp  --  *      *       10.10.100.0/24       10.10.200.0/24       tcp dpt:3306 /* web-to-db → db */"
+ ]
+}

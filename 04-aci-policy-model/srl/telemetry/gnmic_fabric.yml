@@ -1,0 +1,43 @@
+# 2-C 실제 실습 패브릭(Site B Arista 5대) gNMI → Prometheus (CENTRAL 에서 systemd l8-gnmic-fabric)
+# 계정은 lab6 과 같은 읽기 전용 zabbix — 환경 변수 GNMIC_USERNAME · GNMIC_PASSWORD (/etc/l8-gnmic-fabric.env, root 600)
+insecure: true
+encoding: json_ietf
+timeout: 20s
+targets:
+  10.255.2.41:6030: { name: B-LF-1 }
+  10.255.2.42:6030: { name: B-LF-2 }
+  10.255.2.43:6030: { name: B-LF-3 }
+  10.255.2.51:6030: { name: B-BL-1 }
+  10.255.2.52:6030: { name: B-BL-2 }
+subscriptions:
+  counters:
+    paths:
+      - /interfaces/interface/state/counters/in-octets
+      - /interfaces/interface/state/counters/out-octets
+      - /interfaces/interface/state/counters/in-errors
+      - /interfaces/interface/state/counters/in-discards
+    stream-mode: sample
+    sample-interval: 10s
+  state:
+    paths:
+      - /interfaces/interface/state/oper-status
+      - /network-instances/network-instance/protocols/protocol/bgp/neighbors/neighbor/state/session-state
+    stream-mode: sample
+    sample-interval: 10s
+outputs:
+  prom:
+    type: prometheus
+    listen: :9805
+    expiration: 30s
+    event-processors: [state-num, name-tag]
+processors:
+  state-num:
+    event-strings:
+      value-names: [".*oper-status$", ".*session-state$"]
+      transforms:
+        - replace: { apply-on: value, old: "^(UP|ESTABLISHED|up|established)$", new: "1" }
+        - replace: { apply-on: value, old: "^[A-Za-z_]+$", new: "0" }
+  name-tag:                   # source(IP:포트) 대신 장비 이름 라벨
+    event-add-tag:
+      overwrite: true
+      add: { site: B }

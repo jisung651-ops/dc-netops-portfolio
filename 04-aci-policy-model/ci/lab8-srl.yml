@@ -1,0 +1,40 @@
+# lab8 8-25 SR Linux 패브릭 시험 — runner 안에서 containerlab 으로 EVPN-VXLAN 패브릭을 띄우고,
+# 정책에서 만든 IRB ACL 이 실제로 막고 통하는지 9개 흐름으로 확인한다 (강의실 환경 없이 재현).
+name: lab8-srl
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ["lab8_aci_policy/srl/**", "lab8_aci_policy/lib/render_srl.py", "lab8_aci_policy/lib/compile.py",
+            "lab8_aci_policy/evpn_mh/policy/**", ".github/workflows/lab8-srl.yml"]
+
+jobs:
+  srl:
+    name: SR Linux 패브릭 · ACL 9흐름
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: { python-version: "3.12" }
+      - run: pip install pyyaml jinja2
+      - name: containerlab 0.60.1 (실습 PNET 과 같은 판)
+        run: |
+          curl -sL https://github.com/srl-labs/containerlab/releases/download/v0.60.1/containerlab_0.60.1_linux_amd64.tar.gz | tar xz containerlab
+          sudo mv containerlab /usr/local/bin/ && containerlab version | grep -i version
+      - name: 이미지 받기
+        run: docker pull -q ghcr.io/nokia/srlinux:26.7.2 && docker pull -q ghcr.io/hellt/network-multitool
+      - name: 띄우기 → 시험 → 보고
+        working-directory: lab8_aci_policy
+        env: { SRL_LOCAL: "1", SRL_WORKDIR: "/tmp/l8clab/srl" }
+        run: |
+          python srl/srl.py ci
+          cat out/srl.md >> "$GITHUB_STEP_SUMMARY"
+      - name: 내리기
+        if: always()
+        working-directory: lab8_aci_policy
+        env: { SRL_LOCAL: "1", SRL_WORKDIR: "/tmp/l8clab/srl" }
+        run: python srl/srl.py down || true
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with: { name: srl-out, path: "lab8_aci_policy/out/srl*" }

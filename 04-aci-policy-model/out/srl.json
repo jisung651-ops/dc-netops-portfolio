@@ -1,0 +1,348 @@
+{
+ "flows": [
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "tcp/3306",
+   "note": "web→db 리프 간 (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "icmp",
+   "note": "web→db ping (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h1",
+   "dst": "h2",
+   "svc": "tcp/22",
+   "note": "web→db 계약 밖 포트",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h2",
+   "dst": "h1",
+   "svc": "tcp/22",
+   "note": "db→web (계약 없음)",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h2",
+   "dst": "h1",
+   "svc": "icmp",
+   "note": "db→web ping (계약 없음)",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h3",
+   "dst": "h2",
+   "svc": "tcp/3306",
+   "note": "web(l3)→db(l2) (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h1",
+   "dst": "h3",
+   "svc": "tcp/22",
+   "note": "web→web 같은 서브넷 L2 over VXLAN",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  },
+  {
+   "src": "h4",
+   "dst": "h3",
+   "svc": "tcp/3306",
+   "note": "db→web 같은 리프 l3 안 라우팅 (계약 없음)",
+   "expect": false,
+   "noacl": true,
+   "acl": false
+  },
+  {
+   "src": "h3",
+   "dst": "h4",
+   "svc": "tcp/3306",
+   "note": "web→db 같은 리프 l3 안 (계약)",
+   "expect": true,
+   "noacl": true,
+   "acl": true
+  }
+ ],
+ "hits": [
+  [
+   "l1",
+   "WEB",
+   "10",
+   "2"
+  ],
+  [
+   "l1",
+   "WEB",
+   "20",
+   "5"
+  ],
+  [
+   "l1",
+   "WEB",
+   "30",
+   "2"
+  ],
+  [
+   "l1",
+   "WEB",
+   "40",
+   "0"
+  ],
+  [
+   "l1",
+   "WEB",
+   "50",
+   "2"
+  ],
+  [
+   "l1",
+   "WEB",
+   "60",
+   "0"
+  ],
+  [
+   "l1",
+   "WEB",
+   "70",
+   "0"
+  ],
+  [
+   "l1",
+   "WEB",
+   "80",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "10",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "20",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "30",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "40",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "50",
+   "0"
+  ],
+  [
+   "l1",
+   "DB",
+   "60",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "10",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "20",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "30",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "40",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "50",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "60",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "70",
+   "0"
+  ],
+  [
+   "l2",
+   "WEB",
+   "80",
+   "0"
+  ],
+  [
+   "l2",
+   "DB",
+   "10",
+   "2"
+  ],
+  [
+   "l2",
+   "DB",
+   "20",
+   "7"
+  ],
+  [
+   "l2",
+   "DB",
+   "30",
+   "2"
+  ],
+  [
+   "l2",
+   "DB",
+   "40",
+   "4"
+  ],
+  [
+   "l2",
+   "DB",
+   "50",
+   "0"
+  ],
+  [
+   "l2",
+   "DB",
+   "60",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "10",
+   "2"
+  ],
+  [
+   "l3",
+   "WEB",
+   "20",
+   "10"
+  ],
+  [
+   "l3",
+   "WEB",
+   "30",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "40",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "50",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "60",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "70",
+   "0"
+  ],
+  [
+   "l3",
+   "WEB",
+   "80",
+   "0"
+  ],
+  [
+   "l3",
+   "DB",
+   "10",
+   "2"
+  ],
+  [
+   "l3",
+   "DB",
+   "20",
+   "3"
+  ],
+  [
+   "l3",
+   "DB",
+   "30",
+   "0"
+  ],
+  [
+   "l3",
+   "DB",
+   "40",
+   "2"
+  ],
+  [
+   "l3",
+   "DB",
+   "50",
+   "0"
+  ],
+  [
+   "l3",
+   "DB",
+   "60",
+   "0"
+  ]
+ ],
+ "pushes": [
+  "PUSH l1 noacl: Sourcing commands from '/tmp/noacl.cfg' All changes have been committed. Leaving candidate mode. ",
+  "PUSH l2 noacl: Sourcing commands from '/tmp/noacl.cfg' Nothing to commit. Leaving candidate mode. ",
+  "PUSH l3 noacl: Sourcing commands from '/tmp/noacl.cfg' All changes have been committed. Leaving candidate mode. ",
+  "PUSH l1 acl: Sourcing commands from '/tmp/acl.cfg' All changes have been committed. Leaving candidate mode. ",
+  "PUSH l2 acl: Sourcing commands from '/tmp/acl.cfg' All changes have been committed. Leaving candidate mode. ",
+  "PUSH l3 acl: Sourcing commands from '/tmp/acl.cfg' All changes have been committed. Leaving candidate mode. "
+ ],
+ "secs": 45.2
+}

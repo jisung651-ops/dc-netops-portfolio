@@ -1,0 +1,169 @@
+{
+ "flows": [
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "tcp/3306",
+   "expect": true,
+   "got": true
+  },
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "tcp/22",
+   "expect": false,
+   "got": false
+  },
+  {
+   "src": "h2",
+   "dst": "10.10.100.11",
+   "svc": "tcp/22",
+   "expect": false,
+   "got": false
+  },
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "icmp",
+   "expect": true,
+   "got": true
+  },
+  {
+   "src": "h2",
+   "dst": "10.10.100.11",
+   "svc": "icmp",
+   "expect": false,
+   "got": false
+  }
+ ],
+ "loss": [
+  {
+   "fault": "es_link_l2",
+   "rep": 1,
+   "ping": "400 packets transmitted, 329 received, 17.75% packet loss, time 40443ms",
+   "stall": [
+    7.4,
+    7.4,
+    7.4,
+    7.4,
+    7.4,
+    7.4,
+    15.6,
+    15.6
+   ],
+   "retr": 1651
+  },
+  {
+   "fault": "es_link_l1",
+   "rep": 1,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40163ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 104
+  },
+  {
+   "fault": "uplink_l1",
+   "rep": 1,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40162ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 342
+  },
+  {
+   "fault": "leaf_l1_stop",
+   "rep": 1,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40161ms",
+   "stall": [
+    0.4,
+    3.6,
+    0.4,
+    3.4,
+    0.4,
+    3.4,
+    0.4,
+    3.2
+   ],
+   "retr": 93
+  },
+  {
+   "fault": "es_link_l2",
+   "rep": 2,
+   "ping": "400 packets transmitted, 293 received, 26.75% packet loss, time 40540ms",
+   "stall": [
+    15.6,
+    15.6,
+    30.0,
+    18.6,
+    14.0,
+    14.2,
+    14.0,
+    14.0
+   ],
+   "retr": 4565
+  },
+  {
+   "fault": "es_link_l1",
+   "rep": 2,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40163ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 289
+  },
+  {
+   "fault": "uplink_l1",
+   "rep": 2,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40153ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 399
+  },
+  {
+   "fault": "leaf_l1_stop",
+   "rep": 2,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40157ms",
+   "stall": [
+    1.8,
+    0.4,
+    1.6,
+    0.4,
+    1.6,
+    0.4,
+    1.6,
+    0.4
+   ],
+   "retr": 413
+  }
+ ]
+}

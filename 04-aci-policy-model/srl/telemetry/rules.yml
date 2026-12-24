@@ -1,0 +1,28 @@
+# 생성: srl.py alert_rules() — 손으로 고치지 말 것
+groups:
+  - name: lab8
+    rules:
+      - alert: L8AclMissing
+        expr: '(count(count by (source, acl_filter_name) (srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=~"EPG-.*"})) < 6) or absent(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=~"EPG-.*"})'
+        labels: { lab: lab8 }
+        annotations: { summary: "SR Linux 리프 ACL 이 빠짐 (리프·EPG 쌍이 정책보다 적음)" }
+      - alert: L8AclDrift
+        expr: '(count by (source, acl_filter_name) (srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name="EPG-MH-WEB"}) != 8) or (count by (source, acl_filter_name) (srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name="EPG-MH-DB"}) != 6)'
+        labels: { lab: lab8 }
+        annotations: { summary: "리프 ACL entry 수가 정책과 다름 (규칙 끼워 넣기 · 삭제)" }
+      - alert: L8SrlBgpDown
+        expr: 'sum(srl_nokia_network_instance_network_instance_protocols_srl_nokia_bgp_bgp_neighbor_session_state) < 6'
+        labels: { lab: lab8 }
+        annotations: { summary: "SR Linux 패브릭 BGP 세션 줄어듦" }
+      - alert: L8SoakViolation
+        expr: 'increase(l8_soak_violations_total[5m]) > 0'
+        labels: { lab: lab8 }
+        annotations: { summary: "내구 시험: 정책상 막혀야 할 흐름이 통함" }
+      - alert: L8FabricBgpDown
+        expr: 'sum(network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state{job="fabric"}) < 14'
+        labels: { lab: lab8 }
+        annotations: { summary: "실제 Site B Arista BGP 세션 줄어듦" }
+      - alert: L8TargetDown
+        expr: 'up == 0'
+        labels: { lab: lab8 }
+        annotations: { summary: "텔레메트리 수집 대상 응답 없음" }

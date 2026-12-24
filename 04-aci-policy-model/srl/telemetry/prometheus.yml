@@ -1,0 +1,10 @@
+global: { scrape_interval: 2s, evaluation_interval: 2s }
+rule_files: [/etc/prometheus/rules.yml]   # 2-D 경보 규칙 (srl.py 가 정책에서 생성)
+scrape_configs:
+  - job_name: gnmic
+    static_configs: [{ targets: ["l8-gnmic:9804"] }]
+  - job_name: soak            # 8-27 내구 에이전트 (PNET 호스트, 랩 관리망 게이트웨이)
+    static_configs: [{ targets: ["172.31.250.1:9810"] }]
+  - job_name: fabric          # 2-C 실제 실습 패브릭 (CENTRAL gnmic, Site B Arista 5대)
+    scrape_interval: 10s
+    static_configs: [{ targets: ["10.99.34.111:9805"] }]

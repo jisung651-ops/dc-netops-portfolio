@@ -1,0 +1,106 @@
+{
+ "flows": [
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "tcp/3306",
+   "expect": true,
+   "got": true
+  },
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "tcp/22",
+   "expect": false,
+   "got": false
+  },
+  {
+   "src": "h2",
+   "dst": "10.10.100.11",
+   "svc": "tcp/22",
+   "expect": false,
+   "got": false
+  },
+  {
+   "src": "h1",
+   "dst": "10.10.200.12",
+   "svc": "icmp",
+   "expect": true,
+   "got": true
+  },
+  {
+   "src": "h2",
+   "dst": "10.10.100.11",
+   "svc": "icmp",
+   "expect": false,
+   "got": false
+  }
+ ],
+ "loss": [
+  {
+   "fault": "es_link_l2",
+   "rep": 1,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40173ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 241
+  },
+  {
+   "fault": "es_link_l1",
+   "rep": 1,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40159ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 290
+  },
+  {
+   "fault": "es_link_l2",
+   "rep": 2,
+   "ping": "400 packets transmitted, 399 received, 0.25% packet loss, time 40184ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 482
+  },
+  {
+   "fault": "es_link_l1",
+   "rep": 2,
+   "ping": "400 packets transmitted, 400 received, 0% packet loss, time 40180ms",
+   "stall": [
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4,
+    0.4
+   ],
+   "retr": 209
+  }
+ ],
+ "garp": true
+}

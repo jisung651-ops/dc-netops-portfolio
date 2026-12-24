@@ -326,6 +326,61 @@ class Xdp(unittest.TestCase):
         self.assertIn("it == 0", RX._cond(dict(src="10.0.0.0/24", dst="any", proto="icmp", icmp="echo-reply")))
 
 
+class SrLinux(unittest.TestCase):
+    """8-25 규칙 → SR Linux acl-filter"""
+    def test_filter_matches_rules(self):
+        import render_srl as RS
+        m = M.Model(os.path.join(LAB8, "evpn_mh", "policy", "aci_mh.yml"))
+        rules = C.leaf_rules(m, "TN-MH", "db", "MH-DB")
+        L = RS.acl_filter(rules, "EPG-MH-DB")
+        self.assertEqual(sum(1 for x in L if x.endswith((" action accept", " action drop"))), len(rules))
+        self.assertIn("set / acl acl-filter EPG-MH-DB type ipv4 entry 20 match transport source-port value 3306", L)   # 응답 허용 (무상태)
+        self.assertIn("set / acl acl-filter EPG-MH-DB type ipv4 entry 30 match ipv4 icmp type echo-reply", L)
+        self.assertTrue(L[-1].endswith("action drop"))                        # 기본 차단
+        self.assertFalse(any("prefix any" in x for x in L))                   # any 는 조건 없음
+
+    def test_port_range(self):
+        import render_srl as RS
+        L = RS._ports("destination-port", (49152, 65535))
+        self.assertEqual(L, ["match transport destination-port range start 49152",
+                             "match transport destination-port range end 65535"])
+
+
+class SrlFabric(unittest.TestCase):
+    """8-25 ~ 8-29 생성기 (장비 없이)"""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(LAB8, "srl"))
+
+    def test_alert_rules_from_policy(self):
+        import srl
+        r = srl.alert_rules()
+        self.assertIn('acl_filter_name="EPG-MH-WEB"}) != 8', r)        # web 필터 entry 수 = 정책 규칙 수
+        self.assertIn('acl_filter_name="EPG-MH-DB"}) != 6', r)
+        self.assertIn("L8FabricBgpDown", r)
+
+    def test_underlay_mtu_and_timers(self):
+        import srl
+        s1, l1 = srl.spine_cfg(), srl.leaf_cfg("l1")
+        self.assertIn("set / interface ethernet-1/49 subinterface 0 ip-mtu 9000", l1)   # 8-29
+        self.assertFalse(any("system0 subinterface 0 ip-mtu" in x for x in l1))
+        self.assertTrue(any("group underlay timers connect-retry 1" in x for x in s1))   # 2-A
+
+    def test_dashboard_deny_selector(self):
+        import srl
+        web = [x for x in srl.entry_sel("deny") if "EPG-MH-WEB" in x][0]
+        self.assertIn('entry_sequence_id=~"40|50|80"', web)              # deny 규칙 번호를 정책에서
+
+    def test_mix_expect(self):
+        import importlib
+        import srl
+        saved = (srl.LAB, srl.W, dict(srl.LEAF), dict(srl.HOSTS))
+        try:
+            mix = importlib.import_module("srl_mix")
+            self.assertEqual(mix.expect(), [True, False, False, True, True, False, True])
+        finally:
+            srl.LAB, srl.W, srl.LEAF, srl.HOSTS = saved[0], saved[1], saved[2], saved[3]
+
+
 class ClusterEpg(unittest.TestCase):
     """8-21 외부 EPG(k8s) → 파드 쪽 CNP"""
     def test_cnp_from_fabric_subnet(self):

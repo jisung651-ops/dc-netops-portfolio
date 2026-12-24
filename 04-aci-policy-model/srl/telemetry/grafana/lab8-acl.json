@@ -1,0 +1,612 @@
+{
+ "title": "lab8 SR Linux ACL (gNMI)",
+ "uid": "lab8-acl",
+ "schemaVersion": 39,
+ "refresh": "5s",
+ "time": {
+  "from": "now-30m",
+  "to": "now"
+ },
+ "panels": [
+  {
+   "id": 1,
+   "type": "stat",
+   "title": "ACL 이 붙은 (리프, EPG) — 정상 6",
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 6
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "count(count by (source, acl_filter_name) (srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=~\"EPG-.*\"}))"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "type": "stat",
+   "title": "BGP 세션 Established (리프 기준 언더레이+오버레이) — 정상 6",
+   "gridPos": {
+    "x": 6,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 6
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(srl_nokia_network_instance_network_instance_protocols_srl_nokia_bgp_bgp_neighbor_session_state)"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "type": "stat",
+   "title": "업링크 up — 정상 3",
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 3
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(srl_nokia_interfaces_interface_oper_state{interface_name=\"ethernet-1/49\"})"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "type": "stat",
+   "title": "계약 밖 시도 (deny 일치/초, 1분 평균)",
+   "gridPos": {
+    "x": 18,
+    "y": 0,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 0.01
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-WEB\",entry_sequence_id=~\"40|50|80\"}[1m])) or sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-DB\",entry_sequence_id=~\"40|50|60\"}[1m])))"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "type": "timeseries",
+   "title": "계약 밖 시도 — deny 규칙 일치 (리프 · EPG 별)",
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-WEB\",entry_sequence_id=~\"40|50|80\"}[10s])) or sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-DB\",entry_sequence_id=~\"40|50|60\"}[10s]))",
+     "legendFormat": "{{source}} {{acl_filter_name}}"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "type": "timeseries",
+   "title": "허용 트래픽 — permit 규칙 일치 (리프 · EPG 별)",
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-WEB\",entry_sequence_id=~\"10|20|30|60|70\"}[10s])) or sum by (source, acl_filter_name) (rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=\"EPG-MH-DB\",entry_sequence_id=~\"10|20|30\"}[10s]))",
+     "legendFormat": "{{source}} {{acl_filter_name}}"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "type": "stat",
+   "title": "내구: 위반 누적 (막혀야 하는데 통함)",
+   "gridPos": {
+    "x": 0,
+    "y": 20,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "l8_soak_violations_total"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "type": "stat",
+   "title": "내구: 끊김 누적 (통해야 하는데 막힘)",
+   "gridPos": {
+    "x": 6,
+    "y": 20,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "l8_soak_outages_total"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "type": "stat",
+   "title": "내구: 장애 주입 누적",
+   "gridPos": {
+    "x": 12,
+    "y": 20,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(l8_soak_faults_total)"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "type": "stat",
+   "title": "내구: 자동 재적용 누적",
+   "gridPos": {
+    "x": 18,
+    "y": 20,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "l8_soak_repairs_total"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "type": "timeseries",
+   "title": "내구: 위반 · 끊김 (1분 증가) 와 장애 중 표시",
+   "gridPos": {
+    "x": 0,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "short"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "increase(l8_soak_violations_total[1m])",
+     "legendFormat": "위반"
+    },
+    {
+     "refId": "B",
+     "expr": "increase(l8_soak_outages_total[1m])",
+     "legendFormat": "끊김"
+    },
+    {
+     "refId": "C",
+     "expr": "l8_soak_fault_active",
+     "legendFormat": "장애 주입 중"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "type": "timeseries",
+   "title": "내구: 장애 종류별 마지막 자동 복구 시간",
+   "gridPos": {
+    "x": 12,
+    "y": 24,
+    "w": 12,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "s"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "l8_soak_last_repair_seconds",
+     "legendFormat": "{{kind}}"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "type": "stat",
+   "title": "실제 Site B: BGP Established (Arista 5대, 정상 14)",
+   "gridPos": {
+    "x": 0,
+    "y": 32,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 14
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(network_instances_network_instance_protocols_protocol_bgp_neighbors_neighbor_state_session_state{job=\"fabric\"})"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "type": "stat",
+   "title": "실제 Site B: 인터페이스 up",
+   "gridPos": {
+    "x": 6,
+    "y": 32,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "blue",
+        "value": null
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(interfaces_interface_state_oper_status{job=\"fabric\",interface_name=~\"Ethernet.*\"})"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "type": "stat",
+   "title": "실제 Site B: 오류·폐기 증가 (5분)",
+   "gridPos": {
+    "x": 12,
+    "y": 32,
+    "w": 6,
+    "h": 4
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "orange",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "sum(increase(interfaces_interface_state_counters_in_errors{job=\"fabric\"}[5m])) + sum(increase(interfaces_interface_state_counters_in_discards{job=\"fabric\"}[5m]))"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "type": "timeseries",
+   "title": "실제 Site B: 업링크 트래픽 (Ethernet1 · 2)",
+   "gridPos": {
+    "x": 0,
+    "y": 36,
+    "w": 24,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(interfaces_interface_state_counters_in_octets{job=\"fabric\",interface_name=~\"Ethernet[12]\"}[1m]) * 8",
+     "legendFormat": "{{source}} {{interface_name}} 수신"
+    },
+    {
+     "refId": "B",
+     "expr": "rate(interfaces_interface_state_counters_out_octets{job=\"fabric\",interface_name=~\"Ethernet[12]\"}[1m]) * 8",
+     "legendFormat": "{{source}} {{interface_name}} 송신"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "type": "timeseries",
+   "title": "규칙별 일치/초 (전체)",
+   "gridPos": {
+    "x": 0,
+    "y": 12,
+    "w": 24,
+    "h": 8
+   },
+   "datasource": {
+    "type": "prometheus",
+    "uid": "prom"
+   },
+   "fieldConfig": {
+    "defaults": {
+     "unit": "pps"
+    },
+    "overrides": []
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "expr": "rate(srl_nokia_acl_acl_acl_filter_entry_statistics_matched_packets{acl_filter_name=~\"EPG-.*\"}[10s]) > 0",
+     "legendFormat": "{{source}} {{acl_filter_name}} #{{entry_sequence_id}}"
+    }
+   ]
+  }
+ ]
+}

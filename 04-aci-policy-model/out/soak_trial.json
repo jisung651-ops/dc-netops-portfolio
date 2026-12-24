@@ -1,0 +1,73 @@
+{
+ "hours": 0.1,
+ "probes": 36,
+ "flow_checks": 324,
+ "viol": 0,
+ "down": 19,
+ "faults": 6,
+ "repairs": 4,
+ "per_fault": [
+  {
+   "kind": "acl_wipe",
+   "leaf": "l1",
+   "t": 1798084463.55,
+   "probes_bad": 0,
+   "viol": 0,
+   "down": 0,
+   "repair_s": 14.6,
+   "bad_span_s": 0
+  },
+  {
+   "kind": "entry_tamper",
+   "leaf": "l1",
+   "t": 1798084540.39,
+   "probes_bad": 0,
+   "viol": 0,
+   "down": 0,
+   "repair_s": 10.1,
+   "bad_span_s": 0
+  },
+  {
+   "kind": "entry_tamper",
+   "leaf": "l3",
+   "t": 1798084588.68,
+   "probes_bad": 0,
+   "viol": 0,
+   "down": 0,
+   "repair_s": 10.1,
+   "bad_span_s": 0
+  },
+  {
+   "kind": "uplink_flap",
+   "leaf": "l1",
+   "t": 1798084656.45,
+   "probes_bad": 7,
+   "viol": 0,
+   "down": 19,
+   "repair_s": null,
+   "bad_span_s": 69.6
+  },
+  {
+   "kind": "entry_tamper",
+   "leaf": "l1",
+   "t": 1798084729.16,
+   "probes_bad": 0,
+   "viol": 0,
+   "down": 0,
+   "repair_s": 10.8,
+   "bad_span_s": 0
+  },
+  {
+   "kind": "acl_wipe",
+   "leaf": "l2",
+   "t": 1798084787.47,
+   "probes_bad": 0,
+   "viol": 0,
+   "down": 0,
+   "repair_s": null,
+   "bad_span_s": 0
+  }
+ ],
+ "quiet_bad": 0,
+ "quiet_probes": 2
+}

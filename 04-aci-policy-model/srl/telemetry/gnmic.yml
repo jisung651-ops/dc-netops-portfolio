@@ -1,0 +1,35 @@
+# 8-26 gNMI 텔레메트리: SR Linux 리프 → gnmic → Prometheus → Grafana
+username: admin
+password: NokiaSrl1!          # containerlab SR Linux 기본 계정 (실습 컨테이너 안에서만)
+skip-verify: true
+encoding: json_ietf
+targets:
+  clab-l8srl-l1:57400: {}
+  clab-l8srl-l2:57400: {}
+  clab-l8srl-l3:57400: {}
+subscriptions:
+  acl:                        # 규칙별 일치 패킷 (계약 위반 시도 = deny 규칙 증가)
+    paths: ["/acl/acl-filter[name=*][type=ipv4]/entry[sequence-id=*]/statistics/matched-packets"]
+    stream-mode: sample
+    sample-interval: 2s
+  bgp:
+    paths: ["/network-instance[name=default]/protocols/bgp/neighbor[peer-address=*]/session-state"]
+    stream-mode: sample
+    sample-interval: 2s
+  port:
+    paths: ["/interface[name=ethernet-1/*]/oper-state"]
+    stream-mode: sample
+    sample-interval: 2s
+outputs:
+  prom:
+    type: prometheus
+    listen: :9804
+    expiration: 6s            # 지워진 필터는 6초 뒤 계열에서 사라짐 (기본 60s)
+    event-processors: [state-num]
+processors:
+  state-num:                  # 문자열 상태 → 숫자 (Prometheus 는 숫자만)
+    event-strings:
+      value-names: [".*session-state$", ".*oper-state$"]
+      transforms:
+        - replace: { apply-on: value, old: "^(established|up)$", new: "1" }
+        - replace: { apply-on: value, old: "^(idle|connect|active|opensent|openconfirm|down)$", new: "0" }

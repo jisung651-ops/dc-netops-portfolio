@@ -1,0 +1,48 @@
+{"ev": "start", "cfg": {"lab": "l8srl", "leaves": ["l1", "l2", "l3"], "probe_s": 10, "fault_s": 60, "seed": 440, "first_fault_s": 20, "faults": ["acl_wipe", "entry_tamper", "uplink_flap"], "entries": {"EPG-MH-WEB": 8, "EPG-MH-DB": 6}, "flows": [{"src": "h1", "dst_ip": "10.10.200.12", "proto": "tcp", "port": 3306, "expect": true, "note": "web→db 리프 간 (계약)"}, {"src": "h1", "dst_ip": "10.10.200.12", "proto": "icmp", "port": null, "expect": true, "note": "web→db ping (계약)"}, {"src": "h1", "dst_ip": "10.10.200.12", "proto": "tcp", "port": 22, "expect": false, "note": "web→db 계약 밖 포트"}, {"src": "h2", "dst_ip": "10.10.100.11", "proto": "tcp", "port": 22, "expect": false, "note": "db→web (계약 없음)"}, {"src": "h2", "dst_ip": "10.10.100.11", "proto": "icmp", "port": null, "expect": false, "note": "db→web ping (계약 없음)"}, {"src": "h3", "dst_ip": "10.10.200.12", "proto": "tcp", "port": 3306, "expect": true, "note": "web(l3)→db(l2) (계약)"}, {"src": "h1", "dst_ip": "10.10.100.13", "proto": "tcp", "port": 22, "expect": true, "note": "web→web 같은 서브넷 L2 over VXLAN"}, {"src": "h4", "dst_ip": "10.10.100.13", "proto": "tcp", "port": 3306, "expect": false, "note": "db→web 같은 리프 l3 안 라우팅 (계약 없음)"}, {"src": "h3", "dst_ip": "10.10.200.14", "proto": "tcp", "port": 3306, "expect": true, "note": "web→db 같은 리프 l3 안 (계약)"}]}, "t": 1798084443.52}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084445.85}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084455.9}
+{"ev": "fault", "kind": "acl_wipe", "leaf": "l1", "t": 1798084463.55}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "acl_wipe", "leaf": "l1", "t": 1798084463.546048}, "t": 1798084465.84}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "acl_wipe", "leaf": "l1", "t": 1798084463.546048}, "t": 1798084475.83}
+{"ev": "repair", "leaf": "l1", "seen": {"EPG-MH-WEB": 0, "EPG-MH-DB": 0}, "detect_s": 10.11, "rc": 0, "out": ["All changes have been committed. Leaving candidate mode."], "t": 1798084478.16}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "acl_wipe", "leaf": "l1", "t": 1798084463.546048}, "t": 1798084485.89}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "acl_wipe", "leaf": "l1", "t": 1798084463.546048}, "t": 1798084496.0}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084505.87}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084515.86}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084525.87}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084535.86}
+{"ev": "fault", "kind": "entry_tamper", "leaf": "l1", "t": 1798084540.39}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084540.3886225, "filter": "EPG-MH-WEB"}, "t": 1798084546.02}
+{"ev": "repair", "leaf": "l1", "seen": {"EPG-MH-WEB": 9}, "detect_s": 6.08, "rc": 0, "out": ["All changes have been committed. Leaving candidate mode."], "t": 1798084550.48}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084540.3886225, "filter": "EPG-MH-WEB"}, "t": 1798084555.85}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084540.3886225, "filter": "EPG-MH-WEB"}, "t": 1798084565.95}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084575.9}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084585.88}
+{"ev": "fault", "kind": "entry_tamper", "leaf": "l3", "t": 1798084588.68}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l3", "t": 1798084588.6770694, "filter": "EPG-MH-WEB"}, "t": 1798084596.1}
+{"ev": "repair", "leaf": "l3", "seen": {"EPG-MH-WEB": 9}, "detect_s": 6.01, "rc": 0, "out": ["All changes have been committed. Leaving candidate mode."], "t": 1798084598.81}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l3", "t": 1798084588.6770694, "filter": "EPG-MH-WEB"}, "t": 1798084605.93}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l3", "t": 1798084588.6770694, "filter": "EPG-MH-WEB"}, "t": 1798084616.1}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084626.08}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084636.01}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084646.11}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084655.94}
+{"ev": "fault", "kind": "uplink_flap", "leaf": "l1", "t": 1798084656.45}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": {"kind": "uplink_flap", "leaf": "l1", "t": 1798084656.449003}, "t": 1798084666.08}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": {"kind": "uplink_flap", "leaf": "l1", "t": 1798084656.449003}, "t": 1798084676.08}
+{"ev": "fault_end", "kind": "uplink_flap", "leaf": "l1", "t": 1798084681.93}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": {"kind": "uplink_flap", "leaf": "l1", "t": 1798084656.449003}, "t": 1798084686.12}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": {"kind": "uplink_flap", "leaf": "l1", "t": 1798084656.449003}, "t": 1798084696.12}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": {"kind": "uplink_flap", "leaf": "l1", "t": 1798084656.449003}, "t": 1798084706.1}
+{"ev": "probe", "ok": 6, "viol": [], "down": [0, 1, 6], "fault": null, "t": 1798084716.11}
+{"ev": "probe", "ok": 8, "viol": [], "down": [6], "fault": null, "t": 1798084726.08}
+{"ev": "fault", "kind": "entry_tamper", "leaf": "l1", "t": 1798084729.16}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084729.1599102, "filter": "EPG-MH-WEB"}, "t": 1798084736.04}
+{"ev": "repair", "leaf": "l1", "seen": {"EPG-MH-WEB": 9}, "detect_s": 6.29, "rc": 0, "out": ["All changes have been committed. Leaving candidate mode."], "t": 1798084739.99}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084729.1599102, "filter": "EPG-MH-WEB"}, "t": 1798084745.98}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "entry_tamper", "leaf": "l1", "t": 1798084729.1599102, "filter": "EPG-MH-WEB"}, "t": 1798084756.01}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084766.11}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084776.0}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": null, "t": 1798084786.18}
+{"ev": "fault", "kind": "acl_wipe", "leaf": "l2", "t": 1798084787.47}
+{"ev": "probe", "ok": 9, "viol": [], "down": [], "fault": {"kind": "acl_wipe", "leaf": "l2", "t": 1798084787.4689388}, "t": 1798084796.09}

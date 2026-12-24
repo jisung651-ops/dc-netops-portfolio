@@ -1,0 +1,17 @@
+name: l8srlmh
+mgmt: { network: l8clab-mgmt, ipv4-subnet: 172.31.250.0/24 }
+topology:
+  nodes:
+    s1: { kind: nokia_srlinux, image: ghcr.io/nokia/srlinux:26.7.2, type: ixrd3l }
+    l1: { kind: nokia_srlinux, image: ghcr.io/nokia/srlinux:26.7.2, type: ixrd2l }
+    l2: { kind: nokia_srlinux, image: ghcr.io/nokia/srlinux:26.7.2, type: ixrd2l }
+    l3: { kind: nokia_srlinux, image: ghcr.io/nokia/srlinux:26.7.2, type: ixrd2l }
+    h1: { kind: linux, image: ghcr.io/hellt/network-multitool, exec: ["ip link add bond0 type bond mode 802.3ad lacp_rate fast miimon 100 xmit_hash_policy layer3+4", "ip link set eth1 down", "ip link set eth2 down", "ip link set eth1 master bond0", "ip link set eth2 master bond0", "ip link set bond0 up", "ip addr add 10.10.100.11/24 dev bond0", "ip route replace 10.10.0.0/16 via 10.10.100.1"] }
+    h2: { kind: linux, image: ghcr.io/hellt/network-multitool, exec: ["ip addr add 10.10.200.12/24 dev eth1", "ip route replace 10.10.0.0/16 via 10.10.200.1"] }
+  links:
+    - endpoints: ["s1:e1-1", "l1:e1-49"]
+    - endpoints: ["s1:e1-2", "l2:e1-49"]
+    - endpoints: ["s1:e1-3", "l3:e1-49"]
+    - endpoints: ["l1:e1-1", "h1:eth1"]
+    - endpoints: ["l2:e1-1", "h1:eth2"]
+    - endpoints: ["l3:e1-1", "h2:eth1"]
