@@ -70,8 +70,9 @@ def verify(api, m, tenants):
                 got.setdefault(cls, set()).add(body["attributes"].get("name") or body["attributes"].get("tnVzBrCPName")
                                                + "@" + body["attributes"]["dn"].split("/epg-")[-1].split("/")[0])
         tp = m.pol[t]
+        flt = {ch["vzFilter"]["attributes"]["name"] for ch in RA.tenant(m, t)["fvTenant"]["children"] if "vzFilter" in ch}
         want = {"fvAEPg": set(tp.get("epgs") or {}), "vzBrCP": {c["name"] for c in tp.get("contracts") or []},
-                "vzFilter": set(tp.get("filters") or {}), "fvBD": set(m.nets(t))}
+                "vzFilter": flt, "fvBD": set(m.nets(t))}
         for cls, w in want.items():
             g = got.get(cls, set())
             if w - g:

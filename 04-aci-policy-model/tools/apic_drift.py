@@ -109,6 +109,16 @@ class Watch:
             self.q.get_nowait()
 
 
+def sync(name):
+    """시연 녹화용: DEMO_SYNC=폴더 이면 <이름>.done 을 쓰고 <이름>.go 를 기다림"""
+    d = os.environ.get("DEMO_SYNC")
+    if not d:
+        return
+    open(os.path.join(d, name + ".done"), "w").close()
+    while not os.path.exists(os.path.join(d, name + ".go")):
+        time.sleep(0.3)
+
+
 def main():
     m = M.Model(os.path.join(LAB8, "policy", "aci.yml"))
     tenants = list(m.pol)
@@ -134,14 +144,18 @@ def main():
     watch = Watch(api, tenants) if "--ws" in sys.argv else None
     if watch:
         print("웹소켓 구독:", watch.ids)
-    for name, effect, fn in drifts:
+    hold = float(os.environ.get("DRIFT_HOLD", "0"))  # 시연: 찾은 뒤 되돌리기 전 잠깐 멈춤 (화면에서 보이게, 시간 측정엔 안 들어감)
+    for i, (name, effect, fn) in enumerate(drifts, 1):
+        sync(f"pre{i}")
         if watch:
             watch.drain()
+        print(f"\n━━ {i}. 다른 세션이 몰래 바꿈: {name} ({effect})")
         t0 = time.time()  # 바꾸는 요청 보내기 직전부터
         fn()
         if watch:  # 알림 기다림 → 알림 온 테넌트만 다시 읽어 비교
             te, cls, dn, st = watch.q.get(timeout=60)
             t_evt = te - t0
+            print(f"  [알림] {t_evt:.2f}초  웹소켓: {cls} {st}  {short(dn)}")
             tn = dn.split("/")[1][3:] if dn.startswith("uni/tn-") else None
             scope = [t for t in tenants if RA.PREFIX + t == tn] or tenants
             pre = tuple(f"uni/tn-{RA.PREFIX}{t}" for t in scope)
@@ -157,6 +171,11 @@ def main():
         t_det = time.time() - t0
         found = [f"빠짐 `{short(d)}`" for d in miss] + [f"추가 `{short(d)}`" for d in extra] + \
                 [f"바뀜 `{short(d)}` " + ", ".join(f"{k} {a}→{b}" for k, (a, b) in c.items()) for d, c in chg]
+        for f in found:
+            print(f"  [찾음] {t_det:.1f}초  기준과 다름: {f.replace('`', '')}")
+        if hold:
+            time.sleep(hold)
+        print("  [되돌림] 정책 다시 POST + 기준에 없는 객체 DELETE ...")
         t1 = time.time()
         api.post("/api/mo/uni.json", RA.payload(m, tenants))      # 빠진 것 · 바뀐 것
         for d in sorted(extra, key=len):                           # 남는 것 (위에서부터)
@@ -172,7 +191,7 @@ def main():
         t_fix = time.time() - t1
         if watch:
             watch.drain(1.5)  # 되돌리면서 생긴 알림은 버림
-        print(f"{name}: 찾음 {t_det:.1f}초 · 되돌림 {t_fix:.1f}초 · {'; '.join(found)}")
+        print(f"  [되돌림] {t_fix:.1f}초  기준과 같아짐 (정책과 일치)")
         rows.append(f"| {name} | {effect} | {'<br>'.join(found)} | " + (f"{evt[-1].split()[-1]} | " if watch else "")
                     + f"{t_det:.1f}초 | {t_fix:.1f}초 |")
         detail.append(dict(drift=name, found=found, detect_s=round(t_det, 1), restore_s=round(t_fix, 1), event=evt[-1] if watch else None))
@@ -197,10 +216,15 @@ def main():
             "  찾음 시간은 거의 '그 테넌트 하나 다시 읽기'(약 1.5~2초)다. 2초 감시(apic_drift.md)는 대기 + 3개 다시 읽기라 약 7초."]
            if watch else []),
          "- 찾음 시간 ≈ 2초 대기 + 테넌트 3개 다시 읽기(공용 Sandbox 에서 약 5초). 즉시 알림이 필요하면 APIC 웹소켓 구독으로 바꿀 수 있다."]
-    open(os.path.join(LAB8, "out", "apic_drift_ws.md" if watch else "apic_drift.md"), "w").write("\n".join(L) + "\n")
-    json.dump(dict(objects=len(base), drifts=detail, final_clean=not any(final)),
-              open(os.path.join(LAB8, "out", "apic_drift_ws.json" if watch else "apic_drift.json"), "w"), ensure_ascii=False, indent=1)
-    print("\n".join(L))
+    if os.environ.get("DEMO_SYNC"):  # 시연: 결과 파일은 안 덮고 요약만
+        h = next(i for i, x in enumerate(L) if x.startswith("| 바꾼 것"))
+        print("\n━━ 정리\n" + "\n".join([L[8]] + L[h:h + 2 + len(rows)]))
+        sync("end")
+    else:
+        open(os.path.join(LAB8, "out", "apic_drift_ws.md" if watch else "apic_drift.md"), "w").write("\n".join(L) + "\n")
+        json.dump(dict(objects=len(base), drifts=detail, final_clean=not any(final)),
+                  open(os.path.join(LAB8, "out", "apic_drift_ws.json" if watch else "apic_drift.json"), "w"), ensure_ascii=False, indent=1)
+        print("\n".join(L))
     if "--keep" not in sys.argv:
         r = api.post("/api/mo/uni.json", RA.payload(m, tenants, delete=True))
         print("정리(테넌트 삭제):", json.dumps(r)[:80])

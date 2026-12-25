@@ -108,7 +108,9 @@ def rules(api, m):
             fid = a["dn"].split("/filt-")[1].split("/")[0]
             pr = lambda f, t: "" if f in ("unspecified", "0") else (f if f == t else f"{f}-{t}")  # noqa: E731
             dp, sp = pr(a["dFromPort"], a["dToPort"]), pr(a["sFromPort"], a["sToPort"])
-            txt = (a["prot"] + (f"/{dp}" if dp else "") + (f" (출발 {sp})" if sp else "")) if a["prot"] != "unspecified" \
+            ity = a.get("icmpv4T", "unspecified")
+            txt = (a["prot"] + (f"/{dp}" if dp else "") + (f" (출발 {sp})" if sp else "")
+                   + (f" {ity}" if ity not in ("unspecified", "") else "")) if a["prot"] != "unspecified" \
                 else (a["etherT"] if a["etherT"] != "unspecified" else "any")
             flt.setdefault(fid, []).append(txt)
         rows = []
@@ -145,6 +147,7 @@ def report(res, m):
               "| 계약 6개 | 모두 리프 규칙으로 나타남. 정책에 없는 permit 은 시스템 기본(arp · BD 서브넷 · VRF 기본 deny)뿐 |",
               "| 무상태 + 역방향 | ACI 도 `web→db tcp/3306` 에 `db→web tcp 출발 3306` 을 짝으로 만듦 (reverse filter ports). 8-1 의 `compile.leaf_rules` 가 만드는 스위치 ACL 과 같은 방식 |",
               "| 0.0.0.0/0 외부 EPG | 자기 pcTag(32770)를 쓰지 않음 → 나가는 쪽 도착 = pcTag 15, 들어오는 쪽 출발 = VRF pcTag. 그래서 TN-WEB 의 두 계약(inet-to-web · web-to-dns)이 같은 EPG 쌍 줄에 섞여 보임 |",
+              "| icmp 방향 | 계약의 icmp 는 소비 → 제공 `icmp echo`, 제공 → 소비 `icmp echo-rep` 로 나눔 (주제 `icmp` 의 vzInTerm · vzOutTerm). 필터 하나(reverse filter ports)로 두면 역방향도 icmp 전체라 반대쪽 ping 까지 열림 (8-32 에서 발견) |",
               "| vzAny | `any-icmp` 는 EPG 쌍마다가 아니라 VRF 전체 한 줄 `any any icmp` (any_any_filter) → TCAM 절약 |",
               "| 기본 차단 | VRF 마다 `any any deny,log` + `any → pcTag 15 deny` 가 맨 뒤 — 정책 파일의 `mode: whitelist` 와 같음 |",
               "| 상태 점수 100 → 96~97 | 우리 정책 오류가 아님: 시뮬레이터가 EPG 마다 같은 가짜 호스트(10.193.101.40 등)를 넣어 IP 중복(F3083) · 드롭률 경고(F110344) |"]

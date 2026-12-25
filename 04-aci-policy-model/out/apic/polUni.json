@@ -125,15 +125,83 @@
                "tnVzFilterName": "mysql"
               }
              }
+            }
+           ]
+          }
+         },
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "icmp"
+           },
+           "children": [
+            {
+             "vzInTerm": {
+              "attributes": {},
+              "children": [
+               {
+                "vzRsFiltAtt": {
+                 "attributes": {
+                  "tnVzFilterName": "icmp-echo"
+                 }
+                }
+               }
+              ]
+             }
             },
             {
-             "vzRsSubjFiltAtt": {
-              "attributes": {
-               "tnVzFilterName": "icmp"
-              }
+             "vzOutTerm": {
+              "attributes": {},
+              "children": [
+               {
+                "vzRsFiltAtt": {
+                 "attributes": {
+                  "tnVzFilterName": "icmp-reply"
+                 }
+                }
+               }
+              ]
              }
             }
            ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp-echo"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "echo",
+            "etherT": "ip",
+            "prot": "icmp",
+            "icmpv4T": "echo"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp-reply"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "echo-rep",
+            "etherT": "ip",
+            "prot": "icmp",
+            "icmpv4T": "echo-rep"
+           }
           }
          }
         ]
@@ -326,12 +394,42 @@
                "tnVzFilterName": "http"
               }
              }
+            }
+           ]
+          }
+         },
+         {
+          "vzSubj": {
+           "attributes": {
+            "name": "icmp"
+           },
+           "children": [
+            {
+             "vzInTerm": {
+              "attributes": {},
+              "children": [
+               {
+                "vzRsFiltAtt": {
+                 "attributes": {
+                  "tnVzFilterName": "icmp-echo"
+                 }
+                }
+               }
+              ]
+             }
             },
             {
-             "vzRsSubjFiltAtt": {
-              "attributes": {
-               "tnVzFilterName": "icmp"
-              }
+             "vzOutTerm": {
+              "attributes": {},
+              "children": [
+               {
+                "vzRsFiltAtt": {
+                 "attributes": {
+                  "tnVzFilterName": "icmp-reply"
+                 }
+                }
+               }
+              ]
              }
             }
            ]
@@ -362,6 +460,44 @@
              }
             }
            ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp-echo"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "echo",
+            "etherT": "ip",
+            "prot": "icmp",
+            "icmpv4T": "echo"
+           }
+          }
+         }
+        ]
+       }
+      },
+      {
+       "vzFilter": {
+        "attributes": {
+         "name": "icmp-reply"
+        },
+        "children": [
+         {
+          "vzEntry": {
+           "attributes": {
+            "name": "echo-rep",
+            "etherT": "ip",
+            "prot": "icmp",
+            "icmpv4T": "echo-rep"
+           }
           }
          }
         ]

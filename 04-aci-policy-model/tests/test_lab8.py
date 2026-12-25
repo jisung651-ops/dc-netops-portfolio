@@ -159,6 +159,14 @@ class Render(unittest.TestCase):
         tn = [c for c in pl["polUni"]["children"] if c["fvTenant"]["attributes"]["name"] == "LAB8-TN-DAEHAN-PAY"][0]
         subj = [c for c in tn["fvTenant"]["children"] if "vzBrCP" in c][0]["vzBrCP"]["children"][0]["vzSubj"]
         self.assertEqual(subj["attributes"]["revFltPorts"], "yes")
+        # icmp 는 방향별 주제: 소비 → 제공 echo (vzInTerm), 제공 → 소비 echo-rep (vzOutTerm). vzAny 계약은 그대로
+        brc = {c["vzBrCP"]["attributes"]["name"]: c["vzBrCP"]["children"] for c in tn["fvTenant"]["children"] if "vzBrCP" in c}
+        icmp = [s["vzSubj"] for s in brc["web-to-db"] if s["vzSubj"]["attributes"]["name"] == "icmp"][0]
+        terms = {list(k)[0]: k[list(k)[0]]["children"][0]["vzRsFiltAtt"]["attributes"]["tnVzFilterName"] for k in icmp["children"]}
+        self.assertEqual(terms, {"vzInTerm": "icmp-echo", "vzOutTerm": "icmp-reply"})
+        t3 = [c for c in pl["polUni"]["children"] if c["fvTenant"]["attributes"]["name"] == "LAB8-TN-3TIER"][0]
+        anyc = [c["vzBrCP"] for c in t3["fvTenant"]["children"] if "vzBrCP" in c and c["vzBrCP"]["attributes"]["name"] == "any-icmp"][0]
+        self.assertEqual(anyc["children"][0]["vzSubj"]["children"][0]["vzRsSubjFiltAtt"]["attributes"]["tnVzFilterName"], "icmp")
         dl = RA.payload(m, ["TN-WEB"], delete=True)
         self.assertEqual(dl["polUni"]["children"][0]["fvTenant"]["attributes"]["status"], "deleted")
 

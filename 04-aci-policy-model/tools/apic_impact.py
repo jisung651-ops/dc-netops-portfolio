@@ -49,6 +49,9 @@ def expected(m, t, cons, prov, svc):
             return "(pcTag 15)" if out else f"VRF:{t}"  # 0/0 외부: 나가는 쪽 도착 15, 들어오는 쪽 출발 VRF
         return "외부:" + e if e in ext else e
     proto, _, port = svc.partition("/")
+    if proto == "icmp" and "any" not in (cons, prov):  # render_apic: 소비 → 제공 echo, 제공 → 소비 echo-rep
+        return ((vrf, name(cons, False), name(prov, True), "icmp echo", "permit"),
+                (vrf, name(prov, False), name(cons, True), "icmp echo-rep", "permit"))
     fw = (vrf, name(cons, False), name(prov, True), f"{proto}/{port}" if port else proto, "permit")
     bw = (vrf, name(prov, False), name(cons, True), f"{proto} (출발 {port})" if port else proto, "permit")
     return fw, bw

@@ -56,7 +56,7 @@ Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 AC
 
 ## 시연 영상
 
-그림을 누르면 영상(mp4)이 열립니다. 오른쪽 아래 숫자가 영상 길이이고, 소리는 없습니다. 전체 19개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다.
+그림을 누르면 영상(mp4)이 열립니다. 오른쪽 아래 숫자가 영상 길이이고, 소리는 없습니다. 전체 20개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다.
 
 | | | |
 |:-:|:-:|:-:|
@@ -66,11 +66,11 @@ Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 AC
 | **V4 ZTP 장비 증설**<br>설정이 없는 Arista 리프를 켜고 승인하면 관리, 관제, 패브릭에 들어옴 | **V5 링크 단절 감지**<br>스파인 링크를 끊으면 Zabbix 맵과 대시보드, 메일로 알림 | **L1 AI 진단 실시간 시연**<br>실제 장애를 AI가 진단하고, 사람이 승인하면 MFO가 적용, AI가 다시 확인 |
 | [![R3](docs/media/thumbs/ai-R3-dci-mtu-customer-report.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R3-dci-mtu-customer-report.mp4) | [![R6](docs/media/thumbs/ai-R6-mlag-mismatch-operator-correction.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R6-mlag-mismatch-operator-correction.mp4) | [![M1](docs/media/thumbs/ml-M1-small-model-detect-auto-diagnosis.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ml-M1-small-model-detect-auto-diagnosis.mp4) |
 | **R3 고객 신고만으로 진단**<br>"큰 파일만 가끔 멈춘다"는 말에서 시작해 DCI 한쪽 MTU 1500을 찾아냄 | **R6 AI가 틀렸을 때**<br>운영자가 첫 추정을 반박하자 근거를 다시 보고 결론을 고침 | **M1 작은 모델 감지와 자동 진단**<br>모델이 이상을 잡으면 Zabbix 장애가 뜨고 캔버스가 원인을 설명 |
-| [![A1](docs/media/thumbs/aci-A1-apic-deploy-zoning-rules.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | | |
-| **A1 진짜 APIC에 정책 배포**<br>정책 파일을 APIC 시뮬레이터에 올리고, 리프 규칙이 계산과 같은지 확인한 뒤 지움 | | |
+| [![A1](docs/media/thumbs/aci-A1-apic-deploy-zoning-rules.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | [![A2](docs/media/thumbs/aci-A2-apic-drift-websocket.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A2-apic-drift-websocket.mp4) | |
+| **A1 진짜 APIC에 정책 배포**<br>정책 파일을 APIC 시뮬레이터에 올리고, 리프 규칙이 계산과 같은지 확인한 뒤 지움 | **A2 몰래 바꾼 설정 찾아 되돌리기**<br>다른 세션이 GUI 설정을 바꾸면 웹소켓 알림으로 3.6초 만에 찾아 정책대로 되돌림 | |
 
 <details>
-<summary>영상 전체 목록 (19개)</summary>
+<summary>영상 전체 목록 (20개)</summary>
 
 | 묶음 | 영상 | 길이 | 내용 |
 |---|---|---|---|
@@ -93,6 +93,7 @@ Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 AC
 |  | [R9 모델 비교 Opus](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R9-model-compare-opus.mp4) | 3:01 | 같은 장애. 장비 로그에서 바뀐 시각을 직접 찾음 |
 | 작은 모델 감지 | [M1 작은 모델 감지와 자동 진단](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ml-M1-small-model-detect-auto-diagnosis.mp4) | 1:09 | 모델 경보가 Zabbix 장애로 뜨고 캔버스가 자동으로 진단 |
 | ACI식 정책 모델 | [A1 진짜 APIC에 정책 배포](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | 3:41 | 객체 99개를 올리고 다시 읽어 비교, 리프에 배치한 뒤 계약 6개의 리프 규칙 확인, 마지막에 모두 지움 |
+| | [A2 몰래 바꾼 설정 찾아 되돌리기](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A2-apic-drift-websocket.mp4) | 1:40 | 필터에 포트 추가, 계약에서 필터 빼기, 포트 범위 넓히기를 웹소켓 알림으로 찾아 되돌림. 위는 APIC 화면, 아래는 도구 출력 |
 
 R1~R9는 저장해 둔 진단 기록을 캔버스의 재생 기능으로 다시 그린 화면이고, L1은 실제로 장애를 내고 찍은 녹화입니다.
 

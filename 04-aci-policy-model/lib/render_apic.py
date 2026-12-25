@@ -3,7 +3,7 @@
 같은 정책을 진짜 ACI 객체 모델로 바꿔 본다. 대응:
   테넌트 → fvTenant (공유 Sandbox 에서 겹치지 않게 접두사 LAB8-)
   VRF    → fvCtx            네트워크 → fvBD + fvSubnet
-  EPG    → fvAp/fvAEPg      계약     → vzBrCP/vzSubj (reverse filter ports) + vzFilter/vzEntry
+  EPG    → fvAp/fvAEPg      계약     → vzBrCP/vzSubj (reverse filter ports) + vzFilter/vzEntry, icmp 는 vzInTerm echo / vzOutTerm echo-rep
   any    → fvCtx/vzAny      외부 EPG → l3extOut/l3extInstP + l3extSubnet (import-security)
   서비스 그래프 → vnsSvcCont/vnsSvcRedirectPol (PBR 목적지만. 그래프 템플릿·장치 등록은 범위 밖)
 """
@@ -30,7 +30,7 @@ def _entry(proto, pr):
     return _mo("vzEntry", a)
 
 
-def tenant(m, t):
+def tenant(m, t, icmp_split=True):
     tn = m.tenants[t]
     tp = m.pol[t]
     vrf = t
@@ -52,10 +52,29 @@ def tenant(m, t):
                 es.append(_entry(ent["proto"], pr))
         kids.append(_mo("vzFilter", {"name": fn}, es))
     # 계약
+    # icmp: 우리 리프 ACL 은 소비 → 제공 echo, 제공 → 소비 echo-reply 만 연다 (compile.leaf_rules).
+    # APIC 에서 필터 하나로 두면 역방향 규칙도 icmp 전체라 반대쪽 ping 까지 열림 (8-32 발견) →
+    # 주제(subject)를 하나 더 두고 vzInTerm(echo) / vzOutTerm(echo-rep) 로 방향을 나눈다. vzAny(any↔any)는 그대로.
+    fdef = tp.get("filters") or {}
+    only_icmp = lambda f: bool(fdef.get(f)) and all(e["proto"] == "icmp" for e in fdef[f])  # noqa: E731
+    split_used = False
     for c in tp.get("contracts") or []:
-        kids.append(_mo("vzBrCP", {"name": c["name"], "scope": "context"}, [
-            _mo("vzSubj", {"name": "subj", "revFltPorts": "yes"},
-                [_mo("vzRsSubjFiltAtt", {"tnVzFilterName": f}) for f in c["filters"]])]))
+        split = icmp_split and "any" not in (c["consumer"], c["provider"])
+        icmp_f = [f for f in c["filters"] if split and only_icmp(f)]
+        rest = [f for f in c["filters"] if f not in icmp_f]
+        subjs = []
+        if rest:
+            subjs.append(_mo("vzSubj", {"name": "subj", "revFltPorts": "yes"},
+                             [_mo("vzRsSubjFiltAtt", {"tnVzFilterName": f}) for f in rest]))
+        if icmp_f:
+            split_used = True
+            subjs.append(_mo("vzSubj", {"name": "icmp"}, [
+                _mo("vzInTerm", {}, [_mo("vzRsFiltAtt", {"tnVzFilterName": "icmp-echo"})]),
+                _mo("vzOutTerm", {}, [_mo("vzRsFiltAtt", {"tnVzFilterName": "icmp-reply"})])]))
+        kids.append(_mo("vzBrCP", {"name": c["name"], "scope": "context"}, subjs))
+    if split_used:
+        for fn, ty in (("icmp-echo", "echo"), ("icmp-reply", "echo-rep")):
+            kids.append(_mo("vzFilter", {"name": fn}, [_mo("vzEntry", {"name": ty, "etherT": "ip", "prot": "icmp", "icmpv4T": ty})]))
     # EPG
     epgs = []
     for e, ns in (tp.get("epgs") or {}).items():
@@ -99,10 +118,10 @@ def _vzany(m, t):
     return [_mo("vzAny", {}, rel)] if rel else None
 
 
-def payload(m, tenants=None, delete=False):
+def payload(m, tenants=None, delete=False, icmp_split=True):
     kids = []
     for t in tenants or list(m.pol):
-        tn = tenant(m, t)
+        tn = tenant(m, t, icmp_split)
         if delete:
             tn = _mo("fvTenant", {"name": PREFIX + t, "status": "deleted"})
         kids.append(tn)

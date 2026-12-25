@@ -1,13 +1,13 @@
 {
- "objects": 159,
+ "objects": 193,
  "drifts": [
   {
    "drift": "필터에 포트 추가",
    "found": [
     "추가 `flt-app-api/e-tcp-22`"
    ],
-   "detect_s": 8.8,
-   "restore_s": 9.7,
+   "detect_s": 9.4,
+   "restore_s": 9.3,
    "event": null
   },
   {
@@ -15,8 +15,8 @@
    "found": [
     "빠짐 `brc-app-to-db/subj-subj/rssubjFiltAtt-mysql`"
    ],
-   "detect_s": 9.2,
-   "restore_s": 7.3,
+   "detect_s": 9.6,
+   "restore_s": 8.0,
    "event": null
   },
   {
@@ -24,8 +24,8 @@
    "found": [
     "바뀜 `flt-app-api/e-tcp-8080` dToPort 8080→9000"
    ],
-   "detect_s": 9.0,
-   "restore_s": 7.5,
+   "detect_s": 9.1,
+   "restore_s": 7.4,
    "event": null
   }
  ],
