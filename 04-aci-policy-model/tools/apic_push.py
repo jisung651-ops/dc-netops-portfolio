@@ -16,6 +16,8 @@ import json
 import os
 import ssl
 import sys
+import time
+import urllib.error
 import urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -30,14 +32,29 @@ class Apic:
         self.url = url.rstrip("/")
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
                                               urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
-        self.post("/api/aaaLogin.json", {"aaaUser": {"attributes": {"name": user, "pwd": pwd}}})
+        for i in range(4):  # 공용 Sandbox 는 짧은 간격 로그인을 가끔 400 으로 거절 (12/25) → 잠깐 쉬고 다시
+            try:
+                self.post("/api/aaaLogin.json", {"aaaUser": {"attributes": {"name": user, "pwd": pwd}}})
+                break
+            except urllib.error.HTTPError:
+                if i == 3:
+                    raise
+                time.sleep(3 * (i + 1))
 
     def post(self, path, body):
         req = urllib.request.Request(self.url + path, json.dumps(body).encode(), {"Content-Type": "application/json"})
         return json.load(self.op.open(req, timeout=30))
 
     def get(self, path):
-        return json.load(self.op.open(self.url + path, timeout=30))
+        for i in range(4):  # 공용 Sandbox 는 가끔 SSL 핸드셰이크가 늦음 (12/25) → 다시 (읽기만, 쓰기는 한 번)
+            try:
+                return json.load(self.op.open(self.url + path, timeout=30))
+            except urllib.error.HTTPError:
+                raise
+            except OSError:
+                if i == 3:
+                    raise
+                time.sleep(2)
 
 
 def verify(api, m, tenants):

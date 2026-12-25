@@ -1,0 +1,777 @@
+{
+ "version": "6.1(4h)",
+ "objects": 99,
+ "health_before": {
+  "LAB8-TN-3TIER": {
+   "health": "100",
+   "faults": []
+  },
+  "LAB8-TN-DAEHAN-PAY": {
+   "health": "100",
+   "faults": []
+  },
+  "LAB8-TN-WEB": {
+   "health": "100",
+   "faults": []
+  }
+ },
+ "health_after": {
+  "LAB8-TN-3TIER": {
+   "health": "96",
+   "faults": []
+  },
+  "LAB8-TN-DAEHAN-PAY": {
+   "health": "96",
+   "faults": []
+  },
+  "LAB8-TN-WEB": {
+   "health": "96",
+   "faults": []
+  }
+ },
+ "rules": {
+  "ctx": {
+   "3047424": "LAB8-TN-3TIER",
+   "2293761": "LAB8-TN-DAEHAN-PAY",
+   "2293762": "LAB8-TN-WEB"
+  },
+  "nodes": {
+   "101": [
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-3TIER:any-icmp"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "app",
+     "dst": "db",
+     "filter": [
+      "tcp/3306"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-3TIER:app-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "app",
+     "dst": "web",
+     "filter": [
+      "tcp (출발 8080)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-3TIER:web-to-app"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "db",
+     "dst": "app",
+     "filter": [
+      "tcp (출발 3306)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-3TIER:app-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "web",
+     "dst": "app",
+     "filter": [
+      "tcp/8080"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-3TIER:web-to-app"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-APP",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-DB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-WEB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "db",
+     "dst": "web",
+     "filter": [
+      "tcp (출발 3306)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "db",
+     "dst": "web",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "web",
+     "dst": "db",
+     "filter": [
+      "tcp/3306"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "web",
+     "dst": "db",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "BD:PAY-DB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "BD:PAY-WEB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "tcp/http",
+      "tcp/https"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "udp (출발 dns)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:web-to-dns"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "udp/dns"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:web-to-dns"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "tcp (출발 http)",
+      "tcp (출발 https)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "BD:WEB-SVC",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    }
+   ],
+   "102": [
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-3TIER:any-icmp"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "app",
+     "dst": "db",
+     "filter": [
+      "tcp/3306"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-3TIER:app-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "app",
+     "dst": "web",
+     "filter": [
+      "tcp (출발 8080)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-3TIER:web-to-app"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "db",
+     "dst": "app",
+     "filter": [
+      "tcp (출발 3306)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-3TIER:app-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "web",
+     "dst": "app",
+     "filter": [
+      "tcp/8080"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-3TIER:web-to-app"
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-APP",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-DB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-3TIER",
+     "src": "any",
+     "dst": "BD:T3-WEB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "db",
+     "dst": "web",
+     "filter": [
+      "tcp (출발 3306)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "db",
+     "dst": "web",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir-ignore",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "web",
+     "dst": "db",
+     "filter": [
+      "tcp/3306"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "web",
+     "dst": "db",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "bi-dir",
+     "ctrct": "LAB8-TN-DAEHAN-PAY:web-to-db"
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "BD:PAY-DB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-DAEHAN-PAY",
+     "src": "any",
+     "dst": "BD:PAY-WEB",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_any_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "any",
+     "filter": [
+      "arp"
+     ],
+     "action": "permit",
+     "prio": "any_any_filter",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "any"
+     ],
+     "action": "deny,log",
+     "prio": "any_vrf_any_deny",
+     "dir": "uni-dir",
+     "ctrct": ""
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "tcp/http",
+      "tcp/https"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "VRF:TN-WEB",
+     "dst": "web",
+     "filter": [
+      "udp (출발 dns)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:web-to-dns"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "icmp"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "tcp (출발 http)",
+      "tcp (출발 https)"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:inet-to-web"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "web",
+     "dst": "(pcTag 15)",
+     "filter": [
+      "udp/dns"
+     ],
+     "action": "permit",
+     "prio": "fully_qual",
+     "dir": "uni-dir",
+     "ctrct": "LAB8-TN-WEB:web-to-dns"
+    },
+    {
+     "vrf": "LAB8-TN-WEB",
+     "src": "any",
+     "dst": "BD:WEB-SVC",
+     "filter": [
+      "any"
+     ],
+     "action": "permit",
+     "prio": "src_dst_any",
+     "dir": "uni-dir",
+     "ctrct": ""
+    }
+   ]
+  }
+ },
+ "compare": [
+  "| TN-DAEHAN-PAY/web-to-db | web → db | tcp/3306, icmp | icmp; tcp/3306 · icmp; tcp (출발 3306) |",
+  "| TN-WEB/inet-to-web | 외부:internet → web | tcp/80,443, icmp | icmp; tcp/http, tcp/https; udp (출발 dns) · icmp; tcp (출발 http), tcp (출발 https); udp/dns |",
+  "| TN-WEB/web-to-dns | web → 외부:internet | udp/53 | icmp; tcp (출발 http), tcp (출발 https); udp/dns · icmp; tcp/http, tcp/https; udp (출발 dns) |",
+  "| TN-3TIER/web-to-app | web → app | tcp/8080 | tcp/8080 · tcp (출발 8080) |",
+  "| TN-3TIER/app-to-db | app → db | tcp/3306 | tcp/3306 · tcp (출발 3306) |",
+  "| TN-3TIER/any-icmp | any(vzAny) → any(vzAny) | icmp | arp; icmp · arp; icmp |"
+ ]
+}

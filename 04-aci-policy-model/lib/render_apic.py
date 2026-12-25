@@ -65,7 +65,7 @@ def tenant(m, t):
     for x, xd in (tp.get("external_epgs") or {}).items():
         insts = [_mo("l3extSubnet", {"ip": p, "scope": "import-security"}) for p in xd["prefixes"]]
         insts += _rels(tp, x, "fvRsCons", "fvRsProv")
-        kids.append(_mo("l3extOut", {"name": f"L3OUT-{x}", "descr": "논리 객체만 (노드·인터페이스 프로필 없음)"},
+        kids.append(_mo("l3extOut", {"name": f"L3OUT-{x}", "descr": "logical objects only (no node/interface profiles)"},
                         [_mo("l3extRsEctx", {"tnFvCtxName": vrf}), _mo("l3extInstP", {"name": x}, insts)]))
     # 서비스 그래프 PBR 목적지
     sgs = []
@@ -75,7 +75,8 @@ def tenant(m, t):
                        [_mo("vnsRedirectDest", {"ip": node["ip"], "mac": node["mac"].upper(), "descr": node["name"]})]))
     if sgs:
         kids.append(_mo("vnsSvcCont", {}, sgs))
-    return _mo("fvTenant", {"name": PREFIX + t, "descr": tn.get("description", "")[:120]}, kids)
+    # APIC descr 은 영문·일부 기호만 받고 \u 이스케이프를 풀지 않음 (12/25 GUI 에서 깨져 보임) → ASCII 로
+    return _mo("fvTenant", {"name": PREFIX + t, "descr": f"lab8 policy/aci.yml {t} (EPG/contract, whitelist)"}, kids)
 
 
 def _rels(tp, epg, cons_cls, prov_cls):

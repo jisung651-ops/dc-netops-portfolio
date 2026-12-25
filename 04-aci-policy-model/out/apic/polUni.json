@@ -6,7 +6,7 @@
     "fvTenant": {
      "attributes": {
       "name": "LAB8-TN-DAEHAN-PAY",
-      "descr": "계열사 결제 서비스 — APP·DB 분리, 외부 미연동"
+      "descr": "lab8 policy/aci.yml TN-DAEHAN-PAY (EPG/contract, whitelist)"
      },
      "children": [
       {
@@ -201,7 +201,7 @@
     "fvTenant": {
      "attributes": {
       "name": "LAB8-TN-WEB",
-      "descr": "Site B 웹 서비스"
+      "descr": "lab8 policy/aci.yml TN-WEB (EPG/contract, whitelist)"
      },
      "children": [
       {
@@ -410,7 +410,7 @@
        "l3extOut": {
         "attributes": {
          "name": "L3OUT-internet",
-         "descr": "논리 객체만 (노드·인터페이스 프로필 없음)"
+         "descr": "logical objects only (no node/interface profiles)"
         },
         "children": [
          {
@@ -461,7 +461,7 @@
     "fvTenant": {
      "attributes": {
       "name": "LAB8-TN-3TIER",
-      "descr": "lab8 시험 — ACI 교과서 3계층 (WEB-APP-DB), 장비에는 배포 안 함"
+      "descr": "lab8 policy/aci.yml TN-3TIER (EPG/contract, whitelist)"
      },
      "children": [
       {

@@ -1,136 +1,156 @@
 # ACI식 정책 모델을 EVPN 패브릭 위에 (lab8)
 
-파이널 프로젝트에서 만든 VXLAN EVPN 패브릭과 정책 자동화 도구 MFO([01 폴더](../01-dc-mgmt-automation/))에 **Cisco ACI 정책 모델**을 얹어 본 개인 실습입니다.
-ACI 의 EPG · 계약(Contract) · L3Out · 서비스 그래프(PBR) · 상태 점수를 정책 파일 하나로 쓰고, 그 파일에서 **리프 ACL, 호스트 방화벽, 쿠버네티스 정책, XDP 프로그램, APIC 객체**를 만들어 실제로 집행되는지 측정했습니다.
-마지막에는 ACL 을 실제로 집행하는 스위치 OS(Nokia SR Linux, 무료 컨테이너)로 EVPN 패브릭을 띄워, 같은 정책이 **스위치 안에서** 막히는 것까지 확인했습니다.
+파이널 프로젝트가 끝나고 혼자 이어서 해 본 실습입니다. 팀이 만든 VXLAN EVPN 패브릭과 제가 만든 정책 자동화 도구 MFO([01 폴더](../01-dc-mgmt-automation/))를 바탕으로, Cisco ACI의 정책 모델을 그 위에 얹을 수 있는지 시험했습니다.
+
+ACI는 "누가 누구와 어떤 포트로 통신해도 되는가"를 EPG와 계약(Contract)으로 적어 두면 장비 설정이 거기서 만들어지는 구조입니다. 우리 패브릭은 VLAN과 VRF 단위로 정책을 적어 왔기 때문에, 같은 생각을 표준 EVPN 위에서도 쓸 수 있을지 궁금했습니다.
+
+그래서 정책 파일(`policy/aci.yml`) 하나를 쓰고, 거기서 리프 ACL, 호스트 방화벽, 쿠버네티스 네트워크 정책, XDP 프로그램, APIC 객체를 만들어 실제로 막히는지 하나씩 재 봤습니다. 마지막에는 Cisco가 제공하는 ACI 시뮬레이터(DevNet Sandbox)에 같은 정책을 올려, 진짜 APIC가 만든 리프 규칙과 제 계산이 맞는지도 확인했습니다.
 
 | 항목 | 내용 |
 |---|---|
-| 기간 | 2026-12-23 ~ 12-24 (단계 31개) |
-| 바탕 | lab5 MFO 의 테넌트 · VRF · 네트워크 정의 (고치지 않고 읽기만) |
-| 실증 장소 | PNET 가상 패브릭(Nexus 9000v · vEOS), 관리 서버 안 리눅스 미니 패브릭(FRR 10.7 · netns), kind + Cilium 클러스터, containerlab + SR Linux 26.7 |
-| 시험 | 단위 시험 38개 (`python -m unittest discover -s tests`), 장비 없이 돔. SR Linux 패브릭 시험은 GitHub Actions 러너에서도 돔 (9/9, 약 4분) |
-
-## 왜 했나
-
-ACI 는 "누가 누구와 무엇으로 통신해도 되는가"를 EPG 와 계약으로 적고, 장비 설정은 그걸 보고 만들어집니다. 우리 패브릭은 VLAN · VRF 단위로 정책을 적었기 때문에, **같은 설계 생각을 표준 EVPN 위에 그대로 옮길 수 있는지** 보고 싶었습니다.
+| 기간 | 2026-12-23 ~ 12-25 |
+| 바탕 | lab5 MFO의 테넌트, VRF, 네트워크 정의 (읽기만 하고 고치지 않음) |
+| 시험한 곳 | 강의실 PNET 가상 패브릭, 관리 서버 안의 리눅스 미니 패브릭(FRR, netns), kind와 Cilium 클러스터, containerlab의 SR Linux, Cisco DevNet ACI Simulator 6.1 |
+| 단위 시험 | 38개, 장비 없이 돌아갑니다 (`python -m unittest discover -s tests`) |
 
 ```
-policy/aci.yml  (EPG · 계약 · 외부 EPG · 서비스 그래프)
-      │   + lab5 tenants.yml · devices.yml (어느 리프에 어떤 네트워크가 있는지)
+policy/aci.yml  (EPG, 계약, 외부 EPG, 서비스 그래프)
+      │   + lab5 tenants.yml, devices.yml (어느 리프에 어떤 네트워크가 있는지)
       ▼
-lib/compile.py  ── 계약 → 규칙 (리프 기준, 무상태, 기본 차단)
+lib/compile.py  계약을 리프 기준 규칙으로 바꿈 (무상태, 기본 차단)
       │
-      ├─▶ 리프 SVI ACL (EOS · NX-OS)      ├─▶ 보더 리프 L3Out ACL
-      ├─▶ PBR (서비스 그래프)              ├─▶ 호스트 방화벽 (iptables · nftables)
-      ├─▶ CiliumNetworkPolicy             ├─▶ XDP C 프로그램
-      ├─▶ SONiC config_db ACL             ├─▶ APIC REST 객체
-      ├─▶ SR Linux IRB ACL (실제 집행)     └─▶ 감시 대시보드 · 경보 규칙
+      ├─ 리프 SVI ACL (EOS, NX-OS)        ├─ 보더 리프 L3Out ACL
+      ├─ PBR (서비스 그래프)               ├─ 호스트 방화벽 (iptables, nftables)
+      ├─ CiliumNetworkPolicy              ├─ XDP C 프로그램
+      ├─ SONiC config_db ACL              ├─ APIC REST 객체
+      ├─ SR Linux IRB ACL                 └─ 감시 대시보드, 경보 규칙
       │
-      └─▶ 영향 분석 (바꾸기 전) · Batfish 증명 · 상태 점수 · 자동 복구
+      └─ 바꾸기 전 영향 분석, Batfish 검증, 상태 점수, 자동 복구
 ```
 
-## 결과 한눈에
+## 먼저 부딪힌 문제: 가상 장비는 ACL을 집행하지 않는다
 
-### 정책 모델과 설정 생성
+처음에는 강의실 가상 장비(Nexus 9000v, Arista vEOS)에 ACL을 넣고 막히는지 보려 했습니다. 그런데 직접 해 보니 대부분 집행을 하지 않았습니다.
 
-| 단계 | ACI 기능 | 한 것 | 결과 |
-|---|---|---|---|
-| 8-1 | EPG · 계약 | 계약 → 리프 ACL + 호스트 분산 방화벽 | 호스트 방화벽 **10/10 일치** |
-| 8-3 | L3Out · 외부 EPG | 외부 대역 계약 → 보더 리프 인터페이스 ACL | 설정 생성 |
-| 8-4 · 8-12 | 서비스 그래프 (PBR) | 계약 트래픽을 방화벽으로 돌림 (양방향) | vEOS 는 집행 안 함 → 리눅스 미니 패브릭에서 **TTL 62→60, 방화벽이 막으면 끊김** |
-| 8-6 | APIC | 같은 정책 → fvTenant · vzBrCP · l3extOut · vnsSvcRedirectPol | 미리 보기까지 (Sandbox 미사용) |
-| 8-15 · 8-21 | ACI CNI 자리 | 같은 정책 → CiliumNetworkPolicy, 파드 대역을 BGP 로 보더 리프에 광고 → EVPN type-5 | **32/32 일치**, 클러스터 밖 EPG **5/5 · 5/5** |
-| 8-16 · 8-23 | 화이트박스 | 같은 리프 규칙 → SONiC ACL, XDP | SONiC VS 는 집행 안 함 → XDP 로 **5/5**, 폭주 때 버린 패킷당 커널 CPU 23% 적음 |
-| 8-22 | Multi-Site | 두 사이트(AS 따로) + IPN, 정책 하나 → 사이트별 리프 ACL | **36/36**, DCI 끊김에도 위반 0, 회복 17초 |
+| 장비 | 기능 | 실제로 본 것 |
+|---|---|---|
+| vEOS-lab 4.29 | SVI ACL | 명령 자체를 거부 (`not supported on this hardware platform`) |
+| Nexus 9000v 10.3 | SVI ACL | 명령은 받지만 카운터 0, 패킷은 그냥 통과 |
+| vEOS-lab 4.29 | PBR | "적용됨"으로 나오지만 패킷은 안 돌아감 |
+| SONiC VS | ACL | ASIC_DB까지는 들어가는데 데이터 평면에서는 안 막음 |
+| SR Linux 26.7 (컨테이너) | IRB ACL | 실제로 막고, 항목별 카운터도 올라감 |
 
-### 실제로 집행하는 스위치 OS (SR Linux, 12/24)
+그래서 Cisco와 Arista 설정은 실장비용으로 만들어 두기만 하고, 집행은 호스트 방화벽, 리눅스 미니 패브릭, eBPF로 보였습니다. 스위치 OS 안에서 막히는 건 SR Linux에서만 확인했습니다.
+
+## 진짜 APIC에 올려 보기 (12/25)
+
+Cisco DevNet의 ACI Simulator(항상 켜져 있는 공용 Sandbox)에 같은 정책을 올렸습니다. 다른 사람도 같이 쓰는 환경이라 객체 이름에 모두 `LAB8` 을 붙였고, 시험이 끝날 때마다 지웠습니다.
+
+[![APIC 배포 시연 영상](../docs/media/thumbs/aci-A1-apic-deploy-zoning-rules.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4)
+
+영상(3분 41초)에서는 정책을 올리고, APIC 화면에서 테넌트와 계약을 확인하고, 리프 규칙 표를 읽은 뒤 모두 지우는 과정을 볼 수 있습니다.
+
+| APIC에 생긴 테넌트 3개 | AP-TN-3TIER 토폴로지 (EPG 3개, 계약 2개) |
+|:-:|:-:|
+| ![테넌트 목록](media/apic-tenants.jpg) | ![토폴로지](media/apic-topology.jpg) |
+
+**보낸 정책이 그대로 들어갔는지.** 객체 99개를 보내고 다시 읽어 비교했더니 정책과 같았습니다. EPG를 시뮬레이터 리프 101, 102에 배치하자 APIC가 계약 6개를 리프 규칙(zoning rule)으로 내려보냈고, 제 컴파일러가 계산한 규칙과 하나씩 맞춰 봤을 때 모두 일치했습니다. APIC도 제 쪽과 똑같이 정방향 규칙 하나와 출발 포트를 본 역방향 규칙 하나를 만들었습니다 ([out/apic_rules.md](out/apic_rules.md)).
+
+![리프 규칙 표](media/apic-zoning-rules.jpg)
+
+**바꾸기 전 예측이 맞는지.** 정책 변경안을 장비 없이 분석한 결과(새로 열림 2건, 닫힘 1건)를 APIC에 실제로 반영해 리프 규칙이 어떻게 바뀌는지 봤습니다. 반영에는 약 42초가 걸렸고, 예측에 없던 변화는 없었습니다. 다만 한 건이 예상과 달랐습니다. db에서 web으로 가는 icmp를 "새로 열림"으로 예측했는데, 리프에는 이미 그 규칙이 있었습니다. 기존 계약(web에서 db로 가는 icmp)의 역방향 규칙이 똑같은 모양이었기 때문입니다. 제 호스트 방화벽은 icmp 역방향을 응답(echo-reply)만 열어 두어서 제 환경에서는 예측이 맞지만, APIC 기준으로는 정책상의 변화와 리프의 변화가 다를 수 있다는 걸 알게 됐습니다 ([out/apic_impact.md](out/apic_impact.md)).
+
+**누가 GUI로 몰래 바꾸면 찾을 수 있는지.** 다른 로그인 세션에서 세 가지를 바꿔 봤습니다. 필터에 tcp/22 추가, 계약에서 mysql 필터 빼기, 8080 포트를 8080~9000으로 넓히기입니다. 처음엔 2초마다 다시 읽어서 비교했는데 찾는 데 9초 정도 걸렸습니다. 테넌트 세 개를 다시 읽는 데만 5초가 걸렸기 때문입니다. APIC 웹소켓 구독으로 바꾸니 변경 알림이 바로 왔고(REST 한 번 왕복과 비슷한 1.7초), 찾기까지 약 4초로 줄었습니다. 세 건 모두 정책대로 되돌렸습니다 ([out/apic_drift_ws.md](out/apic_drift_ws.md)).
+
+| 바꾼 것 | 2초마다 확인 | 웹소켓 알림 |
+|---|---|---|
+| 필터에 tcp/22 추가 | 8.8초 | 3.9초 |
+| 계약에서 mysql 필터 빼기 | 9.2초 | 3.6초 |
+| 포트를 8080~9000으로 넓힘 | 9.0초 | 4.0초 |
+
+되돌릴 때 하나 배운 점은, APIC에 정책을 다시 POST하는 것만으로는 몰래 추가된 객체가 지워지지 않는다는 것입니다. POST는 합치는 동작이라, 기준에 없는 객체는 따로 DELETE해야 했습니다. 원래 쓰던 확인 기능(`apic_push.py --verify`)은 이름만 비교해서 포트를 바꾼 건 잡지 못했습니다.
+
+## 실제로 막는 스위치 OS로 다시 (SR Linux, 12/24)
+
+가상 Cisco, Arista로는 스위치 안 집행을 보일 수 없어서, Nokia SR Linux 컨테이너로 EVPN 패브릭을 띄웠습니다(스파인 1대, 리프 3대, 대칭 IRB).
+
+- ACL 없이 9개 흐름이 모두 통하는 걸 먼저 확인하고, 계약에서 만든 IRB ACL을 넣었더니 9개 모두 정책대로 막히거나 통했습니다. 항목별 카운터도 흐름과 맞았습니다.
+- gNMI로 Prometheus, Grafana에 지표를 모았습니다. 장비 지표만으로는 어느 항목이 "차단"인지 알 수 없어서, 대시보드와 경보 식도 정책 파일에서 만들었습니다. 계약 밖 시도는 2~6초, ACL이 지워진 건 6초 만에 잡혔습니다. 예전 방식(8-9)은 56초였습니다.
+- 3초마다 흐름 9개를 확인하면서 10분마다 무작위로 장애를 내는 내구 시험을 돌렸습니다. 업링크를 20초 끊었는데 통신은 70초나 끊기는 문제가 나왔고, 원인은 BGP 재연결 대기 시간이었습니다. 재연결과 광고 간격을 1초로 줄여 30초로 줄였습니다. 이 시험은 2027년 1월 초까지 계속 돌리고 있습니다.
+- 언더레이 MTU가 기본 1500이라 VXLAN을 넘으면 1450바이트보다 큰 패킷이 버려지고 있었습니다. 연결만 보는 시험에서는 안 보이다가 iperf3로 처음 드러났고, 9000으로 올린 뒤 시험에 1500바이트 DF 검사를 넣었습니다.
+- EVPN 멀티호밍(ESI all-active, LACP)에서는 업링크 추적을 켜서 업링크 장애 때 끊김을 33초에서 0으로 줄였습니다. 호스트 ARP를 가진 리프 쪽 링크가 끊길 때만 7~30초 끊겼는데, 짝 리프가 받은 ARP를 다시 광고하지 않아서였습니다. 호스트가 두 링크로 주기적으로 GARP를 보내게 해서 0으로 만들었습니다.
+- SR Linux 리프와 FRR 리프를 한 EVPN에 섞어도 같은 정책이 7개 흐름 모두 맞았습니다. 그 과정에서 FRR의 자동 RT가 다른 AS 번호로 만들어지는 것, 조용한 호스트를 FRR이 광고하지 않는 것을 발견해 고쳤습니다.
+- 파이널 패브릭 Site B의 Arista 5대에서도 gNMI로 인터페이스 47개, BGP 14개를 읽기 전용으로 모으고, 정책에서 만든 경보 6종을 Zabbix 트리거로 연결했습니다.
+
+## 그 밖에 해 본 것
 
 | 단계 | 한 것 | 결과 |
 |---|---|---|
-| 8-25 | containerlab 으로 SR Linux EVPN-VXLAN 패브릭(스파인 1 + 리프 3, 대칭 IRB), 같은 계약 → IRB ACL | ACL 없음 9/9 통함 → 적용 **9/9 정책과 일치**, 항목별 카운터도 흐름과 맞음 |
-| 8-26 | gNMI → Prometheus → Grafana. 어느 항목이 차단인지는 장비 지표에 없어서 대시보드 · 감지 식도 정책에서 생성 | 계약 밖 시도 **2~6초**, ACL 삭제 **6초** 감지 (8-9 의 56초 대비) |
-| 8-27 | 내구 시험 에이전트: 3초마다 흐름 9개, gNMI 로 ACL 상태 감시 · 자동 재적용, 약 10분마다 무작위 장애 5종 | 자동 재적용 10~15초. 시범에서 업링크 20초 장애에 **끊김 70초** 발견 → BGP connect-retry · 광고 간격 1초로 30초 (링크 복구 뒤 9.5초) |
-| 8-28 | 파이널 패브릭 Site B 의 Arista 5대에서 gNMI 수집(읽기 전용), 정책에서 만든 경보 규칙 → Zabbix 트리거 | 인터페이스 47 · BGP 14 수집, 경보 6종이 Zabbix 에 |
-| 8-29 | (발견) 언더레이 MTU 기본 1500 → VXLAN 너머 1450 넘는 패킷 버림. 연결만 보는 시험으로는 안 보이고 iperf3 에서 드러남 | ip-mtu 9000, 시험에 1500바이트 DF 검사 추가 |
-| 8-30 | SR Linux EVPN 멀티호밍(ESI all-active + LACP), 장애 4종 × 2번에 iperf3 8흐름 | 업링크 추적(내장 이벤트 핸들러)으로 업링크 장애 끊김 **33초 → 0**. 호스트 ARP 를 가진 리프 쪽 링크 장애 7~30초는 호스트 주기 GARP 로 **0** |
-| 8-31 | SR Linux 리프와 FRR 리프를 한 EVPN 에 섞고 같은 정책 (SR Linux = IRB ACL, FRR = iptables) | **7/7 일치**. FRR 자동 RT 가 다른 AS 로 만들어져 RT 명시, 조용한 호스트는 FRR 이 광고하지 않아 Anycast 게이트웨이끼리 ARP 응답을 가로챔 |
+| 8-1 | 계약으로 리프 ACL과 호스트 분산 방화벽 만들기 | 호스트 방화벽에서 10개 흐름 모두 정책과 일치 |
+| 8-2, 8-19 | 바꾸기 전 영향 분석, Batfish 차등 분석과 비교 | 예측과 일치. 첫 실행에서 제 ACL 생성기 버그(자기 서브넷을 안 막음)를 Batfish가 찾아 줌 |
+| 8-7 | Batfish로 생성한 설정 전체 검사, GitHub Actions | 계약 31항목 위반 0 |
+| 8-4, 8-12 | 서비스 그래프(PBR)로 방화벽 경유 | vEOS는 안 됨. 리눅스 미니 패브릭에서 TTL이 2 더 줄어드는 것으로 경유 확인 |
+| 8-15, 8-21 | 같은 정책으로 CiliumNetworkPolicy, 파드 대역을 EVPN type-5로 광고 | 32개 흐름 일치, 클러스터 밖 EPG 5/5 |
+| 8-23 | 같은 리프 규칙을 XDP로 | 5/5. SYN 폭주 때 버린 패킷 하나당 커널 CPU가 iptables보다 23% 적음 |
+| 8-22 | 두 사이트(AS 따로)와 IPN, 정책 하나로 사이트별 ACL | 36/36, DCI가 끊겨도 위반 없음, 17초에 회복 |
+| 8-9 | 위반을 찾아 승인 뒤 재적용하는 자동 복구 | 일부러 넣은 위반을 56초에 복구 |
+| 8-10, 8-17 | NetBox를 원본으로 두고 웹훅으로 자동 배포 | 추가는 자동, 소속 변경은 거부, 삭제는 승인 대기 |
+| 8-20 | 장애 7종을 두 번씩 내는 카오스 시험 | 업링크 장애 끊김 23초를 업링크 추적으로 0.8초까지 |
+| 8-24 | 멀티호밍 neigh가 커널에서 거부되는 원인 추적 | FRR 헤더의 플래그 값이 표준 커널과 겹쳤음. zebra 15줄 패치로 40/40 |
+| 8-18 | 말로 요청하면 LLM이 정해진 형식의 변경안만 내고, 검사 뒤 draft PR | 위험한 요청은 승인 라벨이 있어야 통과 |
 
-### 바꾸기 전에 확인하기
+단계별 명령과 숫자, 원인 분석은 [실험기록.md](실험기록.md)에, 각 결과 원문은 [out/](out/)에 있습니다.
 
-| 단계 | 한 것 | 결과 |
-|---|---|---|
-| 8-2 | 영향 분석: 두 정책 비교 → 열리는 · 닫히는 통신, 설정 변화, 위험 표시 | 장비 없이 계산 |
-| 8-7 | Batfish 로 생성 설정 전수 탐색 + GitHub Actions | 계약 31항목 **위반 0** |
-| 8-19 | Batfish 차등 분석 결과를 영향 분석 예측과 맞댐 | **예측과 일치**, 손으로 끼운 한 줄은 "예측에 없음"으로 잡음. 첫 실행에서 내 ACL 생성기 버그(자기 서브넷 미차단)를 찾아 고침 |
-| 8-18 | 말로 요청 → LLM 은 정해진 JSON 변경안만 → 검사 · 영향 분석 → draft PR | Actions 통과, 위험 요청은 승인 라벨 필요, 애매하면 되물음 |
-
-### 운영 · 장애
-
-| 단계 | 한 것 | 결과 |
-|---|---|---|
-| 8-5 | 상태 점수: 정책 검사 + 드리프트 + Zabbix 문제 + 실측 → 0~100 | 실데이터로 계산 |
-| 8-8 | 트래픽을 모아 EPG 로 분류 → 계약 추천 | 계약 없는 통신 1건 발견 |
-| 8-9 | 자동 복구: 관찰 → 판단 → 승인 → 재적용 → 재검증 | 일부러 넣은 위반 **56초에 복구** |
-| 8-10 · 8-17 | NetBox 를 원본으로: 변경 → 웹훅 → 검사 · 위험 판정 → 자동 배포 · 재검증 | 추가 = 자동 배포, 소속 변경 = 거부, 삭제 = 보류 후 승인 |
-| 8-11 | ACI vPC 대신 EVPN 멀티호밍(ESI) | failover 손실 0~150ms |
-| 8-20 | 카오스: 장애 7종 × 2번, 흐름 5개를 0.2초마다 측정 | 위반은 리프 셋 다 설정을 잃을 때만(0.9초). **업링크 장애 끊김 23초 → 0.8초** (업링크 추적 추가) |
-| 8-24 | 멀티호밍 동기 neigh 가 커널에서 거부되는 원인 추적 | FRR 헤더의 플래그 값이 표준 커널과 겹침 → zebra 15줄 패치로 **40/40** |
-
-단계별 명령, 숫자, 원인 분석은 [실험기록.md](실험기록.md), 각 결과 원문은 [out/](out/) 에 있습니다.
-
-## 가상 장비의 한계 (중요)
-
-| 장비 | 기능 | 결과 |
-|---|---|---|
-| vEOS-lab 4.29 | SVI ACL | 명령 거부 (`not supported on this hardware platform`) |
-| Nexus 9000v 10.3 | SVI ACL | 명령은 받지만 카운터 0, 패킷 통과 |
-| vEOS-lab 4.29 | PBR | "적용됨" 표시, 패킷은 안 돌아감 |
-| SONiC VS | ACL | ASIC_DB 까지 설치, 데이터 평면은 집행 안 함 |
-| **SR Linux 26.7** (컨테이너) | IRB ACL | **실제 집행**, 항목별 카운터 증가 (8-25) |
-
-그래서 Cisco · Arista 설정은 **실장비용으로 생성만** 하고, 집행은 호스트 방화벽 · 리눅스 미니 패브릭(FRR + netns) · eBPF 로 보였습니다. 스위치 OS 안에서 막히는 것은 SR Linux 에서만 확인했습니다.
-
-## 장비 없이 해 보기
+## 장비 없이 돌려 보기
 
 ```bash
 pip install pyyaml jinja2
 cd 04-aci-policy-model
 python -m unittest discover -s tests          # 38개
-python tools/render.py                         # 검사 + 설정 생성 → out/switch · out/host · out/apic
-python tools/impact.py policy/aci.yml policy/aci_change_example.yml   # 영향 분석 → out/impact.md
+python tools/render.py                         # 검사와 설정 생성 (out/switch, out/host, out/apic)
+python tools/impact.py policy/aci.yml policy/aci_change_example.yml   # 영향 분석 (out/impact.md)
 ```
 
-SR Linux 패브릭은 docker 와 containerlab 0.60 이상이 있으면 `SRL_LOCAL=1 python srl/srl.py ci` 로 혼자 띄우고 시험합니다 (러너 예: [ci/lab8-srl.yml](ci/lab8-srl.yml)).
+SR Linux 패브릭은 docker와 containerlab 0.60 이상이 있으면 `SRL_LOCAL=1 python srl/srl.py ci` 로 혼자 띄워서 시험합니다 ([ci/lab8-srl.yml](ci/lab8-srl.yml) 참고).
 
-실습망에 붙는 도구(`lab_endpoints` · `health` · `evpn_mh/` · `msite/` · `k8s_*` · `netbox_*` · `srl/` 의 원격 모드 · `zabbix_telemetry`)는 강의실 사설망 주소를 그대로 쓰고, 암호는 `CHANGE_ME` 로 바꿔 두었습니다.
+APIC 도구는 DevNet에서 ACI Simulator를 열면 나오는 주소와 계정을 환경 변수로 넘깁니다. 암호는 어느 파일에도 적지 않습니다.
 
-## 아쉬운 점 · 하지 않은 것
+```bash
+export APIC_URL=https://<sandbox 주소> APIC_USER=admin APIC_PASS=...
+python tools/apic_push.py --apply      # 정책 올리고 다시 읽어 비교
+python tools/apic_deploy.py --apply    # 리프 배치, zoning rule 비교
+python tools/apic_impact.py            # 영향 분석 예측과 실제 리프 규칙 비교
+python tools/apic_drift.py --ws        # 몰래 바꾸기, 찾기, 되돌리기
+bash tools/apic_demo.sh                # 영상에 나온 시연 (끝에 모두 지움)
+```
 
-- **진짜 APIC 에는 안 보냈습니다.** DevNet Sandbox 주소를 확인하지 못해 REST 객체 미리 보기까지입니다.
-- **Cisco · Arista 스위치 ACL · PBR 집행은 실장비에서 확인하지 못했습니다.** 위 한계 표 참고.
-- 8-30 멀티호밍에서 호스트 ARP 는 bond 해시로 한 리프만 배우고, 짝 리프는 받은 항목을 다시 광고하지 않습니다. 그 리프의 링크 장애 때 라우팅된 흐름이 7~30초 끊겼고, 호스트가 두 링크로 주기 GARP 를 보내게 해서 0 으로 만들었습니다. 스위치 쪽 해법(동기 ARP 재광고)은 확인하지 못했습니다.
-- 내구 시험(8-27)은 2027년 1월 초까지 돌리는 중이라 여기 숫자는 시범과 첫날 기준입니다.
-- 8-20 이중 장애(복구 3초 뒤 두 번째 장애)는 6초 끊김이 남습니다. 실장비라면 restore-delay 로 다룰 영역입니다.
-- 8-24 패치는 커널 7.0 이상을 전제로 해서 FRR 에 올릴 만큼 다듬지 않았습니다.
-- 미니 패브릭은 리눅스 netns 라서 ASIC 의 TCAM 한계나 하드웨어 타이밍은 보여 주지 못합니다.
+강의실 실습망에 붙는 도구(`lab_endpoints`, `health`, `evpn_mh/`, `msite/`, `k8s_*`, `netbox_*`, `srl/`의 원격 모드, `zabbix_telemetry`)는 사설망 주소를 그대로 두었고, 암호는 `CHANGE_ME` 로 바꿨습니다.
+
+## 아쉬운 점
+
+- Cisco, Arista 스위치에서 ACL과 PBR이 실제로 막히는 건 끝내 확인하지 못했습니다. 실장비가 없었습니다.
+- APIC는 시뮬레이터라서 리프 규칙이 만들어지는 것까지만 볼 수 있고 패킷은 흐르지 않습니다. 상태 점수가 100에서 96으로 떨어진 것도 시뮬레이터가 넣어 둔 가짜 호스트 때문이었습니다.
+- 멀티호밍 ARP 문제는 호스트 쪽(GARP)으로 풀었고, 스위치 쪽 해법은 확인하지 못했습니다.
+- 복구 3초 뒤에 두 번째 장애가 나면 6초 끊김이 남습니다. 실장비라면 restore-delay로 다룰 부분입니다.
+- 미니 패브릭은 리눅스 netns라서 ASIC의 TCAM 한계나 하드웨어 타이밍은 보여 주지 못합니다.
 
 ## 공개본에서 바꾼 것
 
 - lab5 경로를 이 저장소의 [01 폴더](../01-dc-mgmt-automation/5_코드/mfo/)로 바꿨습니다 (`lib/model.py`, `policy/*.yml`).
-- Batfish 점검(8-7)이 읽는 Site B 장비 실제 설정은 넣지 않았습니다. `LAB5_SITEB_CONFIGS` 로 폴더를 지정합니다. 결과는 [out/batfish.md](out/batfish.md).
-- CI 파일은 [ci/lab8-policy.yml](ci/lab8-policy.yml) · [ci/lab8-srl.yml](ci/lab8-srl.yml) 에 참고용으로만 둡니다 (이 저장소에서는 돌지 않음).
+- Batfish 검사(8-7)가 읽는 Site B 장비의 실제 설정은 빼고, `LAB5_SITEB_CONFIGS` 로 폴더를 지정하게 했습니다. 결과는 [out/batfish.md](out/batfish.md)에 있습니다.
+- CI 파일은 [ci/](ci/)에 참고용으로만 두었습니다. 이 저장소에서는 돌지 않습니다.
 
 ## 폴더
 
 | 경로 | 내용 |
 |---|---|
-| `policy/` | 정책 (`aci.yml`), 영향 분석용 변경안 |
-| `lib/` | 읽기 · 검사 (`model`), 계약 → 규칙 (`compile`), 출력기 (`render_switch` · `render_host` · `render_apic` · `render_k8s` · `render_sonic` · `render_xdp`), 영향 분석 (`analysis`), 트래픽 분류 (`discover`) |
-| `tools/` | 생성 · 영향 분석 · Batfish · 상태 점수 · 자동 복구 · NetBox · 쿠버네티스 · 말로 요청 도구 |
+| `policy/` | 정책(`aci.yml`)과 영향 분석용 변경안 |
+| `lib/` | 정책 읽기와 검사(`model`), 계약을 규칙으로(`compile`), 장비별 출력기(`render_*`), 영향 분석(`analysis`), 트래픽 분류(`discover`) |
+| `tools/` | 생성, 영향 분석, Batfish, 상태 점수, 자동 복구, NetBox, 쿠버네티스, APIC 도구 |
 | `evpn_mh/` | 리눅스 EVPN 멀티호밍 미니 패브릭, 카오스 시험, XDP |
-| `msite/` · `srv6/` · `sonic/` · `frr_patch/` | 두 사이트 패브릭 · SRv6 비교 · SONiC · FRR zebra 패치 |
-| `srl/` | SR Linux 패브릭(`srl.py`), 멀티호밍(`srl_mh.py`), FRR 섞기(`srl_mix.py`), 내구 에이전트, `telemetry/` (gnmic · Prometheus · Grafana · 경보 규칙) |
+| `msite/`, `srv6/`, `sonic/`, `frr_patch/` | 두 사이트 패브릭, SRv6 비교, SONiC, FRR zebra 패치 |
+| `srl/` | SR Linux 패브릭, 멀티호밍, FRR 섞기, 내구 시험, 텔레메트리 설정 |
+| `media/` | APIC 화면 사진 |
 | `tests/` | 단위 시험 38개 |
 | `out/` | 생성 결과와 측정 기록 |
 | `ci/` | GitHub Actions 파이프라인 (참고용) |
