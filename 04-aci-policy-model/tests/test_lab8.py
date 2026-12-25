@@ -415,5 +415,42 @@ class MultiSite(unittest.TestCase):
         self.assertTrue(any(p["src"] == "p1" and p["dst"] == "d2" and p["port"] == 3306 for p in cross_allowed))
 
 
+class ApicImport(unittest.TestCase):
+    """8-34 가져오기 (APIC 없이): 계약 범위 풀기 · 포트 이름"""
+    def setUp(self):
+        sys.path.insert(0, os.path.join(LAB8, "tools"))
+
+    def test_norm_https(self):
+        import apic_impact as AI
+        self.assertEqual(AI.norm("tcp/https"), "tcp/443")
+        self.assertEqual(AI.norm("tcp (출발 https)"), "tcp (출발 443)")
+        self.assertEqual(AI.norm("tcp/http"), "tcp/80")
+
+    def test_scope_pairs(self):
+        import apic_import as IM
+        epg = lambda ap, n, c, p: dict(ap=ap, name=n, bd="bd", vrf="v", cons=c, prov=p)  # noqa: E731
+        R = dict(name="X", ext={}, vzany={"cons": [], "prov": []},
+                 epgs={f"{ap}-{n}": epg(ap, n, ["db"] if n == "Web" else [], ["db"] if n == "Db" else [])
+                       for ap in ("a1", "a2") for n in ("Web", "Db")},
+                 filters={"sql": [("tcp", (1433, 1433))]},
+                 contracts={"db": dict(scope="application-profile", subjects=[dict(name="s", rev=True, filters=["sql"])])})
+        self.assertEqual({(a, b) for a, b, *_ in IM.pairs(R, [])}, {("a1-Web", "a1-Db"), ("a2-Web", "a2-Db")})
+        R["contracts"]["db"]["scope"] = "context"
+        self.assertEqual(len({(a, b) for a, b, *_ in IM.pairs(R, [])}), 4)
+
+    def test_ansible_vars(self):
+        import apic_ansible as AN2
+        V = AN2.to_vars(model())
+        n = RA.count(RA.payload(model()))
+        for k, cls in (("epgs", "fvAEPg"), ("entries", "vzEntry"), ("contracts", "vzBrCP"), ("subnets", "fvSubnet"),
+                       ("epg_contracts", ("fvRsCons", "fvRsProv")), ("vzany", ("vzRsAnyToCons", "vzRsAnyToProv"))):
+            want = n.get(cls, 0) if isinstance(cls, str) else sum(n.get(c, 0) for c in cls)
+            if k == "epg_contracts":
+                want -= len(V["extepg_contracts"])  # 외부 EPG 의 fvRsCons/Prov 도 같은 클래스
+            self.assertEqual(len(V[k]), want, k)
+        self.assertEqual(len(V["subject_filters"]), n.get("vzRsSubjFiltAtt", 0) + n.get("vzRsFiltAtt", 0))
+        self.assertTrue(any(x["direction"] == "consumer_to_provider" and x["filter"] == "icmp-echo" for x in V["subject_filters"]))
+
+
 if __name__ == "__main__":
     unittest.main()

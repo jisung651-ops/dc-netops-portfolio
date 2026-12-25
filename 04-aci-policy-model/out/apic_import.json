@@ -1,0 +1,35 @@
+{
+ "roundtrip": [
+  {
+   "tenant": "Heroes",
+   "orig": 7,
+   "copy": 7,
+   "same": true,
+   "only_orig": [],
+   "only_copy": []
+  },
+  {
+   "tenant": "SnV",
+   "orig": 4,
+   "copy": 4,
+   "same": true,
+   "only_orig": [],
+   "only_copy": []
+  }
+ ],
+ "leaf": {
+  "expect": 22,
+  "got": 22,
+  "miss": [],
+  "extra": []
+ },
+ "naive": {
+  "Heroes": 4,
+  "SnV": 16
+ },
+ "notes": [
+  "Heroes/BD Hero_Land: 서브넷 2개 중 첫 번째(192.168.120.1/22)만 옮김 (정책 파일은 네트워크당 게이트웨이 하나)",
+  "Heroes: L3Out Heroes_external_corporate 의 노드 · 인터페이스 · 라우팅(정적 경로 등)은 옮기지 않음 — 외부 EPG(접두사 · 계약)만",
+  "SnV: 계약 web 는 소비 쪽이 없어 허용 쌍이 없음"
+ ]
+}

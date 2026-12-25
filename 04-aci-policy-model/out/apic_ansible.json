@@ -1,0 +1,62 @@
+{
+ "objects_rest": 175,
+ "objects_ansible": 175,
+ "rest_sec": 1.6,
+ "run1": {
+  "sec": 677.8,
+  "ok": 19,
+  "changed": 19,
+  "items": 95,
+  "changed_items": 95
+ },
+ "run2": {
+  "sec": 366.9,
+  "ok": 19,
+  "changed": 0,
+  "items": 95,
+  "changed_items": 0
+ },
+ "absent": {
+  "sec": 21.2,
+  "ok": 1,
+  "changed": 1,
+  "items": 3,
+  "changed_items": 3
+ },
+ "miss": [],
+ "extra": [],
+ "changed": [
+  [
+   "uni/tn-LAB8-TN-WEB/out-L3OUT-internet/instP-internet",
+   {
+    "prio": [
+     "unspecified",
+     "level3"
+    ]
+   }
+  ]
+ ],
+ "items": 95,
+ "per_module": {
+  "tenants": 3,
+  "vrfs": 3,
+  "vzany": 2,
+  "bds": 7,
+  "subnets": 7,
+  "filters": 12,
+  "entries": 13,
+  "contracts": 6,
+  "subjects": 8,
+  "subject_filters": 10,
+  "aps": 3,
+  "epgs": 6,
+  "epg_contracts": 8,
+  "l3outs": 1,
+  "extepgs": 1,
+  "extsubnets": 1,
+  "extepg_contracts": 2,
+  "pbr": 1,
+  "pbr_dest": 1
+ },
+ "left": []
+}

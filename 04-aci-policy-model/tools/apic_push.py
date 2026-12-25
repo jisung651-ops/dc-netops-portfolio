@@ -30,6 +30,7 @@ import render_apic as RA  # noqa: E402
 class Apic:
     def __init__(self, url, user, pwd):
         self.url = url.rstrip("/")
+        self._cred = (user, pwd)
         self.op = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()),
                                               urllib.request.HTTPSHandler(context=ssl._create_unverified_context()))
         for i in range(4):  # 공용 Sandbox 는 짧은 간격 로그인을 가끔 400 으로 거절 (12/25) → 잠깐 쉬고 다시
@@ -49,7 +50,11 @@ class Apic:
         for i in range(4):  # 공용 Sandbox 는 가끔 SSL 핸드셰이크가 늦음 (12/25) → 다시 (읽기만, 쓰기는 한 번)
             try:
                 return json.load(self.op.open(self.url + path, timeout=30))
-            except urllib.error.HTTPError:
+            except urllib.error.HTTPError as ex:
+                if ex.code == 403 and i < 3:  # 로그인 세션 만료 (기본 600초, 8-34 에서 겪음) → 다시 로그인
+                    u, p = self._cred
+                    self.post("/api/aaaLogin.json", {"aaaUser": {"attributes": {"name": u, "pwd": p}}})
+                    continue
                 raise
             except OSError:
                 if i == 3:

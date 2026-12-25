@@ -1,0 +1,141 @@
+# 8-34 APIC 에서 가져온 정책 (tools/apic_import.py 가 만듦). 원본: Heroes, SnV
+version: 1
+base: ../../lab5_final_project/mfo/policy/tenants.yml
+inventory: ../../lab5_final_project/mfo/inventory/devices.yml
+add_tenants:
+- name: IMP-HEROES
+  description: APIC 테넌트 Heroes 에서 가져옴 (8-34)
+  overlay: evpn
+  l3vni: 50800
+  l3vni_vlan: 3800
+  l3_multisite: false
+  external: false
+  networks:
+  - name: HERO-LAND
+    vlan: 2801
+    vni: 12801
+    gw: 192.168.120.1/22
+    sites:
+    - B
+- name: IMP-SNV
+  description: APIC 테넌트 SnV 에서 가져옴 (8-34)
+  overlay: evpn
+  l3vni: 50801
+  l3vni_vlan: 3801
+  l3_multisite: false
+  external: false
+  networks:
+  - name: ANTIGRAVITY
+    vlan: 2802
+    vni: 12802
+    gw: 10.2.10.1/23
+    sites:
+    - B
+policies:
+  IMP-HEROES:
+    mode: whitelist
+    epgs:
+      web:
+      - HERO-LAND
+      db:
+      - HERO-LAND
+      app:
+      - HERO-LAND
+    filters:
+      power_up:
+      - proto: tcp
+        ports:
+        - 9001-9002
+      sql_server:
+      - proto: tcp
+        ports:
+        - 1433
+      sql_browser:
+      - proto: udp
+        ports:
+        - 1434
+      http:
+      - proto: tcp
+        ports:
+        - 80
+      https:
+      - proto: tcp
+        ports:
+        - 443
+    contracts:
+    - name: power_up
+      consumer: Heroes_default
+      provider: app
+      filters:
+      - power_up
+    - name: sql--app--db
+      consumer: app
+      provider: db
+      filters:
+      - sql_browser
+      - sql_server
+    - name: sql--web--db
+      consumer: web
+      provider: db
+      filters:
+      - sql_browser
+      - sql_server
+    - name: web
+      consumer: Heroes_default
+      provider: web
+      filters:
+      - http
+      - https
+    external_epgs:
+      Heroes_default:
+        prefixes:
+        - 0.0.0.0/0
+  IMP-SNV:
+    mode: whitelist
+    epgs:
+      rescue-web:
+      - ANTIGRAVITY
+      rescue-database:
+      - ANTIGRAVITY
+      chaos-web:
+      - ANTIGRAVITY
+      chaos-database:
+      - ANTIGRAVITY
+      evolution-x-database:
+      - ANTIGRAVITY
+      evolution-x-web:
+      - ANTIGRAVITY
+      power-up-web:
+      - ANTIGRAVITY
+      power-up-database:
+      - ANTIGRAVITY
+    filters:
+      sql:
+      - proto: tcp
+        ports:
+        - 1433
+      http:
+      - proto: tcp
+        ports:
+        - 80
+    contracts:
+    - name: database--chaos-web--chaos-database
+      consumer: chaos-web
+      provider: chaos-database
+      filters:
+      - sql
+    - name: database--evolution-x-web--evolution-x-database
+      consumer: evolution-x-web
+      provider: evolution-x-database
+      filters:
+      - sql
+    - name: database--power-up-web--power-up-database
+      consumer: power-up-web
+      provider: power-up-database
+      filters:
+      - sql
+    - name: database--rescue-web--rescue-database
+      consumer: rescue-web
+      provider: rescue-database
+      filters:
+      - sql

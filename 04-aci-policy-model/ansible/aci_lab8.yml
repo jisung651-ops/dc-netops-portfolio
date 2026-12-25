@@ -1,0 +1,141 @@
+# 8-35 같은 정책을 cisco.aci 컬렉션으로 배포 (REST 도구 apic_push 와 비교용)
+#   변수 파일은 tools/apic_ansible.py 가 render_apic 결과(polUni)를 풀어서 만든다 → 내용은 REST 도구와 같은 뿌리
+#   APIC 주소 · 계정은 환경 변수 APIC_URL / APIC_USER / APIC_PASS 에서만 읽는다
+#   사용: ansible-playbook ansible/aci_lab8.yml -e @out/ansible/aci_vars.yml [-e st=absent]
+- name: lab8 ACI 정책 → APIC (cisco.aci)
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    st: present
+  module_defaults:
+    group/cisco.aci.all:
+      host: "{{ lookup('env', 'APIC_URL') | regex_replace('^https?://', '') }}"
+      username: "{{ lookup('env', 'APIC_USER') }}"
+      password: "{{ lookup('env', 'APIC_PASS') }}"
+      validate_certs: false
+      use_proxy: false
+      timeout: 60
+  tasks:
+    - name: 테넌트
+      cisco.aci.aci_tenant: { tenant: "{{ item.tenant }}", description: "{{ item.descr }}", state: "{{ st }}" }
+      loop: "{{ tenants }}"
+      loop_control: { label: "{{ item.tenant }}" }
+
+    - name: 나머지는 만들 때만 (지울 때는 테넌트만 지우면 아래가 다 지워짐)
+      when: st == 'present'
+      block:
+        - name: VRF
+          cisco.aci.aci_vrf: { tenant: "{{ item.tenant }}", vrf: "{{ item.vrf }}", policy_control_preference: "{{ item.enf }}" }
+          loop: "{{ vrfs }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.vrf }}" }
+
+        - name: BD
+          cisco.aci.aci_bd: { tenant: "{{ item.tenant }}", bd: "{{ item.bd }}", vrf: "{{ item.vrf }}", description: "{{ item.descr }}" }
+          loop: "{{ bds }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.bd }}" }
+
+        - name: BD 서브넷
+          cisco.aci.aci_bd_subnet: { tenant: "{{ item.tenant }}", bd: "{{ item.bd }}", gateway: "{{ item.gw }}", mask: "{{ item.mask }}", scope: "{{ item.scope }}" }
+          loop: "{{ subnets }}"
+          loop_control: { label: "{{ item.bd }} {{ item.gw }}/{{ item.mask }}" }
+
+        - name: 필터
+          cisco.aci.aci_filter: { tenant: "{{ item.tenant }}", filter: "{{ item.filter }}" }
+          loop: "{{ filters }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.filter }}" }
+
+        - name: 필터 항목
+          cisco.aci.aci_filter_entry:
+            tenant: "{{ item.tenant }}"
+            filter: "{{ item.filter }}"
+            entry: "{{ item.entry }}"
+            ether_type: "{{ item.ether_type }}"
+            ip_protocol: "{{ item.proto | default(omit) }}"
+            dst_port_start: "{{ item.dfrom | default(omit) }}"
+            dst_port_end: "{{ item.dto | default(omit) }}"
+            icmp_msg_type: "{{ item.icmp | default(omit) }}"
+          loop: "{{ entries }}"
+          loop_control: { label: "{{ item.filter }}/{{ item.entry }}" }
+
+        - name: 계약
+          cisco.aci.aci_contract: { tenant: "{{ item.tenant }}", contract: "{{ item.contract }}", scope: "{{ item.scope }}" }
+          loop: "{{ contracts }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.contract }}" }
+
+        - name: 계약 주제
+          cisco.aci.aci_contract_subject:
+            tenant: "{{ item.tenant }}"
+            contract: "{{ item.contract }}"
+            subject: "{{ item.subject }}"
+            reverse_filter: "{{ item.rev }}"
+            apply_both_direction: "{{ item.both }}"
+          loop: "{{ subjects }}"
+          loop_control: { label: "{{ item.contract }}/{{ item.subject }}" }
+
+        - name: 주제 ↔ 필터 (icmp 는 방향별)
+          cisco.aci.aci_contract_subject_to_filter:
+            tenant: "{{ item.tenant }}"
+            contract: "{{ item.contract }}"
+            subject: "{{ item.subject }}"
+            filter: "{{ item.filter }}"
+            direction: "{{ item.direction }}"
+          loop: "{{ subject_filters }}"
+          loop_control: { label: "{{ item.contract }}/{{ item.subject }}/{{ item.filter }} {{ item.direction }}" }
+
+        - name: vzAny ↔ 계약
+          cisco.aci.aci_vzany_to_contract: { tenant: "{{ item.tenant }}", vrf: "{{ item.vrf }}", contract: "{{ item.contract }}", contract_type: "{{ item.type }}" }
+          loop: "{{ vzany }}"
+          loop_control: { label: "{{ item.vrf }} {{ item.type }} {{ item.contract }}" }
+
+        - name: AP
+          cisco.aci.aci_ap: { tenant: "{{ item.tenant }}", ap: "{{ item.ap }}" }
+          loop: "{{ aps }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.ap }}" }
+
+        - name: EPG
+          cisco.aci.aci_epg: { tenant: "{{ item.tenant }}", ap: "{{ item.ap }}", epg: "{{ item.epg }}", bd: "{{ item.bd }}" }
+          loop: "{{ epgs }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.epg }}" }
+
+        - name: EPG ↔ 계약
+          cisco.aci.aci_epg_to_contract: { tenant: "{{ item.tenant }}", ap: "{{ item.ap }}", epg: "{{ item.epg }}", contract: "{{ item.contract }}", contract_type: "{{ item.type }}" }
+          loop: "{{ epg_contracts }}"
+          loop_control: { label: "{{ item.epg }} {{ item.type }} {{ item.contract }}" }
+
+        # aci_l3out 모듈은 L3 도메인(domain)을 꼭 요구함 → 도메인 없이 논리 객체만 두는 REST 도구와 맞추려고 이 한 줄만 aci_rest (8-35 발견)
+        - name: L3Out (논리 객체만, aci_rest)
+          cisco.aci.aci_rest:
+            path: "/api/mo/uni/tn-{{ item.tenant }}/out-{{ item.l3out }}.json"
+            method: post
+            content:
+              l3extOut:
+                attributes: { name: "{{ item.l3out }}", descr: "{{ item.descr }}" }
+                children: [ { l3extRsEctx: { attributes: { tnFvCtxName: "{{ item.vrf }}" } } } ]
+          loop: "{{ l3outs }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.l3out }}" }
+
+        - name: 외부 EPG
+          cisco.aci.aci_l3out_extepg: { tenant: "{{ item.tenant }}", l3out: "{{ item.l3out }}", extepg: "{{ item.extepg }}" }
+          loop: "{{ extepgs }}"
+          loop_control: { label: "{{ item.l3out }}/{{ item.extepg }}" }
+
+        - name: 외부 EPG 접두사
+          cisco.aci.aci_l3out_extsubnet: { tenant: "{{ item.tenant }}", l3out: "{{ item.l3out }}", extepg: "{{ item.extepg }}", network: "{{ item.ip }}", scope: "{{ item.scope }}" }
+          loop: "{{ extsubnets }}"
+          loop_control: { label: "{{ item.extepg }} {{ item.ip }}" }
+
+        - name: 외부 EPG ↔ 계약
+          cisco.aci.aci_l3out_extepg_to_contract: { tenant: "{{ item.tenant }}", l3out: "{{ item.l3out }}", extepg: "{{ item.extepg }}", contract: "{{ item.contract }}", contract_type: "{{ item.type }}" }
+          loop: "{{ extepg_contracts }}"
+          loop_control: { label: "{{ item.extepg }} {{ item.type }} {{ item.contract }}" }
+
+        - name: PBR 정책
+          cisco.aci.aci_l4l7_policy_based_redirect: { tenant: "{{ item.tenant }}", policy: "{{ item.policy }}" }
+          loop: "{{ pbr }}"
+          loop_control: { label: "{{ item.tenant }}/{{ item.policy }}" }
+
+        - name: PBR 목적지
+          cisco.aci.aci_l4l7_policy_based_redirect_destination: { tenant: "{{ item.tenant }}", policy: "{{ item.policy }}", ip: "{{ item.ip }}", mac: "{{ item.mac }}", description: "{{ item.descr }}" }
+          loop: "{{ pbr_dest }}"
+          loop_control: { label: "{{ item.policy }} {{ item.ip }}" }

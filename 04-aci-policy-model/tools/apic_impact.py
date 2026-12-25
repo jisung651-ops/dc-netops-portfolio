@@ -10,6 +10,7 @@
 """
 import json
 import os
+import re
 import sys
 import time
 import urllib.request
@@ -28,9 +29,8 @@ PORTNAME = {"http": "80", "https": "443", "dns": "53", "ssh": "22", "smtp": "25"
 
 def norm(f):
     """'tcp/http (출발 dns)' → 'tcp/80 (출발 53)'"""
-    for k, v in PORTNAME.items():
-        f = f.replace(f"/{k}", f"/{v}").replace(f"출발 {k}", f"출발 {v}")
-    return f
+    # 단어 단위로 바꿈: 문자열 치환이면 https 가 http 에 먼저 걸려 '80s' 가 됨 (8-34 에서 발견)
+    return re.sub(r"(/|출발 )([A-Za-z]+)\b", lambda x: x[1] + PORTNAME.get(x[2], x[2]), f)
 
 
 def snapshot(api, m):

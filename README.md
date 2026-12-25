@@ -103,21 +103,53 @@ R1~R9는 저장해 둔 진단 기록을 캔버스의 재생 기능으로 다시 
 
 ## 구성
 
+### 서비스 패브릭
+
+서울(Site A)과 부산(Site B) 두 곳에 패브릭이 있고, 본사 백본의 DCI 라우터 두 대가 양쪽 BGW를 잇습니다(EVPN Multi-Site).
+Site A에는 기존 Spine-Leaf(1세대)와 새로 만든 VXLAN EVPN 패브릭(2세대)이 같이 있고, 둘 사이에는 링크가 없습니다. 1세대는 사내용, 2세대와 Site B는 고객용 퍼블릭 DC입니다.
+Site B의 리프는 Arista, 나머지는 Nexus입니다. B-LF-3은 나중에 ZTP로 붙인 장비이고, 외부망은 라우터, 스위치, ASA 방화벽이 두 줄로 이중화되어 있습니다.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/fabric-topology-dark.png">
+  <img src="docs/media/fabric-topology.png" alt="서비스 패브릭 토폴로지: Site A 1세대 Spine-Leaf와 2세대 VXLAN EVPN, DCI 라우터 2대, Site B 패브릭(스파인 2, Arista 리프 3, 보더 리프 2, BGW 1)과 이중화된 외부망">
+</picture>
+
 ### 관리망 (서비스망과 분리)
 
-관리 라우터 3대가 본사 NOC, 서울 DC, 부산 DC를 삼각형으로 잇고 OSPF로 길을 고릅니다. 전용선 하나를 끊어도 남은 길로 관리가 이어지는 걸 시험했습니다.
+사이트마다 관리 서버와 관리 스위치가 있고, 장비의 관리 포트는 모두 여기에 붙습니다. 관리 대상은 관리 라우터까지 34대입니다. 관리 IP는 사이트 대역(10.255.0~2.0/24)에 역할별 끝자리를 붙여 정했습니다.
+관리 라우터 3대는 전용선으로 삼각형을 이루고 OSPF로 길을 고릅니다. 전용선 하나를 끊어도 남은 길로 관리가 이어지는 걸 시험했습니다. 운영자는 접속망(10.99.34.0/24)에서 관리 서버로만 들어오고, 관리 서버는 두 망 사이를 라우팅하지 않습니다.
 
-![관리망 구성도](docs/media/mgmt-network.png)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/mgmt-network-dark.png">
+  <img src="docs/media/mgmt-network.png" alt="관리망 구성도: 운영자 접속망 아래 Site A, 본사 NOC, Site B. 각 사이트의 관리 서버와 관리 스위치에 장비 관리 포트가 붙고, 관리 라우터 3대가 전용선 3개로 연결">
+</picture>
 
 ### 무엇을 어디서 하는지
 
-![구현 한눈에](docs/media/dc-overview.png)
+굵게 쓴 항목은 발표 때 화면으로 보여 준 것이고, 나머지는 구현해서 시험 기록으로 남긴 것입니다.
+
+| 층 | 만든다 (MFO 자동화) | 지킨다 (보호 · 안전장치) | 본다 (Zabbix 관제) |
+|---|---|---|---|
+| 관리망 | **독립 관리망, 2계층 운영**<br>Day-0와 Day-1 분리 | 관리 라우터 존 간 ACL<br>NX-API, eAPI 443 ACL<br>SSH 유휴 10분 종료 | **중앙 서버 + 사이트 수집 서버**<br>콘솔이 멈춰도 수집 계속<br>시각 기준 통일 (NTP) |
+| 언더레이 (OSPF, PIM) | **ZTP 증설 (켜고 승인하면 합류)**<br>언더레이 설정도 정책에서 생성 | 정책 기준선으로 언더레이 감시<br>미사용 포트 차단, CoPP | **링크 단절 7초 감지와 메일**<br>OSPF, PIM 이웃 수 |
+| 오버레이, 사이트 간 (EVPN, BGW) | **1세대 F&L, 2세대 EVPN 템플릿**<br>BGW 사이트 간 필터 대역 | BGW maximum-prefix<br>배포 전후 상태 확인 | NVE 피어, VNI, Multi-Site<br>사이트 간 연결 SLA |
+| 테넌트, 호스트 (VRF, VNI, 포트) | **정책 한 줄로 VRF, VNI, 게이트웨이**<br>선택적 L2 확장, ARP 억제 | **드리프트 감지, 복구, 원복**<br>BPDU guard, storm-control<br>변경 사유 필수 | **구성 준수, 변경 추적 (누가, 언제, 무엇을)** |
 
 ### AI 진단 캔버스 구조
 
-AI는 조회와 제안까지만 합니다. 장비를 바꾸는 길은 "사람 승인 → MFO" 하나뿐입니다.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/media/ai-canvas-architecture-dark.png">
+  <img src="docs/media/ai-canvas-architecture.png" alt="AI 진단 캔버스 구조: 시작(장애, 질문) → 캔버스 서버 → Claude Code → netmcp → 장비, Zabbix, MFO 조회. 조치안은 운영자가 승인한 뒤에만 MFO가 실행">
+</picture>
 
-![AI 진단 캔버스 구조](docs/media/ai-canvas-architecture.png)
+1. Zabbix 장애 목록에서 [진단]을 누르거나, 증상을 문장으로 적으면 캔버스 서버가 받습니다.
+2. 캔버스 서버가 Claude Code를 헤드리스(`claude -p`)로 실행합니다. 내장 도구는 끄고 netmcp만 붙입니다.
+3. AI가 쓸 수 있는 건 netmcp의 읽기 전용 도구 14개뿐입니다. show 명령은 허용 목록에 있는 것만 되고, 출력의 비밀번호 줄은 가립니다.
+4. netmcp가 장비(NX-API, eAPI, SSH), Zabbix, MFO를 조회해서 결과를 돌려줍니다.
+5. AI는 원인과 조치안을 카드로 올립니다. 운영자는 장비 미리보기를 보고 승인 여부를 정합니다.
+6. 승인하면 캔버스 서버가 전용 계정으로 MFO를 불러 적용하고, AI가 같은 방법으로 다시 조회해서 고쳐졌는지 확인합니다.
+
+맥의 Claude Code나 명령줄 예제도 ssh로 같은 netmcp를 씁니다.
 
 ---
 

@@ -1,0 +1,526 @@
+{
+ "objects": 39,
+ "sec": 33,
+ "rules": {
+  "101": [
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "any"
+    ],
+    "action": "deny,log",
+    "prio": "any_any_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "icmp"
+    ],
+    "action": "permit",
+    "prio": "any_any_filter",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:any-icmp"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "arp"
+    ],
+    "action": "permit",
+    "prio": "any_any_filter",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "(pcTag 15)",
+    "filter": [
+     "any"
+    ],
+    "action": "deny,log",
+    "prio": "any_vrf_any_deny",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "49155",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "db",
+    "filter": [
+     "tcp/3306"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:app-to-db"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "db",
+    "dst": "app",
+    "filter": [
+     "tcp (출발 3306)"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:app-to-db"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "web",
+    "dst": "app",
+    "filter": [
+     "tcp/8080"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "49155",
+    "dst": "app",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-APP",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-DB",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-SVC",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-WEB",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   }
+  ],
+  "102": [
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "any"
+    ],
+    "action": "deny,log",
+    "prio": "any_any_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "arp"
+    ],
+    "action": "permit",
+    "prio": "any_any_filter",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "any",
+    "filter": [
+     "icmp"
+    ],
+    "action": "permit",
+    "prio": "any_any_filter",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:any-icmp"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "(pcTag 15)",
+    "filter": [
+     "any"
+    ],
+    "action": "deny,log",
+    "prio": "any_vrf_any_deny",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "49155",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "db",
+    "filter": [
+     "tcp/3306"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:app-to-db"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "db",
+    "dst": "app",
+    "filter": [
+     "tcp (출발 3306)"
+    ],
+    "action": "permit",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:app-to-db"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "web",
+    "dst": "app",
+    "filter": [
+     "tcp/8080"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "49155",
+    "dst": "app",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-APP",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-DB",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "any",
+    "dst": "BD:T3-WEB",
+    "filter": [
+     "any"
+    ],
+    "action": "permit",
+    "prio": "src_dst_any",
+    "dir": "uni-dir",
+    "ctrct": ""
+   }
+  ]
+ },
+ "redir": {
+  "101": [
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "web",
+    "dst": "app",
+    "filter": [
+     "tcp/8080"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   }
+  ],
+  "102": [
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "app",
+    "dst": "web",
+    "filter": [
+     "tcp (출발 8080)"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "uni-dir-ignore",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   },
+   {
+    "vrf": "LAB8-TN-3TIER",
+    "src": "web",
+    "dst": "app",
+    "filter": [
+     "tcp/8080"
+    ],
+    "action": "redir",
+    "prio": "fully_qual",
+    "dir": "bi-dir",
+    "ctrct": "LAB8-TN-3TIER:web-to-app"
+   }
+  ]
+ },
+ "graph_inst": [
+  {
+   "dn": "uni/tn-LAB8-TN-3TIER/GraphInst_C-[uni/tn-LAB8-TN-3TIER/brc-web-to-app]-G-[uni/tn-LAB8-TN-3TIER/AbsGraph-SG-fw-web-app]-S-[uni/tn-LAB8-TN-3TIER/ctx-TN-3TIER]",
+   "configSt": "applied",
+   "descr": ""
+  }
+ ],
+ "node_inst": [
+  "uni/tn-LAB8-TN-3TIER/GraphInst_C-[uni/tn-LAB8-TN-3TIER/brc-web-to-app]-G-[uni/tn-LAB8-TN-3TIER/AbsGraph-SG-fw-web-app]-S-[uni/tn-LAB8-TN-3TIER/ctx-TN-3TIER]/NodeInst-N1"
+ ],
+ "faults": [
+  [
+   "F0523",
+   "minor",
+   "Configuration failed for EPG app due to BD IDs Not Allocated"
+  ],
+  [
+   "F0523",
+   "minor",
+   "Configuration failed for EPG db due to BD IDs Not Allocated"
+  ],
+  [
+   "F0523",
+   "minor",
+   "Configuration failed for EPG web due to BD IDs Not Allocated,Context IDs Not Allocated"
+  ],
+  [
+   "F0758",
+   "minor",
+   "Service graph  for tenant LAB8-TN-3TIER could not be instantiated. Info: Unable to allocate ID for FabricEncap or unable to associate ESG to this graphInst:  Te"
+  ],
+  [
+   "F0759",
+   "minor",
+   "Service graph  for tenant LAB8-TN-3TIER could not be instantiated. Function node N1 configuration is invalid."
+  ],
+  [
+   "F0764",
+   "minor",
+   "L4-L7 Devices configuration T3-FW for tenant LAB8-TN-3TIER is invalid."
+  ],
+  [
+   "F0772",
+   "minor",
+   "LIf configuration one-arm for L4-L7 Devices T3-FW for tenant LAB8-TN-3TIER is invalid."
+  ],
+  [
+   "F0951",
+   "cleared",
+   "Failed to form relation to MO epRPol-default of class fvEpRetPol in context "
+  ],
+  [
+   "F0953",
+   "cleared",
+   "Failed to form relation to MO snPol-default of class igmpSnoopPol in context "
+  ],
+  [
+   "F0960",
+   "cleared",
+   "Failed to form relation to MO bgpCtxP-default of class bgpCtxPol in context "
+  ],
+  [
+   "F0963",
+   "cleared",
+   "Failed to form relation to MO epRPol-default of class fvEpRetPol in context "
+  ],
+  [
+   "F0964",
+   "cleared",
+   "Failed to form relation to MO ospfCtxP-default of class ospfCtxPol in context "
+  ],
+  [
+   "F0971",
+   "cleared",
+   "Failed to form relation to MO qoscustom-default of class qosCustomPol in context "
+  ],
+  [
+   "F0979",
+   "cleared",
+   "Failed to form relation to MO monepg-default of class monEPGPol in context "
+  ],
+  [
+   "F1534",
+   "cleared",
+   "Failed to form relation to MO ndifpol-default of class ndIfPol in context "
+  ],
+  [
+   "F1678",
+   "cleared",
+   "Failed to form relation to MO rttag-default of class l3extRouteTagPol in context "
+  ],
+  [
+   "F2975",
+   "cleared",
+   "Failed to form relation to MO vrfvalidationpol-default of class l3extVrfValidationPol in context "
+  ],
+  [
+   "F3083",
+   "major",
+   "In Tenant LAB8-TN-3TIER, 10.193.101.40 is detected on multiple MACs (Context: 2686976. First 3 fvCEps: uni/tn-LAB8-TN-3TIER/ap-AP-TN-3TIER/epg-app/cep-42:3D:BE:"
+  ],
+  [
+   "F3083",
+   "major",
+   "In Tenant LAB8-TN-3TIER, 10.193.102.40 is detected on multiple MACs (Context: 2686976. First 3 fvCEps: uni/tn-LAB8-TN-3TIER/ap-AP-TN-3TIER/epg-web/cep-43:3D:BE:"
+  ],
+  [
+   "F3083",
+   "major",
+   "In Tenant LAB8-TN-3TIER, 2222::65:28 is detected on multiple MACs (Context: 2686976. First 3 fvCEps: uni/tn-LAB8-TN-3TIER/ap-AP-TN-3TIER/epg-app/cep-42:3D:BE:C4"
+  ],
+  [
+   "F3083",
+   "major",
+   "In Tenant LAB8-TN-3TIER, 2222::66:28 is detected on multiple MACs (Context: 2686976. First 3 fvCEps: uni/tn-LAB8-TN-3TIER/ap-AP-TN-3TIER/epg-web/cep-43:3D:BE:C4"
+  ],
+  [
+   "F3302",
+   "cleared",
+   "Failed to form relation to MO mldsnoopPol-default of class mldSnoopPol in context "
+  ]
+ ],
+ "dest": [
+  {
+   "node": "101",
+   "ip": "10.2.249.10",
+   "mac": "00:50:56:AA:BB:01",
+   "state": "disabled",
+   "dn": "topology/pod-1/node-101/sys/svcredir/inst/dest-[10.2.249.10]-[vxlan-2686976]"
+  },
+  {
+   "node": "102",
+   "ip": "10.2.249.10",
+   "mac": "00:50:56:AA:BB:01",
+   "state": "disabled",
+   "dn": "topology/pod-1/node-102/sys/svcredir/inst/dest-[10.2.249.10]-[vxlan-2686976]"
+  }
+ ]
+}
