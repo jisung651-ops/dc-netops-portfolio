@@ -1,0 +1,8 @@
+name: docker
+summary: 컨테이너 호스트
+detail: Docker 와 compose 를 깔고 앱 저장소에 연결한 노드입니다. 포털에서 켠 앱이 이 노드 위에서 돕니다.
+suggest: [monitoring, uptime-kuma]
+size: {cpu: 4, mem: 8192, disk: 60}
+run:
+  - systemctl enable --now docker
+check: "docker info >/dev/null 2>&1"

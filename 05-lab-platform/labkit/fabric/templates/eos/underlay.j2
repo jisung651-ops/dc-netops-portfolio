@@ -1,0 +1,33 @@
+{#- EOS 언더레이: 루프백 · P2P /31 · eBGP IPv4. 이웃은 피어 그룹 없이 한 줄씩 (버전마다 문법이 달라서) #}
+interface Loopback0
+   description router-id / evpn
+   ip address {{ d.lo0 }}/32
+{% if d.vtep %}
+interface Loopback1
+   description vtep
+   ip address {{ d.vtep }}/32
+{% endif %}
+{% for p in d.links %}
+interface {{ p.ifname }}
+   description {{ d.port(p.ifname).get('description') or ('to ' ~ p.peer ~ ' ' ~ p.peer_if) }}
+   no switchport
+   mtu {{ fab.mtu }}
+   ip address {{ p.ip }}/31
+   {{ 'shutdown' if d.port(p.ifname).get('shutdown') else 'no shutdown' }}
+{% endfor %}
+router bgp {{ d.asn }}
+   router-id {{ d.lo0 }}
+   no bgp default ipv4-unicast
+   maximum-paths 8 ecmp 8
+{% for p in d.links %}
+   neighbor {{ p.peer_ip }} remote-as {{ p.peer_asn }}
+   neighbor {{ p.peer_ip }} description {{ p.peer }}
+{% endfor %}
+   address-family ipv4
+{% for p in d.links %}
+      neighbor {{ p.peer_ip }} activate
+{% endfor %}
+      network {{ d.lo0 }}/32
+{% if d.vtep %}
+      network {{ d.vtep }}/32
+{% endif %}

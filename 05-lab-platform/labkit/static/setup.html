@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>labkit · 첫 설정</title>
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script src="/static/prefs.js"></script>
+<link rel="stylesheet" href="/static/app.css">
+<script src="/static/icons.js"></script>
+<style>
+/* 첫 설정 전용 배치 (색 · 글꼴 · 입력은 app.css 를 같이 씀) */
+.wrap{max-width:52rem;margin:0 auto;padding:2.2rem 1.5rem 5rem}
+.intro{display:flex;align-items:center;gap:1rem;margin-bottom:1.6rem}
+.intro .badge{width:3.4rem;height:3.4rem}
+h1{font-size:1.75rem;font-weight:750;margin:0;letter-spacing:-.025em}
+.intro .sub{color:var(--muted);margin:.2rem 0 0;padding:0;border:0;background:none;font-size:1rem;font-weight:400;letter-spacing:0}
+ol.steps{display:flex;gap:.45rem;margin:0 0 1.3rem;padding:0;list-style:none;counter-reset:s;line-height:1.5}
+.steps li{flex:1;display:flex;align-items:center;gap:.5rem;font-size:.88rem;font-weight:600;color:var(--faint);padding:.55rem .7rem;border-radius:var(--r-sm);
+  background:var(--soft);border:1px solid var(--line);counter-increment:s;white-space:nowrap}
+.steps li::before{content:counter(s);width:1.5rem;height:1.5rem;border-radius:50%;display:grid;place-items:center;font-size:.78rem;background:var(--line);color:var(--muted);flex:none}
+.steps li.on{color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft)}
+.steps li.on::before{background:var(--accent);color:var(--accent-ink)}
+.steps li.done{color:var(--muted)} .steps li.done::before{content:"✓";background:var(--ok-soft);color:var(--ok)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:1.6rem 1.7rem;box-shadow:var(--shadow);backdrop-filter:blur(14px)}
+.panel h2{font-size:1.2rem;font-weight:750;margin:0 0 .3rem;letter-spacing:-.01em}
+.panel p.d{color:var(--muted);margin:0 0 1.1rem}
+input.code{font:700 1.7rem/1 var(--mono);letter-spacing:.35rem;text-transform:uppercase;text-align:center;padding:1rem;height:auto}
+.row{grid-template-columns:1fr 1fr}
+.row3{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.7rem}
+textarea{min-height:4.6rem;resize:vertical}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:1.4rem}
+.ok{color:var(--ok);font-weight:600}
+.kv{display:grid;grid-template-columns:10rem 1fr;gap:.45rem .9rem;margin:.7rem 0 0;padding:0}
+.kv div:nth-child(odd){color:var(--muted)}
+pre.log{margin:1rem 0 0;padding:.9rem 1rem;font:.86rem/1.75 var(--mono);white-space:pre-wrap;background:var(--code-bg);border-radius:var(--r-sm);min-height:8rem}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<header class="top"><div class="logo"><div class="mark" data-ic="waypoints"></div><div>labkit<span id="ver"></span></div></div></header>
+<div class="wrap">
+  <div class="intro"><div class="badge g-nx" data-ic="circle-check"></div>
+    <div><h1>첫 설정</h1>
+  <p class="sub">이 컨트롤러가 관리할 ESXi 와 노드 네트워크를 정합니다.</p></div></div>
+  <ol class="steps" id="steps">
+    <li>설정 코드</li><li>ESXi</li><li>배치</li><li>노드 네트워크</li><li>관리</li><li>적용</li>
+  </ol>
+
+  <section class="panel" data-step="0">
+    <h2>설정 코드</h2>
+    <p class="d">ESXi 에서 이 VM 의 콘솔을 열면 8자리 코드가 보입니다. 코드를 아는 사람만 설정할 수 있습니다.</p>
+    <input class="code" id="code" maxlength="9" placeholder="XXXX-XXXX" autocomplete="off">
+    <div class="kv" id="appinfo"></div>
+  </section>
+
+  <section class="panel hide" data-step="1">
+    <h2>ESXi 연결</h2>
+    <p class="d">노드를 만들 ESXi 호스트입니다. 암호는 이 컨트롤러 안 root 전용 파일에만 저장됩니다.</p>
+    <label>주소</label><input id="host" placeholder="예: 192.0.2.10">
+    <div class="row">
+      <div><label>계정</label><input id="user" value="root"></div>
+      <div><label>암호</label><input id="password" type="password"></div>
+    </div>
+    <div class="hint" id="about"></div>
+  </section>
+
+  <section class="panel hide" data-step="2">
+    <h2>배치</h2>
+    <p class="d">노드 디스크를 둘 데이터스토어와, 노드 NIC 을 붙일 포트 그룹입니다.</p>
+    <label>데이터스토어</label><select id="datastore"></select>
+    <label>포트 그룹</label><select id="portgroup"></select>
+    <label>데이터스토어 안 폴더</label><input id="folder" value="labkit">
+    <div class="hint">포트 그룹은 이 컨트롤러가 붙은 곳을 기본으로 골라 둡니다. 다른 곳을 고르면 컨트롤러가 노드에 닿는지 확인하세요.</div>
+    <div class="hint">노드 이미지는 <span class="mono">&lt;폴더&gt;/images/</span> 에 들어갑니다. 링크드 클론의 부모라 지우면 안 됩니다.</div>
+  </section>
+
+  <section class="panel hide" data-step="3">
+    <h2>노드 네트워크</h2>
+    <p class="d">새 노드는 이 풀에서 IP 를 받습니다. 배정하기 전에 ARP 로 한 번 더 확인하므로 쓰는 주소와 겹치지 않습니다.</p>
+    <div class="row3">
+      <div><label>대역 (CIDR)</label><input id="cidr" placeholder="192.0.2.0/24"></div>
+      <div><label>게이트웨이</label><input id="gateway" placeholder="없으면 비움"></div>
+      <div><label>DNS</label><input id="dns" placeholder="1.1.1.1"></div>
+    </div>
+    <label>IP 풀</label><input id="pool" placeholder="192.0.2.121-192.0.2.139">
+    <div class="hint">범위(a-b)나 쉼표로 여러 개. 이 컨트롤러 주소는 넣지 마세요.</div>
+    <label>추가 경로 (선택, 한 줄에 하나)</label>
+    <textarea id="routes" placeholder="10.0.0.0/8 via 192.0.2.254"></textarea>
+  </section>
+
+  <section class="panel hide" data-step="4">
+    <h2>관리</h2>
+    <p class="d">포털 로그인 암호와, 노드에 같이 넣을 관리자 SSH 공개 키입니다.</p>
+    <div class="row">
+      <div><label>포털 암호 (8자 이상)</label><input id="web_password" type="password"></div>
+      <div><label>한 번 더</label><input id="web_password2" type="password"></div>
+    </div>
+    <label>앱 공통 관리자 암호 (선택)</label><input id="app_password" type="password" placeholder="비우면 앱마다 무작위로 만들어 작업 로그에 한 번 보여 줌">
+    <label>관리자 SSH 공개 키 (선택, 한 줄에 하나)</label>
+    <textarea id="ssh_keys" placeholder="ssh-ed25519 AAAA… admin@laptop"></textarea>
+    <div class="hint">컨트롤러 자신의 키는 자동으로 들어갑니다.</div>
+  </section>
+
+  <section class="panel hide" data-step="5">
+    <h2>적용</h2>
+    <p class="d">노드 이미지를 ESXi 로 가져오고 설정을 저장합니다. 끝나면 포털 로그인 화면으로 바뀝니다.</p>
+    <div class="kv" id="summary"></div>
+    <pre class="log" id="log">준비</pre>
+  </section>
+
+  <div class="bar">
+    <button class="btn" id="back">이전</button>
+    <span class="err" id="err"></span>
+    <button class="btn primary" id="next">다음</button>
+  </div>
+</div>
+<script>
+document.querySelectorAll("[data-ic]").forEach(e => e.innerHTML = ic(e.dataset.ic));
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const v = id => $("#" + id).value.trim();
+let step = 0, probed = null;
+
+async function post(path, body) {
+  const r = await fetch(path, {method: "POST", headers: {"Content-Type": "application/json"},
+                               body: JSON.stringify({code: v("code"), ...body})});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || r.statusText);
+  return d;
+}
+function form() {
+  const f = {};
+  for (const id of ["host","user","password","datastore","portgroup","folder","cidr","gateway","dns","pool","routes","web_password","app_password","ssh_keys"])
+    f[id] = ["password", "web_password", "app_password"].includes(id) ? $("#" + id).value : v(id);
+  return f;
+}
+function show(n) {
+  step = n;
+  document.querySelectorAll("section").forEach(s => s.classList.toggle("hide", +s.dataset.step !== n));
+  document.querySelectorAll("#steps li").forEach((li, i) => { li.className = i === n ? "on" : i < n ? "done" : ""; });
+  $("#back").style.visibility = n === 0 || n === 5 ? "hidden" : "visible";
+  $("#next").textContent = n === 4 ? "적용" : "다음";
+  $("#next").classList.toggle("hide", n === 5);
+  $("#err").textContent = "";
+}
+const checks = {
+  async 0() { await post("/api/setup/code", {}); },
+  async 1() {
+    $("#about").textContent = "연결 확인 중…";
+    probed = await post("/api/setup/probe", form());
+    $("#about").innerHTML = `<span class="ok">연결됨</span> · ${esc(probed.about)}`;
+    $("#datastore").innerHTML = probed.datastores.map(d =>
+      `<option value="${esc(d.name)}">${esc(d.name)} — 여유 ${d.free_gib} / ${d.cap_gib} GiB</option>`).join("");
+    $("#portgroup").innerHTML = probed.networks.map(n =>
+      `<option value="${esc(n)}"${n === probed.mine ? " selected" : ""}>${esc(n)}${n === probed.mine ? " (이 컨트롤러가 붙은 곳)" : ""}</option>`).join("");
+  },
+  async 2() { if (!v("datastore") || !v("portgroup")) throw new Error("데이터스토어와 포트 그룹을 고르세요"); },
+  async 3() { if (!v("cidr") || !v("pool")) throw new Error("대역과 IP 풀을 넣으세요"); },
+  async 4() {
+    if ($("#web_password").value.length < 8) throw new Error("포털 암호는 8자 이상");
+    if ($("#web_password").value !== $("#web_password2").value) throw new Error("포털 암호가 서로 다름");
+    const f = form();
+    $("#summary").innerHTML = [["ESXi", `${f.user}@${f.host}`], ["데이터스토어", `${f.datastore} / ${f.folder}`],
+      ["포트 그룹", f.portgroup], ["노드 풀", `${f.pool} (${f.cidr})`]]
+      .map(([k, x]) => `<div>${k}</div><div class="mono">${esc(x)}</div>`).join("");
+    await post("/api/setup/apply", f);
+    poll();
+  },
+};
+async function poll() {
+  const s = await fetch("/api/setup/state").then(r => r.json()).catch(() => null);
+  if (!s || !s.setup) {               // 서비스가 포털 모드로 다시 떴다
+    const r = await fetch("/api/session").then(r => r.json()).catch(() => null);
+    if (r && !r.setup) { location.href = "/"; return; }
+    return setTimeout(poll, 1500);
+  }
+  const j = s.job;
+  if (j) {
+    $("#log").textContent = j.log.join("\n") || "시작";
+    if (j.state === "failed") { $("#err").textContent = j.result?.error || "실패"; $("#back").style.visibility = "visible"; return; }
+  }
+  setTimeout(poll, 1500);
+}
+$("#next").onclick = async () => {
+  $("#next").disabled = true; $("#err").textContent = "";
+  if (typeof checks[step] !== "function") { $("#next").disabled = false; return; }     // 적용 단계에는 다음이 없음 (Enter 로 눌림)
+  try { await checks[step](); show(step + 1); }
+  catch (e) { $("#err").textContent = e.message; if (step === 1) $("#about").textContent = ""; }
+  finally { $("#next").disabled = false; }
+};
+$("#back").onclick = () => show(step === 5 ? 4 : step - 1);
+$("#code").addEventListener("input", e => {
+  let x = e.target.value.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8);
+  e.target.value = x.length > 4 ? x.slice(0, 4) + "-" + x.slice(4) : x;
+});
+document.addEventListener("keydown", e => { if (e.key === "Enter" && e.target.tagName !== "TEXTAREA") $("#next").click(); });
+(async () => {
+  const s = await fetch("/api/setup/state").then(r => r.json());
+  $("#ver").textContent = "Controller " + s.version + " · 첫 설정";
+  const g = s.suggest || {};
+  if (g.cidr) $("#cidr").value = g.cidr;
+  if (g.gateway) $("#gateway").value = g.gateway;
+  if (g.pool) $("#pool").value = g.pool;
+  $("#appinfo").innerHTML = [["이 컨트롤러", g.ip || "주소 없음 — 콘솔에서 네트워크 설정"],
+    ["들어 있는 노드 이미지", Object.entries(s.images).map(([n, gb]) => `${n} (${gb} GiB)`).join(", ") || "없음"]]
+    .map(([k, x]) => `<div>${k}</div><div class="mono">${esc(x)}</div>`).join("");
+  // 지난 적용이 실패했으면 처음부터 다시 (암호 · ESXi 확인 결과는 페이지에 남지 않음). 도는 중이면 적용 화면으로
+  if (s.job && s.job.state !== "failed") { show(5); poll(); }
+  else { show(0); if (s.job) $("#err").textContent = "지난 적용이 실패했습니다: " + (s.job.result?.error || "알 수 없음") + " — 고친 뒤 다시 넣고 적용하세요"; }
+  $("#code").focus();
+})();
+</script>
+</body>
+</html>

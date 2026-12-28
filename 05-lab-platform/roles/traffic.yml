@@ -1,0 +1,32 @@
+name: traffic
+summary: 시험 트래픽
+detail: iperf3 서버 5201 과 HTTP 8080 을 띄운 시험용 호스트입니다. 경로 · QoS · 방화벽 시험에 씁니다.
+suggest: [uptime-kuma]
+size: {cpu: 2, mem: 2048, disk: 25}
+files:
+  - path: /etc/systemd/system/labkit-iperf3.service
+    content: |
+      [Unit]
+      Description=labkit iperf3 server
+      After=network-online.target
+      [Service]
+      ExecStart=/usr/bin/iperf3 -s -p 5201
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+  - path: /etc/systemd/system/labkit-http.service
+    content: |
+      [Unit]
+      Description=labkit test http (8080)
+      After=network-online.target
+      [Service]
+      WorkingDirectory=/srv/labkit-http
+      ExecStart=/usr/bin/python3 -m http.server 8080
+      Restart=always
+      [Install]
+      WantedBy=multi-user.target
+run:
+  - mkdir -p /srv/labkit-http && hostname > /srv/labkit-http/index.html
+  - systemctl daemon-reload
+  - systemctl enable --now labkit-iperf3 labkit-http
+check: "ss -ltn | grep -q ':5201 ' && ss -ltn | grep -q ':8080 '"

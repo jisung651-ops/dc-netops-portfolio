@@ -1,0 +1,48 @@
+{#- NX-OS 테넌트 회수 (리프 · BGW). gone.tenants = 통째로 빠진 테넌트, gone.vlans = 남은 테넌트에서 빠진 VLAN.
+    순서: NVE 멤버 → EVPN → BGP VRF → SVI → VRF → VLAN. 장비에 없는 대상은 비교 단계에서 걸러진다 #}
+{% if d.vtep_role %}
+interface nve1
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+  no member vni {{ v.vni }}
+{% endfor %}
+  no member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+{% for t, v in gone.vlans %}
+  no member vni {{ v.vni }}
+{% endfor %}
+evpn
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+  no vni {{ v.vni }} l2
+{% endfor %}
+{% endfor %}
+{% for t, v in gone.vlans %}
+  no vni {{ v.vni }} l2
+{% endfor %}
+router bgp {{ d.asn }}
+{% for t in gone.tenants %}
+  no vrf {{ t.name }}
+{% endfor %}
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+no interface Vlan{{ v.id }}
+{% endfor %}
+no interface Vlan{{ t.l3vlan }}
+{% endfor %}
+{% for t, v in gone.vlans %}
+no interface Vlan{{ v.id }}
+{% endfor %}
+{% for t in gone.tenants %}
+no vrf context {{ t.name }}
+{% endfor %}
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+no vlan {{ v.id }}
+{% endfor %}
+no vlan {{ t.l3vlan }}
+{% endfor %}
+{% for t, v in gone.vlans %}
+no vlan {{ v.id }}
+{% endfor %}
+{% endif %}

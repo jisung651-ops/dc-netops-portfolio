@@ -1,0 +1,10 @@
+# 장비 목록은 router.db (이름:모델:주소), 계정은 노드에서 직접 채운다 (여기 두지 않음)
+interval: 3600
+rest: 0.0.0.0:8888
+input: {default: ssh, ssh: {secure: false}}
+output: {default: file, file: {directory: /home/oxidized/.config/oxidized/configs}}
+source:
+  default: csv
+  csv: {file: /home/oxidized/.config/oxidized/router.db, delimiter: !ruby/regexp /:/, map: {name: 0, model: 1, ip: 2}}
+username: change-me
+password: change-me

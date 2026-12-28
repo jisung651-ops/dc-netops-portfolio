@@ -1,0 +1,33 @@
+# labkit 설정 예시 — labkit.yml 로 복사해서 고친다. 암호는 여기 쓰지 않는다.
+esxi:
+  host: 10.99.34.103
+  user: root
+  password_env: LABKIT_ESXI_PASS      # export LABKIT_ESXI_PASS='...'
+  datastore: datastore1
+  portgroup: VM Network
+  folder: labkit                      # 데이터스토어 안 이미지 폴더
+
+images:
+  node-2404-v2: labkit/images/node-2404-v2.vmdk
+default_image: node-2404-v2
+
+network:
+  cidr: 10.99.34.0/24
+  pool: 10.99.34.121-10.99.34.139     # 노드용. 컨트롤러는 풀 밖 .120 (deploy --ip). 배정 전에 ESXi 주석 + ARP 로 다시 확인
+  gateway: null                       # 강의실 망은 기본 경로 없음 (관리 서버와 같게)
+  routes:
+    - {to: 10.99.99.254/32, via: 10.99.34.254}   # 실습망 바깥으로 가는 경로 (예시)
+    - {to: 192.168.0.0/24, via: 10.99.34.254}    # 강의장 PC 대역
+  dns: [1.1.1.1]
+
+access:
+  user: ubuntu
+  ssh_keys: [~/.ssh/id_rsa.pub]        # 파일 경로나 키 문자열
+  ssh_private_key: ~/.ssh/id_rsa
+  password_auth: false                 # SSH 암호 로그인 (기본 키만)
+  password_hash_env: LABKIT_NODE_PASSHASH   # 선택: 콘솔 로그인 암호 해시 (openssl passwd -6)
+
+timezone: Asia/Seoul
+# 앱 관리자 공통 암호(실습망용)는 app_password 키로 둔다. 없으면 앱마다 무작위로 만들어 작업 로그에 한 번 보여 줌
+ntp: []                                # 비우면 노드 시계는 ESXi 호스트를 따라감. 예: [192.0.2.123]
+registry: null                         # C 단계: 앱 이미지 저장소 (예: 10.99.34.120:5000)

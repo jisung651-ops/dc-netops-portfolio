@@ -1,0 +1,52 @@
+# labkit 패브릭을 Ansible 로: 테넌트 원하는 상태 → 준수 점검 → 결과 보기
+#   export LABKIT_URL=https://<컨트롤러>  LABKIT_TOKEN=lk_…   (포털 설정 → API 토큰)
+#   ansible-playbook ansible/tenant.yml -e fabric=pol
+- name: labkit 테넌트
+  hosts: localhost
+  gather_facts: false
+  vars:
+    url: "{{ lookup('env', 'LABKIT_URL') }}"
+    token: "{{ lookup('env', 'LABKIT_TOKEN') }}"
+    fabric: pol
+    auth: {Authorization: "Bearer {{ token }}"}
+  tasks:
+    - name: GREEN 테넌트가 있게 (이미 같으면 바꾸지 않음)
+      labkit_tenant:
+        url: "{{ url }}"
+        token: "{{ token }}"
+        fabric: "{{ fabric }}"
+        name: GREEN
+        l3vni: 50003
+        l3vlan: 3903
+        vlans:
+          - {id: 50, vni: 10050, gateway: 192.168.50.1/24}
+      register: green
+
+    - name: 결과
+      ansible.builtin.debug:
+        msg: "{{ green.msg }} · 요청 {{ green.request | default('-') }} · 준수 {{ green.compliant | default('-') }}"
+
+    - name: 준수 점검 (작업 시작)
+      ansible.builtin.uri:
+        url: "{{ url }}/api/fabric/{{ fabric }}/check"
+        method: POST
+        headers: "{{ auth }}"
+        body: {}
+        body_format: json
+        status_code: 202
+        validate_certs: false
+      register: job
+
+    - name: 작업이 끝날 때까지
+      ansible.builtin.uri:
+        url: "{{ url }}/api/jobs/{{ job.json.id }}"
+        headers: "{{ auth }}"
+        validate_certs: false
+      register: j
+      until: j.json.state != 'running'
+      retries: 60
+      delay: 5
+
+    - name: 장비별 준수
+      ansible.builtin.debug:
+        msg: "{{ j.json.result.summary }}"

@@ -1,0 +1,10 @@
+{#- EOS 관리 기본 설정 (Day-1, API 로): 컨트롤러로 syslog, gNMI (MGMT VRF 6030, 실습용이라 평문) #}
+{% if fab.mgmt and fab.mgmt.collector %}
+logging vrf MGMT host {{ fab.mgmt.collector }}
+logging format timestamp high-resolution
+{% endif %}
+{% if fab.mgmt %}
+management api gnmi
+   transport grpc default
+      vrf MGMT
+{% endif %}

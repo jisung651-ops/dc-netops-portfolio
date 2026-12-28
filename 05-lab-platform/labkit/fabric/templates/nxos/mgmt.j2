@@ -1,0 +1,9 @@
+{#- NX-OS 관리 기본 설정 (Day-1, API 로): 컨트롤러로 syslog, gNMI (management VRF 50051, OpenConfig 모델) #}
+{% if fab.mgmt and fab.mgmt.collector %}
+logging server {{ fab.mgmt.collector }} 6 use-vrf management
+logging timestamp milliseconds
+{% endif %}
+{% if fab.mgmt %}
+feature grpc
+feature openconfig
+{% endif %}

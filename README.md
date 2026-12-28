@@ -1,7 +1,7 @@
 # 데이터센터 두 곳의 운영 자동화 (관리망, 관제, 자동화, AI 진단)
 
 네트워크 실무 과정 파이널 프로젝트에서 데이터센터 두 곳(Site A, Site B)을 잇는 VXLAN EVPN 패브릭을 5명이 함께 만들었고, 저는 그중 관리망과 관제, 자동화를 맡았습니다.
-발표가 끝난 뒤에는 같은 환경 위에서 AI 진단, 작은 모델로 장애 감지, ACI식 정책 모델을 혼자 더 만들어 봤습니다. 이 저장소는 그 기록입니다.
+발표가 끝난 뒤에는 같은 환경 위에서 AI 진단, 작은 모델로 장애 감지, ACI식 정책 모델, 그리고 이 실습 환경 전체를 OVA 하나로 다시 세우는 랩 플랫폼을 혼자 더 만들어 봤습니다. 이 저장소는 그 기록입니다.
 
 <p align="center">
   <a href="#시연-영상"><img src="docs/media/hero-overview.gif" width="880" alt="한눈에 보기: MFO 콘솔에서 배포와 드리프트 복구, Zabbix에서 링크 단절 감지, AI 진단에서 원인 특정과 승인 뒤 적용·검증"></a>
@@ -14,13 +14,13 @@
 
 | 항목 | 내용 |
 |---|---|
-| 기간 | 2026-11-27 ~ 12-25 (팀 발표는 12/10, 그 뒤는 개인 작업) |
+| 기간 | 2026-11-27 ~ 12-28 (팀 발표는 12/10, 그 뒤는 개인 작업) |
 | 환경 | 강의실 ESXi 위의 PNETLab 가상 장비 약 37대(Nexus 9000v, Arista vEOS, IOL 라우터)와 Ubuntu 관리 서버 3대 |
 | 내 역할 | 관리망, 관제, 자동화. 패브릭(Site A, Site B, DCI, 외부망)은 다른 팀원들이 만들었습니다 |
-| 사용한 것 | Python, Ansible(httpapi), Jinja2, Zabbix 7.0, git, Claude Code(헤드리스)와 MCP, scikit-learn, gNMI, Batfish, FRR, Cilium, eBPF(XDP), Cisco APIC(DevNet 시뮬레이터) |
+| 사용한 것 | Python, Ansible(httpapi), Jinja2, Zabbix 7.0, git, Claude Code(헤드리스)와 MCP, scikit-learn, gNMI, Batfish, FRR, Cilium, eBPF(XDP), Cisco APIC(DevNet 시뮬레이터), VMware ESXi(govc), cloud-init, Prometheus, Grafana |
 
 <p align="center">
-  <a href="#프로젝트-네-가지">프로젝트</a> ·
+  <a href="#프로젝트-다섯-가지">프로젝트</a> ·
   <a href="#시연-영상">시연 영상</a> ·
   <a href="#구성">구성</a> ·
   <a href="#설계에서-고민한-점">설계에서 고민한 점</a> ·
@@ -30,7 +30,7 @@
 
 ---
 
-## 프로젝트 네 가지
+## 프로젝트 다섯 가지
 
 ### 1. [관리망, 관제, 자동화](01-dc-mgmt-automation/) (팀 프로젝트에서 제 담당)
 
@@ -52,11 +52,17 @@ Zabbix 수치와 장비 로그로 Isolation Forest와 로그 분류 모델을 �
 Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 ACL, 호스트 방화벽, 쿠버네티스 정책, XDP, APIC 객체를 만들어 봤습니다.
 가상 Cisco, Arista는 ACL을 집행하지 않는다는 걸 직접 확인하고 나서, 리눅스 미니 패브릭과 SR Linux로 실제 차단을 보였습니다. 마지막엔 Cisco DevNet의 APIC 시뮬레이터에 같은 정책을 올려 APIC가 만든 리프 규칙이 제 계산과 맞는지 확인했고, GUI로 몰래 바꾼 설정을 웹소켓 알림으로 4초 안에 찾아 되돌렸습니다.
 
+
+### 5. [실습 랩 플랫폼 labkit](05-lab-platform/) (개인)
+
+앞의 프로젝트들을 하며 가장 오래 걸린 건 환경을 다시 세우는 일이었습니다. 그래서 OVA 하나를 ESXi에 배포하면 웹 포털에서 실습 VM을 찍어 내고, PNETLab에 EVPN 패브릭을 지어 테넌트 변경, 영향 분석, 준수 점검, 백업, 관제(Prometheus, Grafana)까지 하는 플랫폼을 만들었습니다.
+인터넷이 없는 망을 기준으로 해서 이미지가 모두 OVA 안에 들어 있고, 새로 배포한 버전으로 8시간 내구 시험과 패브릭 회귀를 돌려 확인했습니다.
+
 ---
 
 ## 시연 영상
 
-그림을 누르면 영상(mp4)이 열립니다. 오른쪽 아래 숫자가 영상 길이이고, 소리는 없습니다. 전체 20개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다.
+그림을 누르면 영상(mp4)이 열립니다. 오른쪽 아래 숫자가 영상 길이이고, 소리는 없습니다. 전체 29개는 [릴리스](https://github.com/jisung651-ops/dc-netops-portfolio/releases/tag/demo-v1)에 있습니다.
 
 | | | |
 |:-:|:-:|:-:|
@@ -66,11 +72,11 @@ Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 AC
 | **V4 ZTP 장비 증설**<br>설정이 없는 Arista 리프를 켜고 승인하면 관리, 관제, 패브릭에 들어옴 | **V5 링크 단절 감지**<br>스파인 링크를 끊으면 Zabbix 맵과 대시보드, 메일로 알림 | **L1 AI 진단 실시간 시연**<br>실제 장애를 AI가 진단하고, 사람이 승인하면 MFO가 적용, AI가 다시 확인 |
 | [![R3](docs/media/thumbs/ai-R3-dci-mtu-customer-report.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R3-dci-mtu-customer-report.mp4) | [![R6](docs/media/thumbs/ai-R6-mlag-mismatch-operator-correction.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ai-R6-mlag-mismatch-operator-correction.mp4) | [![M1](docs/media/thumbs/ml-M1-small-model-detect-auto-diagnosis.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ml-M1-small-model-detect-auto-diagnosis.mp4) |
 | **R3 고객 신고만으로 진단**<br>"큰 파일만 가끔 멈춘다"는 말에서 시작해 DCI 한쪽 MTU 1500을 찾아냄 | **R6 AI가 틀렸을 때**<br>운영자가 첫 추정을 반박하자 근거를 다시 보고 결론을 고침 | **M1 작은 모델 감지와 자동 진단**<br>모델이 이상을 잡으면 Zabbix 장애가 뜨고 캔버스가 원인을 설명 |
-| [![A1](docs/media/thumbs/aci-A1-apic-deploy-zoning-rules.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | [![A2](docs/media/thumbs/aci-A2-apic-drift-websocket.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A2-apic-drift-websocket.mp4) | |
-| **A1 진짜 APIC에 정책 배포**<br>정책 파일을 APIC 시뮬레이터에 올리고, 리프 규칙이 계산과 같은지 확인한 뒤 지움 | **A2 몰래 바꾼 설정 찾아 되돌리기**<br>다른 세션이 GUI 설정을 바꾸면 웹소켓 알림으로 3.6초 만에 찾아 정책대로 되돌림 | |
+| [![A1](docs/media/thumbs/aci-A1-apic-deploy-zoning-rules.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | [![A2](docs/media/thumbs/aci-A2-apic-drift-websocket.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A2-apic-drift-websocket.mp4) | [![K0](docs/media/thumbs/kit-K0-full-walkthrough.jpg)](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K0-full-walkthrough.mp4) |
+| **A1 진짜 APIC에 정책 배포**<br>정책 파일을 APIC 시뮬레이터에 올리고, 리프 규칙이 계산과 같은지 확인한 뒤 지움 | **A2 몰래 바꾼 설정 찾아 되돌리기**<br>다른 세션이 GUI 설정을 바꾸면 웹소켓 알림으로 3.6초 만에 찾아 정책대로 되돌림 | **K0 랩 플랫폼 전체 흐름**<br>OVA 첫 설정부터 노드, 테넌트 변경, 영향 분석, 캡처, 랩 초기화, 웹 터미널까지 |
 
 <details>
-<summary>영상 전체 목록 (20개)</summary>
+<summary>영상 전체 목록 (29개)</summary>
 
 | 묶음 | 영상 | 길이 | 내용 |
 |---|---|---|---|
@@ -94,6 +100,15 @@ Cisco ACI처럼 EPG와 계약으로 정책을 쓰고, 그 파일에서 리프 AC
 | 작은 모델 감지 | [M1 작은 모델 감지와 자동 진단](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/ml-M1-small-model-detect-auto-diagnosis.mp4) | 1:09 | 모델 경보가 Zabbix 장애로 뜨고 캔버스가 자동으로 진단 |
 | ACI식 정책 모델 | [A1 진짜 APIC에 정책 배포](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A1-apic-deploy-zoning-rules.mp4) | 3:41 | 객체 99개를 올리고 다시 읽어 비교, 리프에 배치한 뒤 계약 6개의 리프 규칙 확인, 마지막에 모두 지움 |
 | | [A2 몰래 바꾼 설정 찾아 되돌리기](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/aci-A2-apic-drift-websocket.mp4) | 1:40 | 필터에 포트 추가, 계약에서 필터 빼기, 포트 범위 넓히기를 웹소켓 알림으로 찾아 되돌림. 위는 APIC 화면, 아래는 도구 출력 |
+| 랩 플랫폼 | [K0 전체 운영 흐름](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K0-full-walkthrough.mp4) | 4:48 | 아래 여덟 개를 순서대로 이음 |
+|  | [K1 첫 설정 마법사](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K1-setup-wizard.mp4) | 0:42 | OVA 배포 뒤 설정 코드, ESXi 연결, 배치, 노드 IP 풀, 암호를 넣고 적용 |
+|  | [K2 노드 만들기](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K2-node-create.mp4) | 0:53 | 이름과 역할만 고르면 첫 부팅에 앱까지 켜진 VM이 나오고, 웹 터미널로 확인 |
+|  | [K3 테넌트 변경과 승인](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K3-tenant-change-approval.mp4) | 0:39 | VLAN을 하나 더하면 장비별 설정을 미리 보여 주고, 승인하면 적용과 점검 |
+|  | [K4 변경 전 영향 분석](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K4-impact-analysis.mp4) | 0:14 | 쓰고 있는 VLAN을 빼려 하면 끊기는 호스트를 찾아 높음으로 표시, 요청 반려 |
+|  | [K5 여러 장비 명령과 설정 검색](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K5-multi-device-cli-search.mp4) | 0:36 | 장비 두 대에 show 명령을 한 번에 보내고 저장된 설정에서 문자열 찾기 |
+|  | [K6 패킷 캡처](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K6-packet-capture.mp4) | 0:28 | 스파인 링크에서 30초를 잡아 프로토콜별 요약, pcap 받기 |
+|  | [K7 랩 초기화](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K7-lab-reset.mp4) | 0:52 | 손으로 바꾼 장비 설정을 기준점과 다른 줄만 되돌려 원래대로 |
+|  | [K8 웹 터미널](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/kit-K8-web-terminal.mp4) | 0:24 | 대시보드에서 장비 SSH를 바로 열고, 세션은 감사 기록에 남음 |
 
 R1~R9는 저장해 둔 진단 기록을 캔버스의 재생 기능으로 다시 그린 화면이고, L1은 실제로 장애를 내고 찍은 녹화입니다.
 
@@ -172,6 +187,7 @@ Site B의 리프는 Arista, 나머지는 Nexus입니다. B-LF-3은 나중에 ZTP
 02-ai-diagnosis-canvas/  AI 진단 캔버스. 문서와 코드(6_코드: canvas, netmcp, agent, eval), 진단 기록
 03-ml-anomaly-detect/    작은 모델 감지. 학습과 채점 코드, 결과 표와 그림
 04-aci-policy-model/     ACI식 정책 모델. 정책과 생성기, 시험 코드, 미니 패브릭, SR Linux, APIC 도구, 측정 결과(out)
+05-lab-platform/         실습 랩 플랫폼 labkit. 엔진과 포털, 이미지 빌더, 그림 사용 가이드, 운영 기록
 docs/media/              이 README의 그림과 영상 썸네일
 ```
 

@@ -1,0 +1,96 @@
+{#- NX-OS 테넌트 (리프 · BGW): L2 VNI + 대칭 IRB(L3 VNI) + 애니캐스트 게이트웨이 + 호스트 포트.
+    RT 는 자동값 대신 rt_asn:VNI 로 고정 — 리프마다 AS 가 달라도, EOS 리프와 섞여도, 사이트가 달라도 맞는다.
+    BGW(데모)는 게이트웨이 · 호스트 없이 VNI · VRF 만, L2 VNI 는 사이트 사이로 multisite ingress-replication #}
+{% if d.vtep_role %}
+{% if d.role == 'leaf' %}
+fabric forwarding anycast-gateway-mac {{ fab.anycast_mac | mac_nxos }}
+route-map LK-ALL permit 10
+{% endif %}
+{% for t in fab.tenants %}
+vlan {{ t.l3vlan }}
+  name {{ t.name }}-L3VNI
+  vn-segment {{ t.l3vni }}
+{% for v in t.vlans %}
+vlan {{ v.id }}
+  name {{ v.name }}
+  vn-segment {{ v.vni }}
+{% endfor %}
+vrf context {{ t.name }}
+  vni {{ t.l3vni }}
+  rd auto
+  address-family ipv4 unicast
+    route-target both {{ rt }}:{{ t.l3vni }}
+    route-target both {{ rt }}:{{ t.l3vni }} evpn
+interface Vlan{{ t.l3vlan }}
+  description {{ t.name }}-L3VNI
+  vrf member {{ t.name }}
+  ip forward
+  no shutdown
+{% for v in t.vlans if d.role == 'leaf' %}
+interface Vlan{{ v.id }}
+  description {{ v.name }}-GW
+  vrf member {{ t.name }}
+  ip address {{ v.gateway }}
+  fabric forwarding mode anycast-gateway
+  no shutdown
+{% endfor %}
+{% endfor %}
+interface nve1
+{% for t in fab.tenants %}
+{% for v in t.vlans %}
+  member vni {{ v.vni }}
+{% if d.role == 'bgw' %}
+    multisite ingress-replication
+{% else %}
+    suppress-arp
+{% endif %}
+    ingress-replication protocol bgp
+{% endfor %}
+  member vni {{ t.l3vni }} associate-vrf
+{% endfor %}
+evpn
+{% for t in fab.tenants %}
+{% for v in t.vlans %}
+  vni {{ v.vni }} l2
+    rd auto
+    route-target import {{ rt }}:{{ v.vni }}
+    route-target export {{ rt }}:{{ v.vni }}
+{% endfor %}
+{% endfor %}
+router bgp {{ d.asn }}
+{% for t in fab.tenants %}
+  vrf {{ t.name }}
+    address-family ipv4 unicast
+      advertise l2vpn evpn
+{% if d.role == 'leaf' %}
+      redistribute direct route-map LK-ALL
+{% endif %}
+{% endfor %}
+{% for p in d.host_ports %}
+interface {{ p.ifname }}
+  description {{ d.port(p.ifname).get('description') or ('host ' ~ p.peer) }}
+  switchport
+  switchport mode access
+  switchport access vlan {{ p.vlan }}
+  spanning-tree port type edge
+  {{ 'shutdown' if d.port(p.ifname).get('shutdown') else 'no shutdown' }}
+{% endfor %}
+{% endif %}
+{#- 포트 설정 (의도 interfaces:): 설정이 있는 빈 포트. 스파인도 #}
+{% for n, c in d.free_ports %}
+interface {{ n }}
+{% if c.get('description') %}
+  description {{ c.description }}
+{% endif %}
+{% if c.get('vlan') %}
+  switchport
+  switchport mode access
+  switchport access vlan {{ c.vlan }}
+  spanning-tree port type edge
+{% endif %}
+  {{ 'shutdown' if c.get('shutdown') else 'no shutdown' }}
+{% endfor %}
+{#- 장비별 자유 설정 (의도 freeform:) #}
+{% for l in d.freeform %}
+{{ l }}
+{% endfor %}

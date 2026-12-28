@@ -1,0 +1,32 @@
+{#- NX-OS 오버레이: 루프백 간 eBGP EVPN. 스파인은 경로 서버(모든 RT 유지 · 다음 홉 그대로), 리프는 NVE #}
+{% if d.role == 'spine' %}
+route-map LK-NH-UNCHANGED permit 10
+  set ip next-hop unchanged
+{% endif %}
+router bgp {{ d.asn }}
+  address-family l2vpn evpn
+{% if d.role == 'spine' %}
+    retain route-target all
+{% endif %}
+{% for p in d.evpn_peers %}
+  neighbor {{ p.ip }}
+    remote-as {{ p.asn }}
+    description {{ p.name }}-evpn
+    update-source loopback0
+    ebgp-multihop 3
+    address-family l2vpn evpn
+      send-community
+      send-community extended
+{% if d.role == 'spine' %}
+      route-map LK-NH-UNCHANGED out
+{% endif %}
+{% endfor %}
+{% if d.vtep_role %}
+interface nve1
+  no shutdown
+  host-reachability protocol bgp
+  source-interface loopback1
+{% if d.role == 'bgw' %}
+  multisite border-gateway interface loopback100
+{% endif %}
+{% endif %}

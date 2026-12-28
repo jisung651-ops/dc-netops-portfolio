@@ -1,0 +1,21 @@
+{#- EOS Day-0: 이름·관리자·라우팅 모델. 4.30 미만은 EVPN 에 multi-agent 가 필요하고 재부팅해야 먹는다 (드라이버가 판단) #}
+hostname {{ d.name }}
+no logging console
+username {{ fab.admin_user }} privilege 15 role network-admin secret {{ fab.admin_password }}
+service routing protocols model multi-agent
+ip routing
+{% if fab.mgmt %}
+{# 관리망: Management1 은 MGMT VRF (언더레이 경로와 섞이지 않게). 컨트롤러가 eAPI(HTTPS)로 붙는다 #}
+vrf instance MGMT
+interface Management1
+   vrf MGMT
+   ip address {{ d.mgmt_ip }}/{{ fab.mgmt.prefix }}
+{% for r in fab.mgmt.routes %}
+ip route vrf MGMT {{ r.to }} {{ r.via }}
+{% endfor %}
+management api http-commands
+   protocol https
+   no shutdown
+   vrf MGMT
+      no shutdown
+{% endif %}

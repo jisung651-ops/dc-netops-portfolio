@@ -1,0 +1,7 @@
+name: uptime-kuma
+summary: 가용성 감시
+detail: ping · TCP · HTTP 로 서비스와 포트를 감시하고 상태 페이지를 만듭니다.
+ports: [3001]
+url: "http://{ip}:3001"
+images: [louislam/uptime-kuma:1.23.16]
+needs: {cpu: 1, mem: 1024}

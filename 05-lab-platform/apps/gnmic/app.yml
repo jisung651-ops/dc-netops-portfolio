@@ -1,0 +1,7 @@
+name: gnmic
+summary: gNMI 수집
+detail: 장비 스트리밍 텔레메트리를 받아 Prometheus 형식으로 내보냅니다.
+ports: [9804]
+url: "http://{ip}:9804/metrics"
+images: [ghcr.io/openconfig/gnmic:0.40.0]
+needs: {cpu: 1, mem: 512}

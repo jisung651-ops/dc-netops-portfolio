@@ -1,0 +1,7 @@
+name: controller
+summary: 컨트롤러
+detail: labkit 포털 · 엔진 · 앱 이미지 저장소가 들어 있는 장비입니다. labkit controller deploy 명령으로 만듭니다.
+size: {cpu: 4, mem: 8192, disk: 100}
+run:
+  - systemctl enable --now docker
+check: "docker info >/dev/null 2>&1"

@@ -1,0 +1,7 @@
+name: netbox
+summary: IP · 장비 원장
+detail: IP · 장비 · 랙 · 케이블 원장이자 자동화의 기준 데이터입니다. 첫 실행은 DB 준비로 10분쯤 걸리고, 로그인은 admin / APP_PASSWORD 입니다.
+ports: [8000]
+url: "http://{ip}:8000"
+images: [netboxcommunity/netbox:v4.1.11, postgres:16-alpine, valkey/valkey:8.0-alpine]
+needs: {cpu: 2, mem: 4096}

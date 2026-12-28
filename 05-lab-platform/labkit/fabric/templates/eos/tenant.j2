@@ -1,0 +1,62 @@
+{#- EOS 테넌트 (리프만): L2 VNI + 대칭 IRB + 가상 게이트웨이 + 호스트 포트.
+    RT 는 rt_asn:VNI (NX-OS 리프와 같은 값). RD 는 IP:번호 형식이라 번호에 VLAN 을 쓴다 (VNI 는 65535 를 넘을 수 있음) #}
+{% if d.role == 'leaf' %}
+ip virtual-router mac-address {{ fab.anycast_mac | mac_eos }}
+{% for t in fab.tenants %}
+vrf instance {{ t.name }}
+ip routing vrf {{ t.name }}
+{% for v in t.vlans %}
+vlan {{ v.id }}
+   name {{ v.name }}
+interface Vlan{{ v.id }}
+   description {{ v.name }}-GW
+   vrf {{ t.name }}
+   ip address virtual {{ v.gateway }}
+{% endfor %}
+{% endfor %}
+interface Vxlan1
+{% for t in fab.tenants %}
+{% for v in t.vlans %}
+   vxlan vlan {{ v.id }} vni {{ v.vni }}
+{% endfor %}
+   vxlan vrf {{ t.name }} vni {{ t.l3vni }}
+{% endfor %}
+router bgp {{ d.asn }}
+{% for t in fab.tenants %}
+{% for v in t.vlans %}
+   vlan {{ v.id }}
+      rd {{ d.lo0 }}:{{ v.id }}
+      route-target both {{ rt }}:{{ v.vni }}
+      redistribute learned
+{% endfor %}
+   vrf {{ t.name }}
+      rd {{ d.lo0 }}:{{ t.l3vlan }}
+      route-target import evpn {{ rt }}:{{ t.l3vni }}
+      route-target export evpn {{ rt }}:{{ t.l3vni }}
+      redistribute connected
+{% endfor %}
+{% for p in d.host_ports %}
+interface {{ p.ifname }}
+   description {{ d.port(p.ifname).get('description') or ('host ' ~ p.peer) }}
+   switchport access vlan {{ p.vlan }}
+   spanning-tree portfast
+   {{ 'shutdown' if d.port(p.ifname).get('shutdown') else 'no shutdown' }}
+{% endfor %}
+{% endif %}
+{#- 포트 설정 (의도 interfaces:): 설정이 있는 빈 포트. 스파인도 #}
+{% for n, c in d.free_ports %}
+interface {{ n }}
+{% if c.get('description') %}
+   description {{ c.description }}
+{% endif %}
+{% if c.get('vlan') %}
+   switchport mode access
+   switchport access vlan {{ c.vlan }}
+   spanning-tree portfast
+{% endif %}
+   {{ 'shutdown' if c.get('shutdown') else 'no shutdown' }}
+{% endfor %}
+{#- 장비별 자유 설정 (의도 freeform:) #}
+{% for l in d.freeform %}
+{{ l }}
+{% endfor %}

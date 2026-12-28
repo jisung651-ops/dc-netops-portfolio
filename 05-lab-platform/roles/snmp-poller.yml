@@ -1,0 +1,6 @@
+name: snmp-poller
+summary: SNMP · 경로 점검
+detail: snmpwalk · mtr · tcpdump · traceroute 가 들어 있는 관제 실습용 점프 호스트입니다.
+suggest: [monitoring, gnmic]
+size: {cpu: 2, mem: 2048, disk: 25}
+check: "command -v snmpwalk >/dev/null && command -v mtr >/dev/null"

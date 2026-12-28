@@ -1,0 +1,50 @@
+{#- NX-OS 언더레이: 루프백 · P2P /31 · eBGP IPv4 (스파인 공통 AS, 리프마다 AS).
+    BGW(데모): loopback100 = Multi-Site VIP, 스파인 쪽 링크에 fabric-tracking #}
+{% if d.role == 'bgw' %}
+{# 사이트 번호 · 복귀 지연을 먼저: 없으면 fabric-tracking 이 거절됨 (NX-OSv 10.2.4 에서 확인).
+   dci-advertise-pip 는 넣지 않음 (lab5 에서 BUM 이 꼬여 뺐음) #}
+evpn multisite border-gateway {{ fab.bgw.site_id }}
+  delay-restore time 30
+{% endif %}
+interface loopback0
+  description router-id / evpn
+  ip address {{ d.lo0 }}/32
+{% if d.vtep %}
+interface loopback1
+  description vtep
+  ip address {{ d.vtep }}/32
+{% endif %}
+{% if d.vip %}
+interface loopback100
+  description multisite-vip
+  ip address {{ d.vip }}/32
+{% endif %}
+{% for p in d.links %}
+interface {{ p.ifname }}
+  description {{ d.port(p.ifname).get('description') or ('to ' ~ p.peer ~ ' ' ~ p.peer_if) }}
+  no switchport
+  mtu {{ fab.mtu }}
+  ip address {{ p.ip }}/31
+{% if d.role == 'bgw' %}
+  evpn multisite fabric-tracking
+{% endif %}
+  {{ 'shutdown' if d.port(p.ifname).get('shutdown') else 'no shutdown' }}
+{% endfor %}
+router bgp {{ d.asn }}
+  router-id {{ d.lo0 }}
+  bestpath as-path multipath-relax
+  address-family ipv4 unicast
+    network {{ d.lo0 }}/32
+{% if d.vtep %}
+    network {{ d.vtep }}/32
+{% endif %}
+{% if d.vip %}
+    network {{ d.vip }}/32
+{% endif %}
+    maximum-paths 8
+{% for p in d.links %}
+  neighbor {{ p.peer_ip }}
+    remote-as {{ p.peer_asn }}
+    description {{ p.peer }}
+    address-family ipv4 unicast
+{% endfor %}

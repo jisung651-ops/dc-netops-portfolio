@@ -1,0 +1,21 @@
+{#- EOS 오버레이: 루프백 간 eBGP EVPN. 스파인이면 다음 홉 그대로, 리프면 Vxlan1 #}
+router bgp {{ d.asn }}
+{% for p in d.evpn_peers %}
+   neighbor {{ p.ip }} remote-as {{ p.asn }}
+   neighbor {{ p.ip }} description {{ p.name }}-evpn
+   neighbor {{ p.ip }} update-source Loopback0
+   neighbor {{ p.ip }} ebgp-multihop 3
+   neighbor {{ p.ip }} send-community extended
+{% if d.role == 'spine' %}
+   neighbor {{ p.ip }} next-hop-unchanged
+{% endif %}
+{% endfor %}
+   address-family evpn
+{% for p in d.evpn_peers %}
+      neighbor {{ p.ip }} activate
+{% endfor %}
+{% if d.role == 'leaf' %}
+interface Vxlan1
+   vxlan source-interface Loopback1
+   vxlan udp-port 4789
+{% endif %}

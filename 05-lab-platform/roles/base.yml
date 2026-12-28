@@ -1,0 +1,5 @@
+name: base
+summary: 빈 노드
+detail: 이름 · IP · SSH 키 · 시간대만 넣은 깨끗한 Ubuntu 노드입니다.
+size: {cpu: 2, mem: 2048, disk: 25}
+check: "test -f /var/lib/labkit/ready"

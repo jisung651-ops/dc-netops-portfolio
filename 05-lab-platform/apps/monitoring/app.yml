@@ -1,0 +1,7 @@
+name: monitoring
+summary: 지표 · 대시보드
+detail: Prometheus 와 Grafana 로 노드 · 장비 지표를 모으고 대시보드로 봅니다.
+ports: [3000, 9090]
+url: "http://{ip}:3000"
+images: [prom/prometheus:v3.1.0, grafana/grafana:11.4.0]
+needs: {cpu: 2, mem: 2048}

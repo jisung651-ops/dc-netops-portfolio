@@ -1,0 +1,12 @@
+{#- NX-OS DCI 회수 (데모, BGW 만). gone = 빠진 상대 [{ip, lo0}], all = 사이트 연결을 통째로 뺌 #}
+{% if d.role == 'bgw' %}
+router bgp {{ d.asn }}
+{% for p in gone %}
+  no neighbor {{ p.ip }}
+  no neighbor {{ p.lo0 }}
+{% endfor %}
+{% if all %}
+no route-map LK-MS-LOCAL
+no ip prefix-list LK-MS-LOCAL
+{% endif %}
+{% endif %}

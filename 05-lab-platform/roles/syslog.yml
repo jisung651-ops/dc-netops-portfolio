@@ -1,0 +1,23 @@
+name: syslog
+summary: 로그 수집
+detail: rsyslog 가 514 UDP · TCP 로 장비 로그를 받아 장비별 · 날짜별 파일로 14일 보관합니다.
+suggest: [oxidized]
+size: {cpu: 2, mem: 2048, disk: 40}
+files:
+  - path: /etc/rsyslog.d/10-labkit-remote.conf
+    content: |
+      module(load="imudp")
+      input(type="imudp" port="514" ruleset="remote")
+      module(load="imtcp")
+      input(type="imtcp" port="514" ruleset="remote")
+      template(name="perhost" type="string" string="/var/log/remote/%FROMHOST-IP%/%$YEAR%-%$MONTH%-%$DAY%.log")
+      ruleset(name="remote") { action(type="omfile" dynaFile="perhost" dirCreateMode="0755" fileCreateMode="0644") stop }
+  - path: /etc/cron.daily/labkit-remote-logs
+    mode: "0755"
+    content: |
+      #!/bin/sh
+      find /var/log/remote -type f -name '*.log' -mtime +14 -delete
+run:
+  - mkdir -p /var/log/remote && chown syslog:adm /var/log/remote
+  - systemctl restart rsyslog
+check: "ss -lun | grep -q ':514 '"

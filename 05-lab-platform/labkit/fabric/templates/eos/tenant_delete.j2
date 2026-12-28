@@ -1,0 +1,36 @@
+{#- EOS 테넌트 회수 (리프만). gone.tenants = 통째로 빠진 테넌트, gone.vlans = 남은 테넌트에서 빠진 VLAN.
+    순서: VXLAN 매핑 → BGP → SVI → VLAN → VRF #}
+{% if d.role == 'leaf' %}
+interface Vxlan1
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+   no vxlan vlan {{ v.id }} vni {{ v.vni }}
+{% endfor %}
+   no vxlan vrf {{ t.name }} vni {{ t.l3vni }}
+{% endfor %}
+{% for t, v in gone.vlans %}
+   no vxlan vlan {{ v.id }} vni {{ v.vni }}
+{% endfor %}
+router bgp {{ d.asn }}
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+   no vlan {{ v.id }}
+{% endfor %}
+   no vrf {{ t.name }}
+{% endfor %}
+{% for t, v in gone.vlans %}
+   no vlan {{ v.id }}
+{% endfor %}
+{% for t in gone.tenants %}
+{% for v in t.vlans %}
+no interface Vlan{{ v.id }}
+no vlan {{ v.id }}
+{% endfor %}
+no ip routing vrf {{ t.name }}
+no vrf instance {{ t.name }}
+{% endfor %}
+{% for t, v in gone.vlans %}
+no interface Vlan{{ v.id }}
+no vlan {{ v.id }}
+{% endfor %}
+{% endif %}

@@ -1,0 +1,10 @@
+# 장비 목록은 targets.yml (30초마다 다시 읽음, 비어 있어도 됨). 계정은 노드에서 채운다.
+skip-verify: true
+loader:
+  type: file
+  path: /app/targets.yml
+  interval: 30s
+subscriptions:
+  ifcounters: {paths: ["/interfaces/interface/state/counters"], mode: stream, stream-mode: sample, sample-interval: 10s}
+outputs:
+  prom: {type: prometheus, listen: ":9804", path: /metrics}

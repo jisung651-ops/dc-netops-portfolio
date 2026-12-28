@@ -1,0 +1,36 @@
+{#- NX-OS Day-0: 이름·기능. 관리자 계정은 첫 부팅 질문에서 만든다. boot nxos 줄은 드라이버가 show version 으로 붙인다 #}
+hostname {{ d.name }}
+no logging console
+no ip domain-lookup
+username {{ fab.admin_user }} password {{ fab.admin_password }} role network-admin
+feature bgp
+feature nv overlay
+nv overlay evpn
+{% if d.vtep_role %}
+feature interface-vlan
+feature vn-segment-vlan-based
+feature fabric forwarding
+{% endif %}
+{% if d.role == 'leaf' %}
+{# suppress-arp 용 TCAM (재부팅해야 적용). NX-OSv 는 패브릭에서 온 ARP 응답을 호스트로 안 넘겨서
+    리프가 EVPN 으로 직접 답해야 같은 VLAN 이 리프를 넘는다 (12/26 시스코 단일에서 확인) #}
+hardware access-list tcam region racl 512
+hardware access-list tcam region arp-ether 256 double-wide
+{% endif %}
+line console
+  exec-timeout 0
+line vty
+  exec-timeout 0
+{% if fab.mgmt %}
+{# 관리망: mgmt0 는 management VRF. 컨트롤러가 NX-API(HTTPS)로 붙는다 #}
+interface mgmt0
+  vrf member management
+  ip address {{ d.mgmt_ip }}/{{ fab.mgmt.prefix }}
+  no shutdown
+vrf context management
+{% for r in fab.mgmt.routes %}
+  ip route {{ r.to }} {{ r.via }}
+{% endfor %}
+feature nxapi
+nxapi use-vrf management
+{% endif %}

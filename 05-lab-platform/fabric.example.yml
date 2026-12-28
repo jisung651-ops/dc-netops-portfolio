@@ -1,0 +1,43 @@
+# labkit 패브릭 의도 파일. 이것 하나로 PNETLab 에 스파인·리프 EVPN/VXLAN 패브릭을 짓는다.
+#   labkit fabric images -f fabric.yml     PNET 에 있는 이미지와 호환 표
+#   labkit fabric plan   -f fabric.yml     주소·링크·설정 미리보기 (PNET 에 안 붙음)
+#   labkit fabric up     -f fabric.yml     랩 → Day-0 → 언더레이 → 오버레이 → 테넌트 → 호스트 ping
+#   labkit fabric down   -f fabric.yml     랩 지우기
+name: demo                       # PNET 랩 이름은 labkit-demo.unl
+
+pnet:
+  url: https://192.0.2.50        # PNETLab 웹 주소
+  user: labkit                   # 컨트롤러 전용 계정을 권장 (계정마다 열린 랩 세션이 하나)
+  password_env: LABKIT_PNET_PASS
+
+# 스파인 NX-OS + 리프 EOS (혼합). 리프 image 를 nxosv9k-… 로 바꾸면 시스코 단일 구성
+spine: {count: 2, image: nxosv9k-10.3.8-lite}
+leaf:  {count: 2, image: veos-4.29.2F}
+hosts_per_leaf: 2                # 리프마다 VPCS 호스트 (PNET 내장, 이미지 필요 없음)
+# BGW (데모, EVPN Multi-Site): 스파인에 리프처럼 붙고 DCI 포트는 PNET 클라우드로. NX-OS 만.
+# site_id 가 2 이상이면 underlay 를 비워 둘 때 사이트끼리 안 겹치는 AS · 루프백 · 호스트 주소로 정해진다.
+# bgw: {count: 1, image: nxosv9k-10.3.8-lite, site_id: 1, dci_network: pnet9}
+
+admin:
+  user: admin
+  password_env: LABKIT_FABRIC_PASS   # NX-OSv 첫 부팅 규칙상 8자 이상
+
+underlay:
+  spine_asn: 65000               # 스파인 공통
+  leaf_asn: 65001                # 리프마다 +1
+  loopback0: 10.0.0.0/24         # 라우터 ID · EVPN 세션
+  vtep: 10.0.1.0/24              # 리프 loopback1
+  p2p: 10.0.2.0/24               # 링크 /31
+  mtu: 9214
+
+overlay:
+  anycast_mac: 0000.2222.3333    # 모든 리프 게이트웨이 MAC (제조사가 섞여도 같게)
+  rt_asn: 65000                  # RT = rt_asn:VNI (자동 RT 는 AS 가 다른 리프끼리 안 맞음)
+
+tenants:
+  - name: BLUE
+    l3vni: 50001
+    l3vlan: 3901                 # NX-OS 리프의 L3 VNI 용 VLAN (EOS 는 안 씀)
+    vlans:
+      - {id: 10, vni: 10010, gateway: 192.168.10.1/24}
+      - {id: 20, vni: 10020, gateway: 192.168.20.1/24}

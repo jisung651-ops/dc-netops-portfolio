@@ -1,0 +1,7 @@
+services:
+  gnmic:
+    image: ${REG:-ghcr.io}/openconfig/gnmic:0.40.0
+    restart: unless-stopped
+    ports: ["9804:9804"]
+    command: --config /app/gnmic.yml subscribe
+    volumes: ["./gnmic.yml:/app/gnmic.yml:ro", "./targets.yml:/app/targets.yml:ro"]

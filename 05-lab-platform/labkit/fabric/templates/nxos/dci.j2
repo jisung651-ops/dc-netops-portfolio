@@ -1,0 +1,34 @@
+{#- NX-OS DCI (데모, BGW 만): 다른 사이트 BGW 와 eBGP. IPv4 는 DCI 링크 주소로 자기 루프백만 내보내고,
+    EVPN 은 루프백끼리 fabric-external. RT 는 사이트 공통 rt_asn:VNI 라 바꿔 쓰기(rewrite-evpn-rt-asn)는 필요 없음 #}
+{% if d.role == 'bgw' and fab.multisite %}
+interface {{ d.dci.ifname }}
+  description dci multi-site
+  no switchport
+  mtu {{ fab.multisite.mtu }}
+  ip address {{ d.dci.ip }}/{{ fab.multisite.prefix }}
+  evpn multisite dci-tracking
+  no shutdown
+ip prefix-list LK-MS-LOCAL seq 10 permit {{ d.lo0 }}/32
+ip prefix-list LK-MS-LOCAL seq 20 permit {{ d.vtep }}/32
+ip prefix-list LK-MS-LOCAL seq 30 permit {{ d.vip }}/32
+route-map LK-MS-LOCAL permit 10
+  match ip address prefix-list LK-MS-LOCAL
+router bgp {{ d.asn }}
+{% for p in d.dci_peers %}
+  neighbor {{ p.ip }}
+    remote-as {{ p.asn }}
+    description dci-{{ p.name }}
+    update-source {{ d.dci.ifname }}
+    address-family ipv4 unicast
+      route-map LK-MS-LOCAL out
+  neighbor {{ p.lo0 }}
+    remote-as {{ p.asn }}
+    description dci-{{ p.name }}-evpn
+    update-source loopback0
+    ebgp-multihop 5
+    peer-type fabric-external
+    address-family l2vpn evpn
+      send-community
+      send-community extended
+{% endfor %}
+{% endif %}

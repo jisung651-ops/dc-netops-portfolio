@@ -1,0 +1,27 @@
+services:
+  netbox:
+    image: ${REG:-docker.io}/netboxcommunity/netbox:v4.1.11
+    restart: unless-stopped
+    depends_on: [postgres, redis]
+    ports: ["8000:8080"]
+    environment:
+      DB_HOST: postgres
+      DB_NAME: netbox
+      DB_USER: netbox
+      DB_PASSWORD: ${APP_PASSWORD:-change-me}
+      REDIS_HOST: redis
+      REDIS_CACHE_HOST: redis
+      SECRET_KEY: ${APP_SECRET:-change-me-to-a-long-random-string-of-50-characters-xx}
+      SUPERUSER_NAME: admin
+      SUPERUSER_PASSWORD: ${APP_PASSWORD:-change-me}
+      SKIP_SUPERUSER: "false"
+    volumes: ["media:/opt/netbox/netbox/media"]
+  postgres:
+    image: ${REG:-docker.io}/postgres:16-alpine
+    restart: unless-stopped
+    environment: {POSTGRES_DB: netbox, POSTGRES_USER: netbox, POSTGRES_PASSWORD: "${APP_PASSWORD:-change-me}"}
+    volumes: ["pg:/var/lib/postgresql/data"]
+  redis:
+    image: ${REG:-docker.io}/valkey/valkey:8.0-alpine
+    restart: unless-stopped
+volumes: {media: {}, pg: {}}
