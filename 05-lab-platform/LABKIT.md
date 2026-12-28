@@ -148,6 +148,8 @@ qemu 가 만든 streamOptimized 디스크는 끝에 0 섹터가 여러 개 붙�
 | [플랫폼](docs/platform.md) | 감사 · API 토큰 · OpenAPI · Ansible · 알림 · 백업/복원 · 바깥 보관 · 정기 리포트 · 자체 업그레이드 · **보안** · HTTPS · 통합 시험 |
 | [Ansible](ansible/README.md) | `labkit_tenant` 모듈 |
 
+가이드를 그림이 들어간 HTML 한 파일과 PDF 로 만들려면 `python tools/guide_html.py` (markdown-it-py · Chrome 필요, 결과는 `dist/`).
+
 ## 포털 화면 배치
 
 | 화면 | 배치 |
