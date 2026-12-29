@@ -9,7 +9,7 @@
 
 | 부 | 내용 | 걸리는 시간 |
 |---|---|---|
-| [0. 준비물](#0-준비물) | ESXi · PNETLab · 주소 정하기 | - |
+| [0. 준비물](#0-준비물) | ESXi · PNETLab · 주소 정하기 · OVA 받아 합치기 | - |
 | [1. OVA 배포](#1-ova-배포-esxi-웹) | ESXi 웹에서 컨트롤러 올리기 | 5~10분 |
 | [2. 콘솔](#2-콘솔-주소와-설정-코드) | 주소 넣기 · 설정 코드 보기 | 2분 |
 | [3. 첫 설정](#3-첫-설정-마법사) | 마법사 6단계 | 3분 |
@@ -33,16 +33,48 @@
 | 준비물 | 조건 | 그림 속 예 |
 |---|---|---|
 | ESXi | 7.0 이상 (8.0U3 에서 확인). 컨트롤러 4 vCPU · 8 GB · 디스크 씬 25 GB | `192.168.111.10`, root |
-| 컨트롤러 OVA | `labkit-controller-<버전>.ova` 와 `.sha256` | `labkit-controller-1.3.3.ova` |
+| 컨트롤러 OVA | 릴리스의 조각 두 개 + `SHA256SUMS` (아래 0-1 에서 합침) | `labkit-controller-1.3.3.ova` |
 | PNETLab (패브릭을 쓸 때만) | 장비 이미지가 들어 있어야 함. NX-OSv 는 노드당 8 GB | `192.168.111.30`, admin |
 | 주소 | 컨트롤러 1개 + 노드·장비용 풀. 다른 장비와 겹치지 않게 | 컨트롤러 `.26`, 풀 `.170-.179` |
 
-받은 OVA 가 온전한지 먼저 확인합니다.
+### 0-1. OVA 받기 · 합치기 · 확인
+
+OVA 는 2.54 GiB 라 GitHub 릴리스 한 파일 한도(2 GiB)를 넘습니다. 그래서 릴리스에는 둘로 잘라서 올려 두었습니다.
+
+| 릴리스 파일 | 내용 |
+|---|---|
+| `labkit-controller-1.3.3.ova.partaa` · `.partab` | OVA 를 앞에서부터 자른 두 조각. 하나만으로는 못 씀 |
+| `SHA256SUMS` | 합친 OVA 와 두 조각의 sha256 |
+| `SHA256SUMS.sig` | `SHA256SUMS` 에 한 서명 |
+| `allowed_signers` | 서명을 확인할 공개 키 한 줄 (저장소에도 같은 파일) |
+
+두 조각을 같은 폴더에 받고 이어 붙입니다. 순서는 `aa` 다음 `ab` 입니다.
 
 ```bash
-shasum -a 256 -c labkit-controller-1.3.3.ova.sha256     # macOS · Linux
-certutil -hashfile labkit-controller-1.3.3.ova SHA256   # Windows (나온 값을 .sha256 과 비교)
+# macOS · Linux
+cat labkit-controller-1.3.3.ova.partaa labkit-controller-1.3.3.ova.partab > labkit-controller-1.3.3.ova
 ```
+```bat
+:: Windows (명령 프롬프트. PowerShell 이면 앞에 cmd /c 를 붙임)
+copy /b labkit-controller-1.3.3.ova.partaa + labkit-controller-1.3.3.ova.partab labkit-controller-1.3.3.ova
+```
+
+합친 OVA 가 원본과 같은지 확인합니다. 값이 다르면 조각을 다시 받습니다.
+
+```bash
+shasum -a 256 labkit-controller-1.3.3.ova                # macOS · Linux
+certutil -hashfile labkit-controller-1.3.3.ova SHA256    # Windows
+# 나온 값이 SHA256SUMS 의 labkit-controller-1.3.3.ova 줄과 같아야 함
+```
+
+`SHA256SUMS` 자체가 바뀌지 않았는지도 보려면 서명을 확인합니다 (OpenSSH 8.2 이상. Windows 10 · 11 에도 들어 있음).
+
+```bash
+ssh-keygen -Y verify -f allowed_signers -I labkit-release -n labkit-release -s SHA256SUMS.sig < SHA256SUMS
+# Good "labkit-release" signature for labkit-release ... 가 나오면 정상
+```
+
+합친 뒤 조각 두 개는 지워도 됩니다.
 
 ---
 
