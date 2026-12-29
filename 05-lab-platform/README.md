@@ -58,7 +58,7 @@ Arista vEOS 이미지는 받을 수 없어서 혼합 패브릭의 일부 조합�
 
 ## 읽는 순서
 
-1. [사용 가이드](docs/guide.md): 처음 쓰는 사람 기준으로 OVA 배포부터 관리 화면까지, 번호를 붙인 화면으로 따라갑니다. 인쇄하거나 따로 보기 좋게 [PDF](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/labkit-guide-1.3.2.pdf)(67쪽)로도 받을 수 있습니다
+1. [사용 가이드](docs/guide.md): 처음 쓰는 사람 기준으로 OVA 배포부터 관리 화면까지, 번호를 붙인 화면으로 따라갑니다. 인쇄하거나 따로 보기 좋게 [PDF](https://github.com/jisung651-ops/dc-netops-portfolio/releases/download/demo-v1/labkit-guide-1.3.3.pdf)(64쪽)로도 받을 수 있습니다
 2. [LABKIT.md](LABKIT.md): 원래 저장소의 README. 구성, 빠른 시작, 명령줄, 포털 배치
 3. [노드·이미지·OVA](docs/nodes.md), [패브릭](docs/fabric.md), [운영](docs/operations.md), [플랫폼](docs/platform.md): 기능별 설명과 실측 기록, 만들면서 고친 것
 

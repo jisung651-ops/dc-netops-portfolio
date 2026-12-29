@@ -2930,3 +2930,73 @@ class TestWebTerm(unittest.TestCase):
                 webterm.resolve(None, "node", "", bad)
         with self.assertRaises(ValueError):
             webterm.transcript("../../etc/passwd")
+
+
+class TestImageImportSafety(unittest.TestCase):
+    """12/29 새 배포 시험: 가져오는 중 꺼지면 반쪽 이미지가 남고, 다시 적용하면 그대로 써서 노드가 깨졌다"""
+
+    def esx(self, files, nodes_=()):
+        from labkit.esxi import Esxi
+        e = Esxi.__new__(Esxi)
+        e.cfg = mock.Mock(folder="labkit-x", datastore="ds1", govc_env={})
+        e.govc, e.dry = "govc", False
+        e._image_files = lambda name: list(files)
+        e.nodes = lambda everyone=False: list(nodes_)
+        e.calls = []
+        e.stale = None
+
+        def run(*a, **k):
+            e.calls.append(a)
+            if a[0] == "vm.info":
+                return {"virtualMachines": [{"config": {"files": {"vmPathName": e.stale}}}]} if e.stale else {}
+        e.run = run
+        return e
+
+    def test_state(self):
+        n = "node-2404-v2"
+        self.assertEqual(self.esx([]).image_state(n), "missing")
+        self.assertEqual(self.esx([f"{n}.vmdk", f"{n}-flat.vmdk", f"{n}.ok"]).image_state(n), "ok")
+        self.assertEqual(self.esx([f"{n}.vmdk", f"{n}-flat.vmdk"]).image_state(n), "partial")      # 표시 없음
+        self.assertEqual(self.esx([f"{n}-flat.vmdk", f"{n}.vmx"]).image_state(n), "partial")        # 설명 파일만 지워진 채
+        self.assertFalse(self.esx([f"{n}.vmdk"]).image_exists(n))
+
+    def test_clear_descriptor_first_and_refuses_with_nodes(self):
+        n = "node-2404-v2"
+        e = self.esx([f"{n}-flat.vmdk", f"{n}.vmx", f"{n}.vmdk"])
+        e.stale = f"[ds1] labkit-x/images/{n}.vmx"           # 끊긴 import.vmdk 가 남긴 임시 VM 등록
+        e.image_clear(n)
+        rm = [c for c in e.calls if c[0] == "datastore.rm"]
+        self.assertEqual([c[0] for c in e.calls[:2]], ["vm.info", "vm.unregister"])
+        self.assertEqual(rm[0][-1], f"labkit-x/images/{n}.vmdk")
+        self.assertTrue(all("-t=false" in c for c in rm))
+        locked = self.esx([f"{n}.vmdk"])
+        locked.stale = f"[ds1] labkit-x/images/{n}.vmx"
+        from labkit.esxi import EsxiError as _EE
+        base = locked.run
+
+        def run2(*a, **k):
+            if a[0] == "vm.unregister":
+                raise _EE("govc vm.unregister: ServerFaultCode: The attempted operation cannot be performed in the current state (Powered off).")
+            return base(*a, **k)
+        locked.run = run2
+        with self.assertRaises(_EE) as cm:
+            locked.image_clear(n)
+        self.assertIn("작업을 취소", str(cm.exception))
+        other = self.esx([f"{n}.vmdk"])
+        other.stale = f"[ds1] someone/{n}/{n}.vmx"           # 같은 이름의 남의 VM 은 건드리지 않음
+        other.image_clear(n)
+        self.assertNotIn("vm.unregister", [c[0] for c in other.calls])
+        busy = self.esx([f"{n}.vmdk"], [{"vm": "lk-a", "labkit": {"image": n, "owner": "labkit-x"}}])
+        from labkit.esxi import EsxiError
+        with self.assertRaises(EsxiError):
+            busy.image_clear(n)
+        self.assertEqual(busy.calls, [])
+
+    def test_friendly(self):
+        from labkit.esxi import friendly
+        soap = ('govc about: { "Fault": { "Code": "ServerFaultCode", "String": "Cannot complete login due to an '
+                'incorrect user name or password.", "Detail": {} } }')
+        self.assertIn("계정 또는 암호", friendly(soap, "192.0.2.10"))
+        self.assertIn("닿지 않습니다", friendly('Post "https://192.0.2.99/sdk": dial tcp 192.0.2.99:443: connect: no route to host'))
+        self.assertEqual(friendly('x { "String": "Some fault" }'), "ESXi 오류: Some fault")
+        self.assertLessEqual(len(friendly("z" * 1000)), 310)

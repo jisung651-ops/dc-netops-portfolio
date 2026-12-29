@@ -33,15 +33,15 @@
 | 준비물 | 조건 | 그림 속 예 |
 |---|---|---|
 | ESXi | 7.0 이상 (8.0U3 에서 확인). 컨트롤러 4 vCPU · 8 GB · 디스크 씬 25 GB | `192.168.111.10`, root |
-| 컨트롤러 OVA | `labkit-controller-<버전>.ova` 와 `.sha256` | `labkit-controller-1.3.2.ova` |
+| 컨트롤러 OVA | `labkit-controller-<버전>.ova` 와 `.sha256` | `labkit-controller-1.3.3.ova` |
 | PNETLab (패브릭을 쓸 때만) | 장비 이미지가 들어 있어야 함. NX-OSv 는 노드당 8 GB | `192.168.111.30`, admin |
 | 주소 | 컨트롤러 1개 + 노드·장비용 풀. 다른 장비와 겹치지 않게 | 컨트롤러 `.26`, 풀 `.170-.179` |
 
 받은 OVA 가 온전한지 먼저 확인합니다.
 
 ```bash
-shasum -a 256 -c labkit-controller-1.3.2.ova.sha256     # macOS · Linux
-certutil -hashfile labkit-controller-1.3.2.ova SHA256   # Windows (나온 값을 .sha256 과 비교)
+shasum -a 256 -c labkit-controller-1.3.3.ova.sha256     # macOS · Linux
+certutil -hashfile labkit-controller-1.3.3.ova SHA256   # Windows (나온 값을 .sha256 과 비교)
 ```
 
 ---
@@ -118,7 +118,7 @@ ESXi 주소를 웹 브라우저로 열고 root 로 로그인합니다.
 >
 > ```
 > ovftool --acceptAllEulas --noSSLVerify --name=labkit-controller --datastore=datastore1 ^
->   --network="VM Network" --diskMode=thin --powerOn labkit-controller-1.3.2.ova "vi://root@192.168.111.10/"
+>   --network="VM Network" --diskMode=thin --powerOn labkit-controller-1.3.3.ova "vi://root@192.168.111.10/"
 > ```
 
 ### 1-8. 켜졌는지 확인
@@ -688,5 +688,6 @@ PNETLab 에 스파인 · 리프 EVPN/VXLAN 패브릭을 짓습니다. 랩 만들
 | 패브릭 만들기에서 "다른 패브릭 작업이 진행 중" | PNET 계정 세션은 하나 | 작업이 끝난 뒤 다시 |
 | NX-OSv 가 첫 부팅에서 멈춤 | 메모리 부족 (6 GB 이하) | 노드당 8 GB. PNET VM 메모리를 늘리거나 장비 수를 줄임 |
 | 패브릭 저장 · 개요가 ESXi 오류로 막힘 (1.1.4 까지) | ESXi 가 꺼져 있으면 관리 주소를 고를 때 ESXi 조회가 실패 | 1.1.5 부터는 ESXi 가 안 닿아도 풀 + ARP 확인만으로 고르고, 개요는 경고만 띄움 |
+| 첫 설정 적용 중 컨트롤러가 꺼졌다 켜진 뒤 다시 적용하면 "ESXi 가 지난번에 끊긴 노드 이미지 가져오기 작업을 아직 붙잡고 있습니다" | 끊긴 가져오기 작업이 ESXi 에 '진행 중'으로 남아 임시 VM 을 잠금 (컨트롤러가 꺼져도 10분 넘게 안 풀림) | ESXi 호스트 클라이언트 → 모니터 → 작업에서 '가져오기(Import vApp)' 작업을 취소 → ESXi 가 반쪽 파일까지 지움 → 다시 적용 (1.3.3 부터. 1.3.2 는 반쪽 이미지를 그대로 써서 노드가 부팅 중 깨짐) |
 | 노드 만들기가 데이터스토어 공간 부족으로 실패 | 컨트롤러마다 자기 폴더(`<폴더>/images/`)에 노드 이미지(약 2.4 GB)를 따로 둠. 시험으로 컨트롤러를 여러 번 새로 깔면 사본이 쌓임 | 더는 안 쓰는 컨트롤러의 폴더를 지움. 가져온 이미지 디스크에는 `ddb.deletable = false` 표시가 붙어 있어 `vmkfstools -U` 로는 안 지워짐 → ESXi 셸에서 그 노드들이 다 지워진 것을 확인한 뒤 `rm` |
 | 앱 화면이 안 열림 | 노드 방화벽 · 앱 첫 실행 준비 중 (netbox 는 10분) | 노드 → 앱에서 상태 확인, 잠시 뒤 다시 |

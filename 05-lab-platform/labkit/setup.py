@@ -20,7 +20,7 @@ from types import SimpleNamespace
 import yaml
 
 from . import __version__, config
-from .esxi import Esxi
+from .esxi import Esxi, EsxiError, friendly
 
 ETC = Path(os.environ.get("LABKIT_ETC", "/etc/labkit"))
 STATE = Path(os.environ.get("LABKIT_STATE", "/var/lib/labkit"))
@@ -115,7 +115,10 @@ def probe(f):
     if not host or not pw:
         raise ValueError("ESXi 주소와 암호를 넣으세요")
     esx = Esxi(_probe_cfg(host, user, pw))
-    about = esx.about()
+    try:
+        about = esx.about()
+    except EsxiError as e:
+        raise ValueError(friendly(e, host)) from None
     if esx.maintenance():
         raise ValueError(f"ESXi 가 유지보수 모드입니다 ({about}) — 호스트 클라이언트에서 '유지보수 모드 종료' 를 누른 뒤 다시 하세요")
     try:
@@ -187,9 +190,13 @@ def apply(f, log):
     if cfg.network not in esx.networks():
         raise ValueError(f"포트 그룹 {cfg.network} 이 ESXi 에 없음")
     for name, path in bundled_images().items():
-        if esx.image_exists(name):
+        state = esx.image_state(name)
+        if state == "ok":
             log(f"노드 이미지 {name}: 데이터스토어에 이미 있음 — 그대로 씀")
             continue
+        if state == "partial":
+            log(f"노드 이미지 {name}: 지난번에 끝까지 가져오지 못한 파일이 있음 — 지우고 다시 가져옴")
+        esx.image_clear(name)          # 파일이 없어도 끊긴 가져오기의 임시 VM 등록이 남아 있을 수 있음
         log(f"노드 이미지 {name} 가져오는 중 ({path.stat().st_size / 2**30:.1f} GiB, 1~3분)")
         t = time.time()
         esx.image_import(str(path), name)
@@ -253,8 +260,9 @@ class Setup:
                 j["state"] = "done"
                 threading.Timer(3, lambda: os._exit(0)).start()   # systemd 가 다시 띄우면 포털 모드
             except Exception as e:
-                say(f"오류: {e}")
-                j["result"] = {"ok": False, "error": str(e), "trace": traceback.format_exc()[-600:]}
+                msg = friendly(e, (f.get("host") or "").strip()) if isinstance(e, EsxiError) else str(e)
+                say(f"오류: {msg}")
+                j["result"] = {"ok": False, "error": msg, "trace": traceback.format_exc()[-600:]}
                 j["state"] = "failed"
 
         threading.Thread(target=work, daemon=True).start()

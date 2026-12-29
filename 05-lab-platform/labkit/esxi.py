@@ -13,6 +13,27 @@ class EsxiError(RuntimeError):
     pass
 
 
+def friendly(err, host=""):
+    """govc 오류 원문(SOAP JSON · Go 네트워크 오류)을 처음 쓰는 사람이 알아듣는 말로. 12/29 새 배포 시험에서
+    ESXi 암호를 틀리면 SOAP 응답 전체가 마법사에 그대로 나왔다"""
+    import re
+    s = str(err)
+    low = s.lower()
+    where = f" ({host})" if host else ""
+    if "incorrect user name or password" in low or "invalidlogin" in low:
+        return f"ESXi 로그인 실패{where}: 계정 또는 암호가 틀렸습니다"
+    if any(k in low for k in ("no route to host", "i/o timeout", "connection refused", "network is unreachable",
+                              "no such host", "connection timed out", "context deadline exceeded")):
+        return (f"ESXi 에 닿지 않습니다{where}. 주소가 맞는지, 이 컨트롤러에서 ESXi 443 으로 갈 수 있는지(같은 망 · 방화벽) "
+                f"확인하세요")
+    if "certificate" in low or "x509" in low:
+        return f"ESXi 인증서 오류{where}: {s[-160:]}"
+    m = re.search(r'"String":\s*"([^"]+)"', s)          # SOAP 오류면 사람이 읽는 문장만
+    if m:
+        return f"ESXi 오류{where}: {m.group(1)}"
+    return s if len(s) <= 300 else s[:300] + " …"
+
+
 class Esxi:
     def __init__(self, cfg, dry=False):
         self.cfg, self.dry = cfg, dry
@@ -82,10 +103,50 @@ class Esxi:
                 return v["nics"][0][1]
         return None
 
-    def image_exists(self, name):
-        p = subprocess.run([self.govc, "datastore.ls", "-ds", self.cfg.datastore, f"{self.cfg.folder}/images/{name}.vmdk"],
+    def _image_files(self, name):
+        """images 폴더에서 이 이미지에 딸린 파일 이름 (name.vmdk · name-flat.vmdk · name.ok · 가져오다 남은 name.vmx …)"""
+        p = subprocess.run([self.govc, "datastore.ls", "-ds", self.cfg.datastore, f"{self.cfg.folder}/images/"],
                            env={**__import__("os").environ, **self.cfg.govc_env}, capture_output=True, text=True)
-        return p.returncode == 0
+        if p.returncode:
+            return []
+        return [f.strip() for f in p.stdout.splitlines() if f.strip().startswith((f"{name}.", f"{name}-"))]
+
+    def image_state(self, name):
+        """missing · ok · partial. ok 는 가져오기가 끝까지 간 표시(name.ok)가 있을 때만.
+        12/29: 가져오는 중에 컨트롤러가 꺼지면 반쪽 vmdk 가 남고, 다시 적용하면 그걸 '이미 있음'으로 써서 노드가 부팅 중 깨졌다"""
+        files = self._image_files(name)
+        if f"{name}.vmdk" not in files:
+            return "partial" if files else "missing"
+        return "ok" if f"{name}.ok" in files else "partial"
+
+    def image_exists(self, name):
+        return self.image_state(name) == "ok"
+
+    def image_clear(self, name):
+        """반쪽 이미지 지우기. 이 폴더의 노드가 하나라도 있으면 (부모 디스크일 수 있음) 지우지 않고 멈춘다"""
+        users = [v["vm"] for v in self.nodes() if (v["labkit"] or {}).get("image") == name]
+        if users:
+            raise EsxiError(f"{self.cfg.folder}/images/{name} 이 끝까지 가져와지지 않았는데, 이 폴더의 노드({', '.join(users)})가 있어 "
+                            f"지우지 않음 — 첫 설정에서 다른 폴더 이름을 쓰세요")
+        folder = f"{self.cfg.folder}/images"
+        # import.vmdk 는 이미지 이름으로 임시 VM 을 등록해 두고 끝나면 지운다. 도중에 꺼지면 등록이 남아
+        # 다시 가져올 때 "identifier … already exists" 로 실패한다 (12/29). 경로가 이 images 폴더인 것만 등록을 푼다
+        d = self.run("vm.info", "-json", name, json_out=True, check=False) or {}
+        for v in d.get("virtualMachines") or d.get("VirtualMachines") or []:
+            path = ((v.get("config") or {}).get("files") or {}).get("vmPathName") or ""
+            if path.endswith(f"] {folder}/{name}.vmx"):
+                try:
+                    self.run("vm.unregister", name)
+                except EsxiError as e:
+                    # 컨트롤러가 꺼진 뒤에도 ESXi 의 importVApp 작업은 '진행 중'으로 남아 임시 VM 을 잠근다 (12/29, 10분 넘게).
+                    # 그 작업을 취소하면 ESXi 가 임시 VM 과 반쪽 파일을 지운다. 남의 가져오기일 수도 있어 자동으로 취소하지는 않음
+                    if "current state" not in str(e):
+                        raise
+                    raise EsxiError("ESXi 가 지난번에 끊긴 노드 이미지 가져오기 작업을 아직 붙잡고 있습니다. ESXi 호스트 클라이언트의 "
+                                    "모니터 → 작업에서 '가져오기(Import vApp)' 작업을 취소한 뒤 다시 적용하세요") from None
+        # 설명 파일을 먼저 지워 반쪽이 다시 '있음'으로 보이지 않게. -t=false: 가상 디스크 관리자는 ddb.deletable=false 디스크를 거부
+        for f in sorted(self._image_files(name), key=lambda x: x != f"{name}.vmdk"):
+            self.run("datastore.rm", "-t=false", "-f", "-ds", self.cfg.datastore, f"{folder}/{f}")
 
     # ---- VM 목록 (주석이 원본)
     def vms(self):
@@ -148,7 +209,18 @@ class Esxi:
         self.run("datastore.mkdir", "-p", folder, check=False)
         dst = f"{folder}/{name}.vmdk"
         self.run("import.vmdk", "-ds", self.cfg.datastore, local_vmdk, dst)
+        self.mark_image(name)
         return dst
+
+    def mark_image(self, name):
+        """가져오기가 끝까지 갔다는 표시 (image_state 가 본다)"""
+        import os, tempfile
+        with tempfile.NamedTemporaryFile("w", suffix=".ok", delete=False) as t:
+            t.write(f"{name} imported {time.strftime('%Y-%m-%dT%H:%M:%S')}\n")
+        try:
+            self.run("datastore.upload", "-ds", self.cfg.datastore, t.name, f"{self.cfg.folder}/images/{name}.ok")
+        finally:
+            os.unlink(t.name)
 
     # ---- 노드 생성
     def create(self, vm, image, cpu, mem, disk_gb, mac, meta, guestinfo, network=None):
