@@ -14,7 +14,7 @@
 
 | 항목 | 내용 |
 |---|---|
-| 기간 | 2026-11-27 ~ 12-28 (팀 발표는 12/10, 그 뒤는 개인 작업) |
+| 기간 | 2026-11-27 ~ 12-29 (팀 발표는 12/10, 그 뒤는 개인 작업) |
 | 환경 | 강의실 ESXi 위의 PNETLab 가상 장비 약 37대(Nexus 9000v, Arista vEOS, IOL 라우터)와 Ubuntu 관리 서버 3대 |
 | 내 역할 | 관리망, 관제, 자동화. 패브릭(Site A, Site B, DCI, 외부망)은 다른 팀원들이 만들었습니다 |
 | 사용한 것 | Python, Ansible(httpapi), Jinja2, Zabbix 7.0, git, Claude Code(헤드리스)와 MCP, scikit-learn, gNMI, Batfish, FRR, Cilium, eBPF(XDP), Cisco APIC(DevNet 시뮬레이터), VMware ESXi(govc), cloud-init, Prometheus, Grafana |
